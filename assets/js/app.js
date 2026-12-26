@@ -726,18 +726,18 @@
     ];
     // Log scale for honest readability across 4 orders of magnitude
     const maxLog = Math.log10(1200000);
-    const w = 520, h = 175, padL = 148, padR = 100;
+    const w = 520, h = 158, padL = 148, padR = 100;
     const plotW = w - padL - padR;
     let svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Log-scale cost stack benchmark">`;
     bars.forEach((b, i) => {
-      const y = 14 + i * 30;
+      const y = 10 + i * 29;
       const bw = Math.max(8, (Math.log10(Math.max(10, b.val)) / maxLog) * plotW);
       svg += `<text x="${padL - 8}" y="${y + 15}" text-anchor="end" font-size="10.5" fill="${c.text}">${b.label}</text>`;
       svg += `<rect x="${padL}" y="${y + 3}" width="${plotW}" height="16" rx="4" fill="${c.grid}"/>`;
       svg += `<rect class="tip-el" data-tip="<strong>${b.label}</strong><br/>${b.display} (log scale)" x="${padL}" y="${y + 3}" width="${bw}" height="16" rx="4" fill="${b.color}"/>`;
       svg += `<text x="${padL + bw + 6}" y="${y + 15}" font-size="10" font-weight="700" fill="${c.text}">${b.display}</text>`;
     });
-    svg += `<text x="${padL}" y="170" font-size="9" fill="${c.muted}">Note: Logarithmic axis so ₹41–₹122 digital floor remains visible beside ₹9.75L/min US studio rate.</text></svg>`;
+    svg += `</svg>`;
     $("#chartCostStack").innerHTML = svg;
     bindTooltips();
   }

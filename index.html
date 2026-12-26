@@ -19,7 +19,7 @@
       </button>
       <div class="brand-mark" aria-hidden="true">3D</div>
       <div class="brand-text">
-        <span class="brand-title">Industrial Safety 3D Studio Report</span>
+        <span class="brand-title"><span class="brand-title-full">Industrial Safety 3D Studio Report</span><span class="brand-title-short">Safety 3D Report</span></span>
         <span class="brand-sub">Pune MIDC &rarr; Pan-India &amp; Export &bull; Verified 2026-12-26</span>
       </div>
     </div>
@@ -150,9 +150,10 @@
           </div>
         </div>
 
-        <div class="svg-frame" style="margin-bottom:1.15rem">
+        <div class="svg-frame svg-scroll" style="margin-bottom:1.15rem">
           <img src="assets/images/pune_midc_corridor_map.svg" alt="Pune-region MIDC industrial corridor schematic map" />
         </div>
+        <div class="mobile-hint">Swipe map horizontally to inspect corridors &rarr;</div>
 
         <div class="toolbar">
           <input class="input" type="search" id="midcSearch" placeholder="Search estate, taluka, anchor company (e.g., Chakan, Cipla, Tata)..." />
@@ -284,7 +285,8 @@
             </div>
             <span class="badge badge-exact" id="marketChartBadge">Scope-Separated</span>
           </div>
-          <div class="chart-box" id="chartMarket"></div>
+          <div class="chart-box chart-scroll chart-scroll-wide" id="chartMarket"></div>
+          <div class="mobile-hint">Swipe chart horizontally to read labels &rarr;</div>
           <div class="chart-legend" id="marketChartLegend"></div>
         </div>
 
@@ -351,7 +353,8 @@
             </div>
             <span class="badge badge-proxy">Qualitative Strategic Map</span>
           </div>
-          <div class="chart-box" id="chartQuadrant"></div>
+          <div class="chart-box chart-scroll chart-scroll-wide" id="chartQuadrant"></div>
+          <div class="mobile-hint">Swipe chart horizontally to inspect competitors &rarr;</div>
         </div>
 
         <div class="toolbar">
@@ -481,8 +484,11 @@
         </div>
 
         <div class="grid-2" style="margin-bottom:1.1rem">
-          <div class="svg-frame">
-            <img src="assets/images/gemini_blender_architecture.svg" alt="Gemini to Blender 4.5 architecture diagram" />
+          <div>
+            <div class="svg-frame svg-scroll">
+              <img src="assets/images/gemini_blender_architecture.svg" alt="Gemini to Blender 4.5 architecture diagram" />
+            </div>
+            <div class="mobile-hint">Swipe diagram horizontally &rarr;</div>
           </div>
           <div class="gallery-card" style="justify-content:space-between">
             <div class="gallery-media" data-lightbox-idx="4" style="aspect-ratio:16/10">
@@ -620,7 +626,8 @@
             <div class="callout teal" id="outNetSummary" style="margin:0 0 1rem"></div>
 
             <h4 style="margin:0 0 0.45rem;font-size:0.84rem;color:var(--text-primary)">Price &amp; Cost-Stack Benchmark Comparison (Per 90s / Per Min Ref, Log-Readable Bars)</h4>
-            <div class="chart-box" id="chartCostStack"></div>
+            <div class="chart-box chart-scroll chart-scroll-med" id="chartCostStack"></div>
+            <p class="chart-note">Note: Logarithmic axis so &#8377;41&ndash;&#8377;122 digital floor remains visible beside &#8377;9.75L/min US studio rate. Swipe chart horizontally on narrow screens.</p>
           </div>
         </div>
       </section>
