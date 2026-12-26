@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PUNE-MIDC-HYDPRESS-LOTO-001",
+  "created_date": "2026-12-26",
+  "client_sector": "Automotive Stamping & Sheet Metal Tier-2",
+  "site_location": "Chakan / Bhosari MIDC Belt, Pune (Illustrative Worked Example)",
+  "machine": {
+    "name": "100-Ton H-Frame Hydraulic Press (Illustrative Reference)",
+    "machine_type": "hydraulic_press",
+    "tonnage_or_rating": "1000 kN (100 ton), 415 V AC 3-phase 15 kW pump motor, 210 bar max hydraulic pressure",
+    "footprint_m": {
+      "width_x": 2.4,
+      "depth_y": 1.6
+    },
+    "overall_height_m": 3.55,
+    "energy_sources": [
+      {
+        "id": "E1",
+        "type": "electrical",
+        "rating": "415 V AC, 3-phase, 50 Hz",
+        "isolating_device": "Main rotary electrical disconnect switch on right-side control cabinet",
+        "residual_energy_hazard": "Control transformer and VFD capacitor hold-up time (verify 0 V after wait)",
+        "verification_method": "Try start button; qualified electrician performs absence-of-voltage test inside panel if opening"
+      },
+      {
+        "id": "E2",
+        "type": "hydraulic",
+        "rating": "210 bar (approx. 3,045 PSI) operating pressure",
+        "isolating_device": "Main pump supply ball valve with padlockable lockout cover",
+        "residual_energy_hazard": "Trapped fluid pressure in main cylinder lines and nitrogen-charged accumulator",
+        "verification_method": "Open bleed-off valve until manifold pressure gauge reads 0 bar / 0 PSI"
+      },
+      {
+        "id": "E3",
+        "type": "mechanical_gravity",
+        "rating": "Upper ram + upper die mass approx. 1,400 kg (illustrative)",
+        "isolating_device": "Steel mechanical safety prop block / die-block placed between lower bolster and upper ram",
+        "residual_energy_hazard": "Uncontrolled downward drift if hydraulic seal fails while servicing inside die area",
+        "verification_method": "Lower ram fully to rest position OR seat rated die-safety block firmly on bolster before entering"
+      }
+    ],
+    "unverified_measurements": [
+      "Exact accumulator volume and pre-charge pressure (confirm from OEM nameplate before final render)",
+      "Exact light-curtain safety distance per ISO 13855 (verify on site with client EHS officer)"
+    ]
+  },
+  "visual_style": {
+    "preset": "semi_realistic_industrial_cad_like",
+    "render_engine": "BLENDER_EEVEE_NEXT",
+    "resolution": { "width": 1600, "height": 900 },
+    "fps": 24,
+    "bevel_width_m": 0.015,
+    "iso_3864_colors": {
+      "prohibition_red": "#D92B2B",
+      "warning_yellow": "#F4B400",
+      "mandatory_blue": "#0B66C3",
+      "safe_green": "#159947"
+    }
+  },
+  "components": [
+    {
+      "id": "frame_h",
+      "name": "H-Frame Welded Steel Columns & Crown",
+      "category": "structure",
+      "dimensions_m": [2.2, 1.25, 3.1],
+      "location_m": [0.0, 0.0, 1.55],
+      "material": "slate_blue_powdercoat_steel",
+      "animated": false,
+      "confidence": "inferred_requires_check"
+    },
+    {
+      "id": "bolster_die_lower",
+      "name": "Lower Bolster Plate & Die Block",
+      "category": "tooling",
+      "dimensions_m": [1.5, 0.95, 0.28],
+      "location_m": [0.0, 0.0, 1.05],
+      "material": "machined_steel_satin",
+      "animated": false,
+      "confidence": "inferred_requires_check"
+    },
+    {
+      "id": "ram_die_upper",
+      "name": "Moving Upper Ram Platen & Upper Die",
+      "category": "moving_part",
+      "dimensions_m": [1.45, 0.9, 0.34],
+      "location_m": [0.0, 0.0, 1.85],
+      "material": "machined_steel_satin",
+      "animated": true,
+      "animation_note": "Stroke cycle from open (Z=1.85) down to pinch point (Z=1.39) and back; static resting/blocked in LOTO frame.",
+      "confidence": "inferred_requires_check"
+    },
+    {
+      "id": "light_curtain_pair",
+      "name": "Safety Light-Curtain Stanchions (Left & Right)",
+      "category": "guarding",
+      "dimensions_m": [0.08, 0.08, 1.15],
+      "location_m": [0.0, -0.78, 1.48],
+      "material": "iso_safety_yellow",
+      "animated": false,
+      "confidence": "verified_photo"
+    },
+    {
+      "id": "control_pedestal",
+      "name": "Two-Hand Control Pedestal with E-Stop",
+      "category": "control",
+      "dimensions_m": [0.58, 0.42, 1.12],
+      "location_m": [-0.95, -1.08, 0.56],
+      "material": "industrial_dark_grey",
+      "animated": false,
+      "confidence": "verified_photo"
+    },
+    {
+      "id": "disconnect_cabinet_loto",
+      "name": "Main Electrical Disconnect Box with LOTO Hasp & Padlock",
+      "category": "isolation",
+      "dimensions_m": [0.56, 0.38, 1.28],
+      "location_m": [1.42, -0.18, 1.42],
+      "material": "industrial_light_grey",
+      "animated": true,
+      "animation_note": "Rotary handle rotates OFF, steel hasp closes, red personal padlock and DANGER tag attach.",
+      "confidence": "verified_photo"
+    },
+    {
+      "id": "safety_prop_block",
+      "name": "Mechanical Die Safety Prop Block",
+      "category": "isolation",
+      "dimensions_m": [0.14, 0.14, 0.46],
+      "location_m": [0.54, -0.25, 1.42],
+      "material": "iso_safety_yellow",
+      "animated": true,
+      "animation_note": "Stored outside die during normal run; inserted vertically between bolster and upper ram during LOTO maintenance.",
+      "confidence": "measured_site"
+    },
+    {
+      "id": "pinch_zone_overlay",
+      "name": "Translucent Red/Amber Pinch-Point Danger Overlay",
+      "category": "hazard_overlay",
+      "dimensions_m": [1.28, 0.72, 0.42],
+      "location_m": [0.0, 0.0, 1.45],
+      "material": "hazard_glow_translucent_red",
+      "animated": true,
+      "animation_note": "Pulses subtly during unisolated hazard shot; turns off after full zero-energy verification.",
+      "confidence": "inferred_requires_check"
+    }
+  ],
+  "hazards": [
+    {
+      "id": "H1",
+      "title": "Point-of-Operation Pinch & Crush Zone",
+      "hazard_type": "mechanical_pinch_crush",
+      "severity": "critical",
+      "iso_signal_color": "red",
+      "description": "Reaching into the die space to clear a jammed blank or inspect tooling while the press is energized only on 'stop' or light-curtain interruption can cause fatal crushing or amputation.",
+      "wrong_practice_shown": "Operator presses only the red Stop/E-Stop control button or relies on the safety light curtain, then reaches between upper and lower dies without locking out main energy or inserting mechanical die blocks.",
+      "engineering_controls": [
+        "Physical interlocking side guards and Type-4 safety light curtain",
+        "Two-hand anti-tie-down control station",
+        "Rated mechanical die safety blocks for any hands-in-die maintenance"
+      ]
+    },
+    {
+      "id": "H2",
+      "title": "Stored Hydraulic Pressure & Gravity Drop",
+      "hazard_type": "stored_energy",
+      "severity": "critical",
+      "iso_signal_color": "yellow",
+      "description": "Switching off the electrical breaker alone does not release trapped 210-bar hydraulic pressure or stop the ~1.4-ton upper ram from descending due to gravity or seal bypass.",
+      "wrong_practice_shown": "Maintenance tech locks the electrical disconnect only and immediately loosens a hydraulic fitting or steps beneath the raised ram.",
+      "engineering_controls": [
+        "Lockable main hydraulic isolation valve",
+        "Pressure bleed-off valve and visible 0-bar pressure gauge",
+        "Mechanical prop block placed inside die opening"
+      ]
+    }
+  ],
+  "loto_sequence": [
+    {
+      "step_number": 1,
+      "standard_ref": "OSHA 29 CFR 1910.147(d)(1) (Global best-practice reference alongside Indian Factories Act 1948)",
+      "phase": "Prepare & Notify",
+      "action_en": "Review the machine-specific energy control procedure (Electrical 415V, Hydraulic 210 bar, Gravity/Ram). Notify all nearby operators and supervisors that the press is going down for maintenance.",
+      "action_hi": "मशीन-विशिष्ट ऊर्जा नियंत्रण प्रक्रिया जांचें (415V बिजली, 210 बार हाइड्रोलिक, और रैम का गुरुत्वाकर्षण बल)। आसपास के सभी ऑपरेटरों को सूचित करें कि प्रेस रखरखाव के लिए बंद की जा रही है।",
+      "action_mr": "मशीनची विशिष्ट ऊर्जा नियंत्रण प्रक्रिया तपासा (415V वीज, 210 बार हायड्रॉलिक आणि रॅमचे गुरुत्वाकर्षण). जवळच्या सर्व ऑपरेटरना सांगा की प्रेस देखभालीसाठी बंद केली जात आहे.",
+      "scene_cue": "Wide establishing shot of press, amber beacon blinking, callout icons for Electrical + Hydraulic + Gravity.",
+      "mandatory_check": "Confirm affected operators step clear of yellow hazard floor border."
+    },
+    {
+      "step_number": 2,
+      "standard_ref": "OSHA 29 CFR 1910.147(d)(2)",
+      "phase": "Normal Shutdown",
+      "action_en": "Shut down the hydraulic press using the normal operator control stop sequence. Do NOT treat the E-stop button or light curtain as an energy-isolating device.",
+      "action_hi": "नियंत्रण पैनल के सामान्य स्टॉप अनुक्रम से प्रेस को बंद करें। इमरजेंसी स्टॉप (E-Stop) या लाइट कर्टन को कभी भी ऊर्जा पृथक्करण उपकरण न मानें।",
+      "action_mr": "कंट्रोल पॅनेलच्या नेहमीच्या स्टॉप बटनाने प्रेस बंद करा. इमर्जन्सी स्टॉप (E-Stop) किंवा लाइट कर्टनला कधीही ऊर्जा विलगीकरण साधन समजू नका.",
+      "scene_cue": "Cut to operator control pedestal showing red prohibition overlay over relying solely on E-Stop.",
+      "mandatory_check": "Pump motor completely coasted to a halt."
+    },
+    {
+      "step_number": 3,
+      "standard_ref": "OSHA 29 CFR 1910.147(d)(3)",
+      "phase": "Energy Isolation",
+      "action_en": "Turn the main 415V electrical disconnect switch on the side cabinet to OFF. Close the main hydraulic supply isolation ball valve completely.",
+      "action_hi": "साइड कैबिनेट पर मुख्य 415V इलेक्ट्रिकल डिस्कनेक्ट स्विच को OFF करें। मुख्य हाइड्रोलिक सप्लाई आइसोलेशन बॉल वाल्व को पूरी तरह बंद करें।",
+      "action_mr": "बाजूच्या कॅबिनेटवरील मुख्य 415V इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करा. मुख्य हायड्रॉलिक सप्लाय आयसोलेशन बॉल व्हॉल्व्ह पूर्णपणे बंद करा.",
+      "scene_cue": "Close-up of electrical disconnect rotary handle snapping to OFF; camera pans to hydraulic valve turning perpendicular.",
+      "mandatory_check": "Visual confirmation handle is fully in OFF position."
+    },
+    {
+      "step_number": 4,
+      "standard_ref": "OSHA 29 CFR 1910.147(d)(4)",
+      "phase": "Apply LOTO Devices",
+      "action_en": "Attach a multi-lock steel hasp to the disconnect handle. Each authorized worker places their OWN personal red padlock and completed DANGER — DO NOT OPERATE tag.",
+      "action_hi": "डिस्कनेक्ट हैंडल पर मल्टी-लॉक हैस्प लगाएं। प्रत्येक अधिकृत कर्मचारी अपना व्यक्तिगत लाल ताला और भरा हुआ 'खतरा — चालू न करें' टैग लगाए।",
+      "action_mr": "डिस्कनेक्ट हँडलवर मल्टी-लॉक हॅस्प लावा. प्रत्येक अधिकृत कामगाराने स्वतःचे वैयक्तिक लाल कुलूप आणि 'धोका — चालू करू नका' टॅग लावावा.",
+      "scene_cue": "Hero LOTO close-up: steel hasp snaps closed, red padlock clicks, white/red DANGER tag swings gently.",
+      "mandatory_check": "One person, one lock, one key — never share keys."
+    },
+    {
+      "step_number": 5,
+      "standard_ref": "OSHA 29 CFR 1910.147(d)(5)",
+      "phase": "Release Stored Energy & Block Ram",
+      "action_en": "Open the hydraulic bleed-off valve (and isolate/bleed accumulators) until the gauge drops to ZERO bar. Lower the ram OR insert rated yellow mechanical die safety prop blocks firmly before working under the die.",
+      "action_hi": "हाइड्रोलिक ब्लीड-ऑफ वाल्व खोलें (और एक्युमुलेटर का प्रेशर निकालें) जब तक गेज 0 बार न दिखाए। डाई के नीचे काम करने से पहले रैम को नीचे टिकाएं या पीले मैकेनिकल सेफ्टी ब्लॉक मजबूती से लगाएं।",
+      "action_mr": "गेज 0 बार दाखवेपर्यंत हायड्रॉलिक ब्लीड-ऑफ व्हॉल्व्ह उघडा (व अ‍ॅक्युम्युलेटर दाब काढा). डायखाली काम करण्यापूर्वी रॅम खाली टेकवा किंवा पिवळे मॅकेनिकल सेफ्टी ब्लॉक घट्ट बसवा.",
+      "scene_cue": "Pressure gauge needle sweeps down from 210 bar to 0 bar; yellow steel die-block slides squarely onto lower bolster.",
+      "mandatory_check": "Gauge = 0 bar; safety block seated straight with zero wobble."
+    },
+    {
+      "step_number": 6,
+      "standard_ref": "OSHA 29 CFR 1910.147(d)(6)",
+      "phase": "Verify Isolation (Try-Out)",
+      "action_en": "Test the press start controls to verify zero unintended motion or motor start. Immediately return controls to OFF/neutral. Only then begin die clearing or maintenance.",
+      "action_hi": "प्रेस के स्टार्ट बटन दबाकर जांचें (Try-Out) कि कोई गति या मोटर चालू न हो। जांच के बाद तुरंत बटन को OFF/न्यूट्रल पर वापस लाएं। केवल तभी रखरखाव शुरू करें।",
+      "action_mr": "कोणतीही हालचाल किंवा मोटर चालू होत नाही याची खात्री करण्यासाठी स्टार्ट बटण दाबून तपासा (Try-Out). नंतर बटण पुन्हा OFF/न्यूट्रल स्थितीत ठेवा. त्यानंतरच देखभाल सुरू करा.",
+      "scene_cue": "Green ISO safe-condition checkmark illuminates; translucent red pinch-zone overlay disappears.",
+      "mandatory_check": "Zero movement confirmed; return start switch to OFF."
+    }
+  ],
+  "camera_shots": [
+    {
+      "id": "S1",
+      "label": "Hero Establishing 3/4 Orbit",
+      "start_sec": 0.0,
+      "end_sec": 12.0,
+      "target_component": "frame_h",
+      "movement": "slow_orbit_left_to_right"
+    },
+    {
+      "id": "S2",
+      "label": "Pinch-Point Hazard Push-In",
+      "start_sec": 12.0,
+      "end_sec": 28.0,
+      "target_component": "pinch_zone_overlay",
+      "movement": "dolly_push_in_die_gap"
+    },
+    {
+      "id": "S3",
+      "label": "E-Stop Myth vs Disconnect Cabinet",
+      "start_sec": 28.0,
+      "end_sec": 48.0,
+      "target_component": "control_pedestal",
+      "movement": "pan_pedestal_to_disconnect"
+    },
+    {
+      "id": "S4",
+      "label": "LOTO Padlock & Die-Block Verification",
+      "start_sec": 48.0,
+      "end_sec": 90.0,
+      "target_component": "disconnect_cabinet_loto",
+      "movement": "closeup_hold_then_pullback"
+    }
+  ],
+  "narration_tracks": {
+    "en": {
+      "locale": "en-IN",
+      "suggested_voice_note": "Neutral clear Indian English male/female voice, ~135 WPM, calm authoritative safety tone",
+      "segments": [
+        { "id": "N1", "start_sec": 0.5, "end_sec": 11.5, "text": "A 100-ton hydraulic press delivers massive crushing force. Before clearing a jam or servicing dies, never rely on the Stop button or light curtain alone." },
+        { "id": "N2", "start_sec": 12.5, "end_sec": 26.5, "text": "Three deadly energy sources stay hidden inside: 415-volt electrical power, 210-bar trapped hydraulic pressure, and gravity pulling down a 1.4-ton upper ram." },
+        { "id": "N3", "start_sec": 28.0, "end_sec": 42.0, "text": "Step one: notify all nearby operators. Step two: perform a normal shutdown using the control panel. Remember, an E-Stop is NOT energy isolation." },
+        { "id": "N4", "start_sec": 43.0, "end_sec": 58.0, "text": "Step three: turn the main electrical disconnect switch to OFF and close the hydraulic supply valve. Step four: snap on a hasp, your personal red padlock, and your completed Danger tag." },
+        { "id": "N5", "start_sec": 59.0, "end_sec": 74.0, "text": "Step five: bleed hydraulic pressure until the gauge reads zero bar. Insert rated yellow mechanical die safety blocks squarely before placing hands inside the die space." },
+        { "id": "N6", "start_sec": 75.0, "end_sec": 89.0, "text": "Step six: try the start button to verify zero movement, then return it to neutral. One person, one lock, one key — zero energy saves lives." }
+      ]
+    },
+    "hi": {
+      "locale": "hi-IN",
+      "suggested_voice_note": "Clear Hindi (hi-IN) voice, ~130 WPM, authoritative shop-floor clarity",
+      "segments": [
+        { "id": "N1", "start_sec": 0.5, "end_sec": 11.5, "text": "100-टन हाइड्रोलिक प्रेस भारी दबाव से काम करती है। जाम हटाने या डाई की मरम्मत से पहले केवल स्टॉप बटन या लाइट कर्टन पर कभी भरोसा न करें।" },
+        { "id": "N2", "start_sec": 12.5, "end_sec": 26.5, "text": "इसके अंदर तीन खतरनाक ऊर्जा स्रोत छिपे होते हैं: 415 वोल्ट बिजली, 210 बार हाइड्रोलिक दबाव, और 1.4 टन वजनी ऊपरी रैम का गुरुत्वाकर्षण बल।" },
+        { "id": "N3", "start_sec": 28.0, "end_sec": 42.0, "text": "कदम एक: पास के सभी ऑपरेटरों को सूचित करें। कदम दो: कंट्रोल पैनल से सामान्य शटडाउन करें। याद रखें, इमरजेंसी स्टॉप (E-Stop) ऊर्जा आइसोलेशन नहीं है।" },
+        { "id": "N4", "start_sec": 43.0, "end_sec": 58.0, "text": "कदम तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करें और हाइड्रोलिक सप्लाई वाल्व बंद करें। कदम चार: हैस्प, अपना लाल ताला और 'खतरा — चालू न करें' टैग लगाएं।" },
+        { "id": "N5", "start_sec": 59.0, "end_sec": 74.0, "text": "कदम पांच: हाइड्रोलिक प्रेशर तब तक निकालें जब तक गेज शून्य बार न दिखाए। डाई के बीच हाथ डालने से पहले पीला मैकेनिकल सेफ्टी ब्लॉक मजबूती से लगाएं।" },
+        { "id": "N6", "start_sec": 75.0, "end_sec": 89.0, "text": "कदम छह: स्टार्ट बटन दबाकर ट्राई-आउट करें कि कोई गति न हो, फिर स्विच को न्यूट्रल पर लाएं। एक व्यक्ति, एक ताला, एक चाबी — शून्य ऊर्जा ही जीवन बचाती है।" }
+      ]
+    },
+    "mr": {
+      "locale": "mr-IN",
+      "suggested_voice_note": "Clear Marathi (mr-IN) voice, natural Pune/Maharashtra industrial pronunciation",
+      "segments": [
+        { "id": "N1", "start_sec": 0.5, "end_sec": 11.5, "text": "100-टन हायड्रॉलिक प्रेस अतिशय प्रचंड दाबाने काम करते. जॅम काढण्यापूर्वी किंवा डाय दुरुस्तीपूर्वी फक्त स्टॉप बटण किंवा लाइट कर्टनवर कधीही अवलंबून राहू नका." },
+        { "id": "N2", "start_sec": 12.5, "end_sec": 26.5, "text": "यात तीन घातक ऊर्जा स्रोत लपलेले असतात: 415 व्होल्ट वीज, 210 बार हायड्रॉलिक दाब आणि 1.4 टन वजनाच्या वरच्या रॅमचे गुरुत्वाकर्षण." },
+        { "id": "N3", "start_sec": 28.0, "end_sec": 42.0, "text": "पायरी एक: जवळच्या सर्व ऑपरेटरना कल्पना द्या. पायरी दोन: कंट्रोल पॅनेलवरून नेहमीच्या पद्धतीने प्रेस बंद करा. लक्षात ठेवा, E-Stop हे ऊर्जा विलगीकरण नाही." },
+        { "id": "N4", "start_sec": 43.0, "end_sec": 58.0, "text": "पायरी तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करा आणि हायड्रॉलिक सप्लाय व्हॉल्व्ह बंद करा. पायरी चार: हॅस्प, तुमचे स्वतःचे लाल कुलूप आणि 'धोका — चालू करू नका' टॅग लावा." },
+        { "id": "N5", "start_sec": 59.0, "end_sec": 74.0, "text": "पायरी पाच: गेज शून्य बार दाखवेपर्यंत हायड्रॉलिक दाब रिकामा करा. डायमध्ये हात घालण्यापूर्वी पिवळा मॅकेनिकल सेफ्टी ब्लॉक घट्ट बसवा." },
+        { "id": "N6", "start_sec": 75.0, "end_sec": 89.0, "text": "पायरी सहा: कोणतीही हालचाल होत नाही याची खात्री करण्यासाठी स्टार्ट बटण दाबून तपासा, नंतर स्विच न्यूट्रलवर ठेवा. एक व्यक्ती, एक कुलूप, एक किल्ली — शून्य ऊर्जाच जीव वाचवते." }
+      ]
+    }
+  },
+  "qa_signoff": {
+    "disclaimer": "ILLUSTRATIVE TRAINING VISUAL — NOT A SUBSTITUTE FOR SITE-SPECIFIC ENGINEERING ANALYSIS OR CERTIFIED EHS OFFICER SIGN-OFF. All pressure ratings, safety distances, accumulator bleed steps, and lockout points must be verified against the actual machine nameplate, OEM manual, and plant safety SOP before shop-floor deployment.",
+    "requires_certified_ehs_review": true,
+    "status": "draft_ai_generated",
+    "reviewer_name": "",
+    "review_date": "",
+    "checklist": [
+      "Verify all energy sources (electrical, hydraulic, pneumatic, gravity, accumulator) match the actual machine nameplate and P&ID.",
+      "Verify ISO 3864/7010 colors and safety sign symbols match plant standards and Maharashtra Factories Rules / OSH obligations.",
+      "Verify exact Marathi and Hindi terminology with a native Pune/Maharashtra shop-floor supervisor (no awkward literal translations).",
+      "Confirm no proprietary client trade-secret tooling or personal faces appear without written consent/NDA."
+    ]
+  }
+}
