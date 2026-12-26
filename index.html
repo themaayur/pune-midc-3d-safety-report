@@ -49,6 +49,7 @@
         <li><a class="nav-link" href="#sec-economics"><span class="nav-num">06</span>Unit Economics Calculator</a></li>
         <li><a class="nav-link" href="#sec-gtm"><span class="nav-num">07</span>GTM, Risks &amp; Guardrails</a></li>
         <li><a class="nav-link" href="#sec-sources"><span class="nav-num">08</span>Verified Source Registry</a></li>
+        <li><a class="nav-link" href="#sec-glossary"><span class="nav-num">09</span>Plain-English Glossary</a></li>
       </ul>
 
       <div class="sidebar-meta">
@@ -132,6 +133,7 @@
       <div class="callout amber">
         <div>
           <strong>FX Rate Reconciliation Note (Late Dec 2026):</strong> All market sizing and export arbitrage conversions in Section 2 use official <strong>FBIL Dec 24, 2026</strong> reference rates (<code>1 USD = &#8377;92.8311</code>, <code>1 GBP = &#8377;118.5506</code>, <code>1 EUR = &#8377;99.2074</code>; <code>1 AED = &#8377;25.0874</code> as of Dec 17, 2026). API/TTS and unit-economics models in Sections 5&ndash;6 use a rounded late-December spot rate of <code>&#8377;93.00/USD</code> (variance <code>+0.18%</code>, &lt;&#8377;0.17/USD).
+          <br /><a href="#sec-glossary" style="font-weight:600;display:inline-block;margin-top:0.3rem">Not sure what terms like LOTO, OSH, DGFASLI, or 2027 Buffered mean? Open the Plain-English Glossary &darr;</a>
         </div>
       </div>
 
@@ -710,6 +712,33 @@
         </div>
 
         <div id="sourcesContainer"></div>
+      </section>
+
+      <!-- SECTION 9: PLAIN-ENGLISH GLOSSARY -->
+      <section class="report-section" id="sec-glossary">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section 09 &bull; Beginner-Friendly Guide</div>
+            <h2>Plain-English Glossary (Zero Jargon Needed)</h2>
+            <p class="section-desc">Simple everyday explanations for every safety, legal, market, AI, 3D, and finance term used across this report &mdash; starting with the key concepts highlighted by readers.</p>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Glossary category filter">
+          <button class="tab-btn active" type="button" data-glossary-tab="all">All Terms</button>
+          <button class="tab-btn" type="button" data-glossary-tab="key">&#9733; Quick Essentials</button>
+          <button class="tab-btn" type="button" data-glossary-tab="safety">Safety, Machines &amp; Law</button>
+          <button class="tab-btn" type="button" data-glossary-tab="market">Market &amp; Data</button>
+          <button class="tab-btn" type="button" data-glossary-tab="tech">AI, 3D &amp; Video</button>
+          <button class="tab-btn" type="button" data-glossary-tab="business">Business &amp; Finance</button>
+        </div>
+
+        <div class="toolbar">
+          <input class="input" type="search" id="glossarySearch" placeholder="Search any term (e.g., LOTO, OSH, FX, Blender, JSON, GST, DGFASLI)..." />
+          <span class="filter-count" id="glossaryCount">66 terms</span>
+        </div>
+
+        <div class="glossary-grid" id="glossaryContainer"></div>
       </section>
 
       <footer class="report-footer">

@@ -804,7 +804,125 @@
   $("#collapseSourcesBtn").addEventListener("click", () => renderSources(false));
 
   // --------------------------------------------------------------------------
-  // 11. TOOLTIPS & INIT
+  // 11. SECTION 9: PLAIN-ENGLISH GLOSSARY
+  // --------------------------------------------------------------------------
+  const GLOSSARY_CAT_LABELS = {
+    safety: "Safety & Law",
+    market: "Market & Data",
+    tech: "AI, 3D & Video",
+    business: "Business & Finance"
+  };
+
+  const GLOSSARY_ITEMS = [
+    // Key essentials first
+    { term: "LOTO (Lockout / Tagout)", cat: "safety", key: true, def: "A mandatory safety procedure before anyone cleans, repairs, or puts a hand inside a machine. You LOCK the main power/hydraulic switch OFF with a personal padlock (only you keep the key) and hang a warning TAG ('Danger — Do Not Turn On') so nobody can accidentally start the machine while someone is inside." },
+    { term: "FX Rate (Foreign Exchange Note)", cat: "market", key: true, def: "How many Indian Rupees equal 1 USD, EUR, GBP, or AED. Market/export sections use the official Dec 24, 2026 FBIL benchmark (₹92.8311/USD), while the cost calculator rounds it to ₹93.00/USD — only a ₹0.17 (0.18%) difference, noted openly for honesty." },
+    { term: "OSH Code 2020", cat: "safety", key: true, def: "India's new unified workplace safety law (Occupational Safety, Health and Working Conditions Code) merging 13 older laws including the Factories Act, 1948. It raised the minimum fine for a fatal lapse from ₹25,000 to ₹5,00,000 and lowered the Safety Officer threshold from 1,000 to 500 workers. Central law is live (Nov 21, 2025); Maharashtra's state rules are still in draft as of Dec 2026." },
+    { term: "DGFASLI / DGOSH vs. NCRB ADSI", cat: "safety", key: true, def: "Two separate Indian government agencies that count factory deaths differently. DGFASLI / DGOSH (Labour Ministry) counts deaths reported by registered factories under factory law; NCRB ADSI (National Crime Records Bureau) counts deaths from police FIRs (which can include unregistered workshops). The report separates them so incompatible counts are never mixed." },
+    { term: "2027 Buffered (3× retry) — ₹121.82 / video", cat: "tech", key: true, def: "A safe 'worst-case' estimate of the pure computer cost for one 90-second, 3-language video (versus Lean ₹41.27). It budgets 2027 standard Gemini Flash prices (after the Dec 31, 2026 intro discount ends), 3× retries for AI/rendering fixes, and paid Indian voiceover: ₹48.13 Gemini AI + ₹10.00 Sarvam voice + ₹63.69 electricity." },
+
+    // Safety, Machines & Regulations
+    { term: "MIDC", cat: "safety", def: "Maharashtra Industrial Development Corporation — government-built industrial zones such as Chakan, Bhosari, Talegaon, and Ranjangaon." },
+    { term: "RO (Pune-I / Pune-II / Baramati)", cat: "safety", def: "Regional Office — the local MIDC office that manages and allocates plots for a cluster of nearby industrial estates." },
+    { term: "DISH Maharashtra", cat: "safety", def: "Directorate of Industrial Safety & Health — the Maharashtra state department that inspects factories, enforces safety laws, and investigates accidents." },
+    { term: "MAH Unit", cat: "safety", def: "Major Accident Hazard factory — plants storing large volumes of dangerous chemicals or gases that face stricter safety inspections and rules." },
+    { term: "MFR 1963", cat: "safety", def: "Maharashtra Factories Rules, 1963 — the older state-level safety rules that continue to apply until Maharashtra finalizes its new OSH draft rules." },
+    { term: "G.S.R. 345(E)", cat: "safety", def: "The official government gazette notice number for India's final central OSH rules notified on May 8, 2026." },
+    { term: "EHS / HSE", cat: "safety", def: "Environment, Health & Safety (also written Health, Safety & Environment) — the department responsible for preventing workplace injuries, pollution, and hazards." },
+    { term: "OSHA", cat: "safety", def: "The US government's workplace safety regulator — the American equivalent of DISH in India." },
+    { term: "ISO 45001", cat: "safety", def: "An international workplace safety management certificate companies earn to prove they follow structured safety practices." },
+    { term: "ISO 3864 / 7010", cat: "safety", def: "International safety sign color and icon standards (yellow = warning, red = danger/stop, green = safe condition)." },
+    { term: "PTW (Permit to Work)", cat: "safety", def: "Written permission signed by a supervisor before risky jobs like welding, tank entry, or high-voltage maintenance." },
+    { term: "PPE", cat: "safety", def: "Personal Protective Equipment — helmets, safety shoes, gloves, goggles, earplugs, and harnesses." },
+    { term: "E-Stop (Emergency Stop)", cat: "safety", def: "The big red mushroom button on a machine. It stops motion fast, but does NOT safely isolate electricity or trapped pressure like LOTO does." },
+    { term: "Light Curtain", cat: "safety", def: "An invisible grid of infrared safety beams across a machine opening; if a hand breaks a beam, the machine stops." },
+    { term: "Pinch Point", cat: "safety", def: "Any gap where two moving machine parts come together and can trap or crush a hand or finger." },
+    { term: "Ram / Die / Bolster", cat: "safety", def: "Main parts of a press machine: Ram = heavy moving upper piston; Die = metal mold shaping the part; Bolster = fixed heavy lower base plate." },
+    { term: "Hydraulic / Pneumatic / Accumulator", cat: "safety", def: "Hydraulic = pressurized oil; Pneumatic = pressurized air; Accumulator = a tank that traps stored pressure even after power is turned OFF." },
+    { term: "Die Safety Block", cat: "safety", def: "A solid yellow metal prop wedged inside the press gap so the heavy upper ram physically cannot drop onto a worker's hands." },
+    { term: "P&ID", cat: "safety", def: "Piping & Instrumentation Diagram — a factory blueprint showing pipes, valves, pumps, and pressure gauges." },
+    { term: "API (in Pharma)", cat: "safety", def: "Active Pharmaceutical Ingredient — the chemical raw material that makes a medicine work (common in Kurkumbh MIDC). Different from software API below." },
+    { term: "Nameplate", cat: "safety", def: "The metal plate bolted onto a machine listing its voltage, power (kW), maximum pressure, and model number." },
+
+    // Market Research & Data Labels
+    { term: "CAGR", cat: "market", def: "Compound Annual Growth Rate — the smoothed average yearly percentage growth over a multi-year period." },
+    { term: "Base Year / Forecast", cat: "market", def: "Base Year is the starting year measured by a market report (e.g., 2025); Forecast is the projected future size (e.g., 2033)." },
+    { term: "Scope-Separated", cat: "market", def: "Keeping different market definitions in separate bars because one firm counts only software ($8.6B) while another counts consulting + engineering ($91.1B)." },
+    { term: "Exact / Proxy / Not publicly reported", cat: "market", def: "Exact = directly published official figure; Proxy = closest verified indirect estimate when no official count exists; Not publicly reported = gap left honest instead of guessing." },
+    { term: "Export Arbitrage", cat: "market", def: "Selling to US/UK/EU/UAE clients below their local studio rates while still earning roughly 4×–8× more than Indian domestic prices." },
+    { term: "ASI", cat: "market", def: "Annual Survey of Industries — India's official yearly survey of registered factory employment and output." },
+    { term: "Udyam / UAP / MSME", cat: "market", def: "Micro, Small & Medium Enterprises registered on India's free government portal (udyamregistration.gov.in)." },
+    { term: "PLI", cat: "market", def: "Production Linked Incentive — Indian government cash incentives encouraging manufacturers to build electronics, EVs, and components in India." },
+    { term: "GeM Portal", cat: "market", def: "Government e-Marketplace (gem.gov.in) — the online procurement portal used by Indian government bodies and PSUs." },
+    { term: "E-4W / EV", cat: "market", def: "Electric Four-Wheeler (electric cars/vans) and Electric Vehicle." },
+    { term: "Census C-16 / C-17", cat: "market", def: "Official Indian Census tables reporting mother tongue (C-16) and second/third languages like English (C-17)." },
+    { term: "FBIL", cat: "market", def: "Financial Benchmarks India Pvt. Ltd. — the official benchmark agency publishing India's daily USD/EUR/GBP/AED exchange rates." },
+    { term: "Lineage Disclosure", cat: "market", def: "Flagging when two companies that look separate actually share ownership or founders (e.g., HSI acquired SafetySkills; TECH EHS & CORE-EHS share ASK-EHS founders)." },
+
+    // AI, 3D & Video Tech
+    { term: "Gemini API", cat: "tech", def: "Google's AI accessed directly by a script (API = a bridge that lets software send machine photos to Gemini and receive structured answers back)." },
+    { term: "Paid Tier / Billing", cat: "tech", def: "Paying Google a few rupees per use instead of the free tier. Important in India because free-tier uploads may be used to train models or reviewed by humans — unsafe for confidential factory photos." },
+    { term: "JSON / Schema", cat: "tech", def: "A neat structured blueprint file (JSON) checked against strict rules (Schema) so AI outputs consistent machine parts, hazards, and LOTO steps." },
+    { term: "Blender 4.5.1 LTS", cat: "tech", def: "Free, open-source 3D software used to model and animate machines. LTS (Long-Term Support) means the stable edition maintained for years." },
+    { term: "bpy", cat: "tech", def: "Blender's built-in Python scripting language — lets our script build the press, lights, guards, and camera automatically." },
+    { term: "EEVEE Next", cat: "tech", def: "Blender's fast real-time rendering engine — produces crisp frames in seconds instead of hours." },
+    { term: "AgX", cat: "tech", def: "Blender's color-handling setting that keeps bright highlights and dark metal balanced and realistic." },
+    { term: "spp (64 spp)", cat: "tech", def: "Samples Per Pixel — how cleanly Blender smooths lighting noise in an image; 64 spp gives sharp, clean visuals." },
+    { term: "CAD / Semi-Realistic", cat: "tech", def: "Clean, sharp-edged industrial 3D style (CAD = engineering look) — recognizable like a real factory machine, much faster than movie-grade CGI." },
+    { term: "Kitbash", cat: "tech", def: "Reusing pre-built 3D parts (switches, lights, frames, bolts) across new client machines to save hours of work." },
+    { term: "Bevel / Chamfer", cat: "tech", def: "Slightly rounding or angling sharp 3D edges so metal catches light realistically instead of looking like flat toy blocks." },
+    { term: "TTS (WaveNet / Bulbul / edge-tts)", cat: "tech", def: "Text-to-Speech AI voiceover in English, Hindi, or Marathi. WaveNet (Google) and Bulbul (Sarvam) allow commercial client use; edge-tts is for personal testing only." },
+    { term: "SRT / mov_text", cat: "tech", def: "Subtitle formats: .srt is a standalone caption file; mov_text embeds captions directly inside the MP4 video." },
+    { term: "UTF-8", cat: "tech", def: "Standard text encoding that displays Marathi and Hindi (Devanagari) script cleanly without garbled boxes." },
+    { term: "FFmpeg / H.264 / AAC", cat: "tech", def: "FFmpeg is the free tool that combines visuals, audio, and subtitles into an MP4 using H.264 (video) and AAC (audio) — playable on every phone and WhatsApp." },
+    { term: "GPL / Non-Commercial", cat: "tech", def: "A software licensing warning (for edge-tts) meaning it is OK for prototyping/internal checks, not safely licensed for paid client deliverables." },
+    { term: "LMS / SCORM", cat: "tech", def: "Learning Management System (company software tracking who watched training videos) and SCORM (the file format LMS platforms require)." },
+
+    // Business & Finance
+    { term: "DFY (Done-For-You)", cat: "business", def: "A service model where the client sends photos/info and you deliver the finished video." },
+    { term: "Retainer", cat: "business", def: "A recurring annual or monthly contract (e.g., ₹90,000/yr) covering ongoing safety videos and updates." },
+    { term: "Tier B (Standard Video)", cat: "business", def: "The sample mid-range pricing package (₹35,000) used as the default in the Break-Even Calculator." },
+    { term: "Contribution Margin (CM)", cat: "business", def: "Money left from one video after paying direct per-video costs (AI, voiceover, power, travel/QA). Example: ₹35,000 − ₹2,422 = ₹32,578 (93.1%)." },
+    { term: "Fixed Cash Overhead", cat: "business", def: "Yearly bills you pay even if you sell zero videos (domain, minimal tools: ₹7,061–₹13,061/yr)." },
+    { term: "Break-Even", cat: "business", def: "How many videos you must sell to cover costs: 1 video covers yearly bills; ~19 videos/yr covers bills plus ₹50,000/month personal income." },
+    { term: "Founder Draw", cat: "business", def: "The monthly personal salary you take home from the business." },
+    { term: "GST / GSTIN / ITC", cat: "business", def: "India's Goods & Services Tax (mandatory registration above ₹20L/yr for services in Maharashtra), tax ID (GSTIN), and Input Tax Credit (ITC) large buyers claim back." },
+    { term: "NDA", cat: "business", def: "Non-Disclosure Agreement — a written contract promising to keep a client's machine photos and accident records confidential." },
+    { term: "Logarithmic Scale", cat: "business", def: "A compressed chart axis used when comparing tiny numbers (₹41) alongside huge numbers (₹9,75,000) so both bars stay visible on one screen." }
+  ];
+
+  let activeGlossaryCat = "all";
+  function renderGlossary() {
+    const q = $("#glossarySearch").value.trim().toLowerCase();
+    const list = GLOSSARY_ITEMS.filter((it) => {
+      if (activeGlossaryCat === "key" && !it.key) return false;
+      if (activeGlossaryCat !== "all" && activeGlossaryCat !== "key" && it.cat !== activeGlossaryCat) return false;
+      if (q && !(it.term + " " + it.def + " " + GLOSSARY_CAT_LABELS[it.cat]).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    $("#glossaryCount").textContent = `${list.length} term${list.length === 1 ? "" : "s"}`;
+    $("#glossaryContainer").innerHTML = list.length ? list.map((it) => `
+      <article class="glossary-card ${it.key ? "is-key" : ""}">
+        <div class="glossary-head">
+          <span class="glossary-term">${it.key ? "&#9733; " : ""}${esc(it.term)}</span>
+          <span class="badge ${it.key ? "badge-proxy" : "badge-npr"}">${esc(GLOSSARY_CAT_LABELS[it.cat])}</span>
+        </div>
+        <p class="glossary-def">${esc(it.def)}</p>
+      </article>
+    `).join("") : `<p style="color:var(--text-muted);font-size:0.86rem">No glossary terms match "${esc(q)}".</p>`;
+  }
+
+  $$("[data-glossary-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeGlossaryCat = btn.dataset.glossaryTab;
+      $$("[data-glossary-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderGlossary();
+    });
+  });
+  $("#glossarySearch").addEventListener("input", renderGlossary);
+
+  // --------------------------------------------------------------------------
+  // 12. TOOLTIPS & INIT
   // --------------------------------------------------------------------------
   function bindTooltips() {
     $$(".tip-el").forEach((el) => {
@@ -830,5 +948,6 @@
   renderStepper();
   renderNarration();
   renderSources();
+  renderGlossary();
   renderAllCharts();
 })();
