@@ -1,6 +1,6 @@
 # Online, India & Global Market Research: Industrial Safety / EHS Training Videos & 3D Technical/Safety Animation
 
-**Research Date / Access Date:** `2026-12-26`  
+**Research Date / Access Date:** `2026-12-26` (Sections 1–7); `2026-12-27` (Section 8 v2 expansion: MSME WTP & combo packaging, `S43`–`S56`)  
 **Scope & Evidence Standard:** Strictly fact-based synthesis of publicly available market research summaries, Indian government releases (PIB, MoSPI, Ministry of MSME), official financial disclosures (IndiaMART, FBIL/RBI/MSEI), marketplace listings, vendor pricing pages, and published industry rate benchmarks. **Zero fabricated numbers, zero blended market definitions, zero unverified estimates.** Where a vendor does not publish pricing or a report excerpt omits a base year, it is explicitly flagged.
 
 > **Important FX Rate Note (Late 2026):** All INR↔USD/GBP/EUR/AED conversions in this report use official **Financial Benchmarks India Pvt. Ltd. (FBIL)** reference exchange rates published in December 2026 (`1 USD = ₹92.8311`, `1 GBP = ₹118.5506`, `1 EUR = ₹99.2074` as of **24 Dec 2026**; `1 AED = ₹25.0874` as of **17 Dec 2026**) `[S41][S42]`. Many older third-party blog benchmarks (written in 2023–2024) quote illustrative conversions at `₹83–84/USD`; those differences are noted explicitly where relevant.
@@ -14,6 +14,7 @@
 3. **Clear pricing gap across Indian tiers:** On IndiaMART, entry-level 3D safety/induction animations list at **₹25,000–₹45,000/min** (`$269–$485` at Dec 2026 FX), whereas established Indian commercial/industrial studios charge **₹80,000–₹2,50,000/min** (`$862–$2,693`) for standard/CAD machinery animation and **₹2,00,000–₹8,00,000+/min** (`$2,154–$8,618+`) for plant walkthroughs or photoreal CGI `[S25][S31][S32]`.
 4. **Enterprise EHS video libraries are mostly quote-based:** HSI (acquired SafetySkills; closed Sep 2022, announced Oct 3, 2022) and Vector Solutions do **not** publish public per-user annual rate cards `[S37][S38][S39]`. By contrast, SafetyCulture lists its core platform at **$0 (up to 10 users)** and **~$24–$29/user/month** `[S40]`, while individual authorized OSHA 10/30 online courses retail publicly at **$59–$89** and **$149–$189** `[S40b]`.
 5. **Structural export arbitrage exists (with execution caveats):** Indian mid-tier CAD/industrial 3D rates (`₹1.25L–₹2.50L/min`, or `$1,347–$2,693` at Dec 2026 FX) sit **~75%–88% below** published mid-tier industrial 3D studio rates in the US (`$6,000–$15,000/min`), UK (`£7,000–£17,500/min`), Germany/EU (`€8,000–€20,000/min`), and Dubai/UAE (`AED 20,000–60,000/min`) `[S32][S34][S35][S36]`. Export-facing Indian agencies, however, price higher than domestic IndiaMART listings to cover EHS accuracy reviews, QA, and multi-timezone delivery `[S33]`.
+6. **Willingness-to-pay reality check (₹15,000+ single video vs. combos — see Section 8):** Because **~99.3%** of India's Udyam/UAP registrations are **Micro enterprises** `[S45]` (revised Apr 2025 limit: ≤₹2.5 Cr investment / ≤₹10 Cr turnover `[S43]`) and basic IS 14489 audits / ISO 45001 MSME Year-1 costs start at **₹25k–₹50k** and **₹30k–₹1.2L** respectively `[S47][S49]`, **small Micro workshops routinely resist paying ₹15,000–₹35,000 for ONE standalone video**. By contrast, **Small/Medium (50–500 workers) and Large/Tier-1/OEM plants** face a **₹3.6L–₹7.5L+/yr** Safety Officer salary benchmark `[S52]` and a **₹5,00,000 minimum fatality fine** under OSH Code Sec. 103 `[S53]` — making **size-tiered multi-video/multi-language/QR-poster combo packages** far stronger than single-video pricing.
 
 ---
 
@@ -353,7 +354,7 @@ Published data indicates that **export-facing Indian studios do not sell at dome
 
 ## 7. Complete Source Registry
 
-> **URL Note:** URLs below are recorded verbatim from verified web-search tool outputs (including Google grounding redirect URLs and canonical official domains observed directly in source outputs). All sources accessed on **2026-12-26**.
+> **URL Note:** URLs below are recorded verbatim from verified web-search tool outputs (including Google grounding redirect URLs and canonical official domains observed directly in source outputs). Sources `S1`–`S42` accessed on **2026-12-26**; Section 8 addendum sources `S43`–`S56` (accessed **2026-12-27**) are listed in **Section 8.5** at the bottom of this document.
 
 | ID | Publisher | Title / Subject | Pub. / Report Year | Exact URL | Access Date |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -428,3 +429,98 @@ Published data indicates that **export-facing Indian studios do not sell at dome
 | **S40b** | 360training / OSHA Training School | Authorized Online OSHA 10 & OSHA 30 Retail Course Pricing | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJNpIjwzsBwskByyr0-ZYBe4Lyjh5lU7vk-ojpei3HTcSbQaFNcZOI41d_stKLZ_WYYTOGvkT4dwFxqtXarSE7AYZbsQxKPB3Q711TEOBUgFvQmy-n5-eP5XoSybe6orexJuqkxfT0RfHVRa3E0XcNtNevR7-pML9Nbkw6hBgmHflPdGfdAW5oboSBTCLRFw_nQ== | 2026-12-26 |
 | **S41** | MSEI (citing FBIL) | Official FBIL USD/GBP/EUR to INR Reference Rates (24 Dec 2026) | 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGUuEsfVNKCk9oy8KhkZTSScqdosXW50rb6mT-IscwRhFlsdd0FvE55VAABWCURMpmjMJCgKoRK8pxVXRSb3hurkiJon4g5tAp3ro9rdutDuM0tbd-WysewFD0dsjppLUMkURRSrk_jzFABOWsQXtEmLyCb9D8detx2sxzhMmku7H0dvw== | 2026-12-26 |
 | **S42** | FBIL (`fbil.org.in`) | Official FBIL AED/USD/GBP/EUR to INR Reference Rates (17 Dec 2026) | 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQzT6riIxCmkfv8kMSAW_FPBKrHe-ZyMuXHPafc2uOI1S5dFr6Qif5Jphr0XFtHlrJTiZ3uSQxL1iUCwUdYFwKW0cBVt_vCyudF2i53Pk= | 2026-12-26 |
+
+---
+
+## 8. Willingness-to-Pay Reality Check: ₹15,000+ Single Video vs. Size-Tiered Combo Packages
+
+> **Founder Question:** *"If we price at ₹15,000+ per video, will Pune/Indian industries actually pay that much per single video? Should we sell size-tiered combos/packages instead?"*  
+> **Evidence-Backed Short Answer:** **Not uniformly.** Micro-scale job shops resist ₹15,000–₹35,000 for *one* standalone clip because of both cash anchoring (subsidized/low-cost compliance options, IndiaMART ₹5k–₹15k/min basic listings) and tiny annual EHS budgets. **Small-to-Medium factories, Tier-1 auto/EV suppliers, and OEM machine builders**, however, operate at dramatically higher compliance cost floors and statutory risk — and **readily buy ₹45,000–₹2,50,000+ multi-video bundles** when tied to audit readiness, multi-language workforce turnover, or OEM customer onboarding. **Size-tiered combo packaging directly solves this bifurcation.**
+
+### 8.1 MSME Size Distribution & Financial Capacity (Official Government Data)
+
+#### Revised MSME Classification (Effective April 1, 2025 — Gazette Notification `S.O. 1364(E)`) `[S43][S44]`
+
+Both investment **and** annual turnover limits must be met simultaneously (composite criteria; exports are excluded from turnover calculation):
+
+| Category | Investment in Plant & Machinery / Equipment | Annual Turnover Limit |
+| :--- | :--- | :--- |
+| **Micro Enterprises** | Up to **₹2.5 crore** | Up to **₹10 crore** |
+| **Small Enterprises** | Up to **₹25 crore** | Up to **₹100 crore** |
+| **Medium Enterprises** | Up to **₹125 crore** | Up to **₹500 crore** |
+
+#### Udyam + UAP Size Skew (India & Maharashtra Context)
+
+- **Extreme micro concentration:** According to Ministry of MSME / SIDBI / Parliamentary Committee analyses of the Udyam + UAP registry, **Micro enterprises account for ~99.3%** of all registered MSMEs, **Small enterprises ~0.62%**, and **Medium enterprises ~0.05%** *(note: certain monthly cut-offs round Medium near ~0.1%; residual ~0.03% reflects rounding across cut-offs)* `[S45]`.
+- **Maharashtra average headcount proxy (all sectors, NOT manufacturing-only):** As of **30 November 2026**, Maharashtra's **1.27 crore** Udyam/UAP enterprises (`12.38%` of India's `10.26 crore`) report **4.27 crore** total employment `[S15]`. Pure arithmetic (`4.27 ÷ 1.27`) yields **~3.36 reported workers per registered enterprise** across *all* sectors combined (note: trading and informal UAP micro-firms pull this average far below active MIDC factory plants).
+- **Working-capital & credit formalization (late-2026 context):** While cash flow stays tight for Micro workshops, credit infrastructure for formalized Small/Medium suppliers is expanding — TReDS invoice discounting surged to **₹3.47 lakh crore in FY 2025–26**, bank credit outstanding to MSMEs climbed from **₹31.09 lakh crore** (31 Mar 2025) to **₹42.89 lakh crore** (30 Sep 2026), and the Credit Guarantee Scheme (CGS) ceiling rose from ₹5 crore to **₹10 crore** (`7,40,071` guarantees totaling **₹1,41,292 crore** approved in Maharashtra over five years) `[S46]`.
+
+> **Data Gap Note:** Official state-level *median revenue* specifically for Bhosari/Chakan Micro manufacturing job shops is **not publicly reported** by MoSPI/Udyam. Accordingly, this report uses **official statutory ceilings (`S.O. 1364(E)`), Udyam tier shares, and verified compliance/audit fees below** rather than inventing workshop revenues.
+
+---
+
+### 8.2 Verified Compliance, Safety & L&D Spend Benchmarks in India
+
+What Indian factories *actually* pay for safety compliance, staff, and training anchors what feels "cheap" versus "expensive":
+
+| Cost / Risk Anchor | Verified Indian Benchmark (INR / USD) | Scope & Basis | Source |
+| :--- | :--- | :--- | :--- |
+| **IS 14489:2018 Safety Audit (DISH/third-party)** | **₹25,000 – ₹50,000** *(small/low-risk; very small quotes from ~₹18k)*; **₹50,000 – ₹1,50,000** *(medium)*; **₹1,00,000 – ₹3,00,000+** *(large/MAH process)* | Code of Practice for OSH Audit (2–3 man-days small; week+ MAH), excl. 18% GST & outstation travel | `[S47][S48]` |
+| **Pressure Vessel Statutory Testing** *(DISH Competent Person)* | **₹3,000 – ₹15,000 per vessel** | Hydraulic/pneumatic & UT thickness testing; separate from general IS 14489 audit | `[S47]` |
+| **ISO 45001:2018 Certification (MSME, 10–50 workers)** | **Year 1: ₹30,000 – ₹1,20,000 + GST** *(Consulting ₹15k–₹50k + IAF CB Stage 1–2 audit ₹20k–₹60k)*; **Surveillance Yr 2–3: ₹10,000 – ₹25,000/yr** | Single-site MSME; IMS bundling (9001+14001+45001) saves 25%–40%. Unaccredited ₹5k–₹10k certificates rejected by GeM/auditors | `[S49][S50]` |
+| **MSME Sustainable (ZED) Certification Subsidy** | **80% subsidy (Micro)**, **60% (Small)**, **50% (Medium)** *(100% women-owned; +10% stackable SC/ST/special; ₹10,000 joining reward)* | Govt. of India subsidy scheme making Bronze certification effectively free — **reinforces low-cash mindset in Micro tier** | `[S51]` |
+| **Safety Officer Salary (Pune / Maharashtra)** | **Entry (0–3 yr): ₹1.5L – ₹3.5L/yr**; **Mid (3–7 yr): ₹3.5L – ₹7.5L/yr** *(median ~₹30k–₹35k/mo = ₹3.6L–₹4.2L/yr)*; **Senior/EHS Mgr (7–12+ yr): ₹7.0L – ₹15.0L+/yr** | Aggregated Pune/MH hiring portal data (Naukri / Indeed) | `[S52]` |
+| **OSH Code 2020 — Fatal Accident Penalty (Sec. 103(1)(a))** | **Min ₹5,00,000 fine** *(≥50% to victim's legal heirs)* **and/or up to 2 yrs imprisonment**; **2× for repeat offense** (Sec. 103(2)) | Statutory penalty for safety-duty contravention causing death | `[S53]` |
+| **OSH Code 2020 — Hazardous Process Breach (Sec. 102)** | **Up to ₹5,00,000 fine** + up to **2 yrs imprisonment** + **₹25,000/day** continuing contravention | Applies to hazardous process violations; Safety Officer thresholds: **500+ workers** (general) / **250+ workers** (construction/specified) | `[S53]` |
+| **India Corporate L&D Spend per Learner Seat** *(secondary benchmark)* | **~USD 156 / seat / yr** *(older reports cite ~₹13,000; **₹14,482** at Dec 24, 2026 FBIL `₹92.8311/$`)*; broad budgets historically ~**1%–2%** of employee cost | Predominantly formal corporate / GCC / enterprise L&D (NOT informal Micro workshops — **scope warning**) | `[S54][S54b]` |
+| **Global Contrast: ATD *State of the Industry*** | **2023 data (2024 rpt): $1,283/emp**; **2024 data (2025 rpt): $1,254/emp**; **2025 data (2026 rpt): $846/emp** *(16.7 hrs)* | Direct learning expenditure excl. employee salary time (~**5.4×** India's ~$156 benchmark using 2025 ATD data; ~**8.0×** using 2024 ATD data) | `[S55]` |
+
+*Note:* India's broader corporate training market is tracked at **~$10.8B–$12.2B → $15.2B+** (~12%–13.4% CAGR) by secondary/IMARC trackers `[S54c]`, heavily skewed toward IT/GCC/BFSI rather than shop-floor MSMEs.
+
+---
+
+### 8.3 Price Sensitivity & WTP Comparison Across Factory Tiers (Single Video vs. Combo)
+
+Combining IndiaMART price anchors (`₹5k–₹15k/min` basic; `₹25k–₹45k/min` 3D; `₹25k–₹35k/project` starter `[S25]`), studio quotes (`₹80k–₹2.5L/min` `[S31][S32]`), and the compliance anchors above explains **why a single ₹15k–₹35k price tag triggers completely different reactions by buyer tier**:
+
+| Buyer Tier *(Illustrative Headcount)* | Compliance & Budget Anchor *(Verified Proxies)* | Reaction to **₹15,000–₹35,000 for 1 Standalone Video** | Better-Fit Offer Structure *(Price-Anchor Logic)* |
+| :--- | :--- | :--- | :--- |
+| **Micro Workshop** *(10–25 workers; e.g., small Bhosari/Pimpri job shop)* | ZED 80% subsidized `[S51]`; no full-time Safety Officer; basic IS 14489 `₹18k–₹25k` `[S48]`; owner compares to IndiaMART `₹5k–₹15k/min` basic clips `[S25]` | **High resistance.** One ₹18k–₹35k video can equal **70%–100%+ of an entire small audit fee** and feels like a discretionary marketing cost unless triggered by an inspector notice or OEM vendor audit | **Low-entry Starter Combo** (e.g., 2 short 45s core hazard/LOTO clips + shop-floor QR posters) OR **cluster/shared generic pack** priced below a full IS 14489 audit (`~₹10k–₹15k` total) |
+| **Small Factory** *(25–100 workers; Tier-2 auto/eng.)* | IS 14489 `₹25k–₹50k` `[S47]`; ISO 45001 Yr 1 `₹30k–₹1.2L` `[S49]`; often junior Safety Officer `₹1.5L–₹3.5L/yr` `[S52]` | **Moderate resistance for 1 generic video; acceptable if bundled** with client-audit closure, multi-language output, and printable SOPs | **Focused Compliance Pack** (2–3 videos covering top hazards + EN/HI/MR + audit-ready QR posters) priced inside the **₹25k–₹50k** band matching ISO/IS 14489 line items |
+| **Medium Plant** *(100–250/500 workers; Tier-1/2 Chakan, Talegaon, Ranjangaon)* | Safety Officer `₹3.5L–₹7.5L/yr` `[S52]`; IS 14489 `₹50k–₹1.5L` `[S47]`; OSH Code 250/500 threshold & **₹5L min fatality fine** `[S53]`; *illustrative* L&D proxy: 150 staff × ₹14.5k *(if corporate norm)* — note factory floor spend is typically far lower than corporate IT | **Low resistance** — ₹18k–₹35k/video is **<5%–10% of one mid-level Safety Officer's annual salary** (`₹3.6L–₹7.5L/yr`) and **≤7%** of the ₹5L minimum fatal fine | **Multi-Video Compliance Bundle** (**₹45k–₹95k+**: 3–5 custom machine/LOTO/emergency videos in EN/HI/MR + supervisor checklist + QR posters + annual update option) |
+| **Large Plant / OEM / Export** *(500+ workers or machine builders)* | Senior EHS Mgr `₹7L–₹15L+/yr` `[S52]`; MAH audit `₹1L–₹3L+` `[S47]`; studio quotes `₹80k–₹2.5L+/min` `[S31][S32]`; US/EU OEM alternatives `$6k–$20k/min` `[S34][S35]` | **Readily pays ₹15k–₹35k+/video** — frequently views `<₹50k` as *suspiciously cheap* unless backed by clean CAD/3D proof & EHS review | **Enterprise / OEM Suite** (**₹1.25L–₹3L+ domestic**; **$850–$5,000+ export**): multi-machine series, dealer/customer SOP videos, LMS/SCORM, multi-language & annual retainer |
+
+*Methodological note:* The column above distinguishes **verified market/statutory benchmarks** (cited with `[S#]`) from **strategic offer-fit reasoning** (the final column). Note that `₹15k–₹35k` is **not** a universal ceiling — it is simply too heavy *per single unbundled video* for Micro workshops.
+
+---
+
+### 8.4 Five Fact-Backed Packaging Levers (Why Combos Win in India)
+
+1. **Eliminate "hidden add-on" friction via EN/HI/MR bundling:** Indian studios commonly charge **₹8,000–₹30,000 *per extra language*** for VO dubbing & subtitles `[S30][S33]`. Bundling English + Hindi + Marathi into one transparent combo directly removes a major budget surprise for Maharashtra plants employing migrant shop-floor workers while costing minimal incremental expense when generated via modern script/TTS pipelines.
+2. **Machine-cluster bundling (reuse one 3D rig across multiple clips):** Remember the **front-loaded 3D modeling rule** `[S31][S35]` — building the machine rig, safety guards, lighting, and worker model dominates production cost. Bundling **SOP + LOTO + Emergency/Pinch-Point** as 3 short clips from the *same* 3D scene cuts effective cost per video sharply for the studio while giving the buyer 3× the perceived deliverable count ("₹16k effective per video" inside a ₹48k 3-video bundle vs. "₹35k for one video").
+3. **Shop-floor QR-code laminated posters linked to <60s mobile/WhatsApp clips:** Indian manufacturing microlearning platforms document rapid adoption of **machine-side oil-resistant QR labels and bilingual zone posters** linking workers directly to <60-second visual SOPs — solving shift rotations, high contract-worker turnover, literacy/language diversity, and digital timestamped audit trails required under Factories Act / ISO 45001 / SEDEX-WRAP audits `[S56]`. Adding printable laminated QR posters turns an intangible MP4 into a **visible, inspector-ready physical artifact** on the factory wall!
+4. **Annual refresher & SOP-update retainers:** ISO 45001 requires **annual surveillance audits in Years 2 and 3** (`₹10,000–₹25,000/yr` to the certification body `[S49]`), and IS 14489 audits recur biennially for hazardous plants `[S47]`. Positioning a low-friction annual update/refresher retainer (e.g., updating PPE/guard revisions, adding new hazard clips, re-exporting QR links) maps cleanly onto an existing recurring compliance calendar rather than fighting for one-off ad-hoc budgets.
+5. **OEM / Machine-Builder & EHS Consultant B2B2B bundles:** Selling **one** CAD-to-3D safety + operating video combo to an **OEM machine builder** (who ships the same press/CNC/packaging machine to 20–200 MSME buyers) or an **EHS auditor** (who serves dozens of MIDC plants) bypasses Micro-workshop price sensitivity entirely — the *OEM/auditor* absorbs the production fee once and multiplies its value across every end-buyer installation.
+
+---
+
+### 8.5 Source Registry Addendum — Section 8 (`S43`–`S56`, Accessed `2026-12-27`)
+
+| ID | Publisher | Title / Subject | Pub. / Report Year | Exact URL | Access Date |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **S43** | Ministry of MSME (`msme.gov.in`) | Revised MSME Classification Notification `S.O. 1364(E)` (Effective Apr 1, 2025) | 2025 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgVG2b1fFzHhQTT9pAYkOmg4qUTIyTWmsRxYtA-MAQSrPm32EkX_snDrmP6ZMlS9D5JmhCJqIiMk37Zvi56fGLGFQJw47m01nnFlv_C-zCbS3HJqUYWgtwsJ2hVM6pl-GudBGUN0owejC8kcxoo5DEhiW--nwXDN8R8Xe4jN2fJyfaQn-jo-Q= | 2026-12-27 |
+| **S44** | PIB (Govt. of India) / TallySolutions | Revised Composite MSME Investment & Turnover Limits (Exports Excluded) | 2025 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGTaAjQ_nP8ILRLedVcj3HphuWCsfuKpmlPbl-5WtFDeBXl194mAqe_TaeIaVdRt3Am0EFAdupFyW7-fUMQtkQNVQxLvYDPnRx2hwrRvtJucSx7rKMs00fqgNZDWq4v6LGX1aoKUIGbTqt-Rs4BBY= | 2026-12-27 |
+| **S45** | SIDBI / Sansad.in (Parliamentary Committee) | Udyam + UAP Share: Micro (~99.3%), Small (~0.62%), Medium (~0.05%) | 2024–2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQErBfojozbp_s_wt70Sz_ETQpjcB1UBosQMuy1D1_xKyVVgqrJxOC12iFwivOZZq6k76fH7VDHFDXTJvhHu8t1c3O_lLs9CeV1EkS3yN24rh20d8oF90dmiEzbbks4Uvgm272p_zl7uzXnl1eYyy3sVHzsRzj4egf46cxmAkDTCGDKxjkQh8EJ83Qky8Di6XA== | 2026-12-27 |
+| **S46** | PIB (Govt. of India) | MSME Bank Credit (`₹42.89L Cr`), TReDS (`₹3.47L Cr`), CGS Maharashtra Guarantees | 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUDdVBrM8kwjQpGajohgWX-0yT3lkKZGrd-vC_Kel2ZX9hkJUuytJpGvrHw59lM3gyTsLdHzW1yj4R2c9mPeFw8YXdWIeJOPZdS9phWY-znKdg52XPjK2SbggUKWEfbKOsaXq-7ORX7M5WXC77WD1i_Q== | 2026-12-27 |
+| **S47** | DGFASLI / MSMEmart / IndiaMART / Scribd | IS 14489:2018 Safety Audit & Pressure Vessel Testing Fee Ranges (INR) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGeE7xE-6XmZqva8fp2TqxjpzX02_1pVbLgq6ubTvwsr5MM_Sx-WpTO9K2GO6z2XNLOsWKpaYhBn-cZ-q0_1MCulvkobSMr0_lU6la1Bnm4uuNwjUoSfha8VeMQ1lj8n3eLySufTkJaj3vzeFZ7mX9CkIt2aj-EWGN-AdhFQ1FoMQ== | 2026-12-27 |
+| **S48** | IndiaMART / MSMEmart | Low-Risk / Small-Unit IS 14489 Safety Audit Listings (from ₹18k–₹25k) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhralDQ_mwnRoTx8qqW0y7woxqAsFoIp-v1Rj7IEL4ZdHhAMF0Fh8FXHUe1zJwiqoltqWwtFcljphKLRyN1Gd7b-oE6xMxISS3i5q3LIUq38dc8_YILjIJ2p_tFuxvoJYMwiRvTiCiFP-PtyvEd-3cKbZGs073AONO8XTZD77Qkt6ROm-Ek8MDb3y | 2026-12-27 |
+| **S49** | iPro Solutions / Lakshy / Proceva | ISO 45001:2018 Certification, Consulting & Surveillance Cost India (INR) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbUFUjYmc3WnGMwYylmWgUSS_N29FUIt-AMsg36hkKuKmMCbJa87DY2aV2MkDt_XIiXGKzRtBePKq7ImhJbb8AIlJKwmD6TmnbarNo2VA2xLUD9PMsyoIqIbYOZhQDB5lMvE8n0p7I6ld7-2KDzNO3zPdI_AzhXYlhT_TiWq4zBDT8ILdgVOg= | 2026-12-27 |
+| **S50** | Qualitech Management / UniCX | Unaccredited ISO Certificate Warning & MSME Cost Drivers (IAF MD 5) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdrw3R1vLIoaaNahx5x2jpDW75lKhynPrKfvMwGgkZikX_evppZkUaoLeWUHFnEn-EmJAQ4RHCd16p3CtVMbt1Tu7SnRGoRhi_mFKTTk5EjFEfL_XSOFrFvl07OTfix37uFM-NdfDOS8PipM9ZROLggGZDj4dAONKjrRYPAg== | 2026-12-27 |
+| **S51** | Ministry of MSME (`msme.gov.in`) / PIB | MSME Sustainable (ZED) Certification Subsidies (80% / 60% / 50% & ₹10K Reward) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFw4jz5NHAFGLKoO_G0XMPjIYBmWRoQn0p9XnEdKQhxWJq7qs28QIDpnmY06BzpnPLslaksYXaZm8chWIYkBaXn8gdP0o_9aNN2UISnFZzQb9dd3x6as7A0KIROBbnqQSUeOsUGSlfnGLRcRYZ6vw== | 2026-12-27 |
+| **S52** | Naukri / Indeed | Safety Officer Salary Benchmarks — Pune / Maharashtra (Annual INR) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6vhKxHaCz7E7wBON-QuV4H3alMAaOesZ0TwkY6lcb5pG4EYfI2LpOPLSsqLXRUz1-xzaDC60r_YoFIldbK5cGbrP56YPSx5OvXD8-t6JbrByfXSeFwfxhhNNYVc9F8hjIEEDMTpfNzajB | 2026-12-27 |
+| **S53** | Indian Kanoon / Acts of India / Lawrbit | OSH Code 2020 — Sec. 103 (₹5L min fatality fine), Sec. 102, 250/500 Thresholds | 2020 (status 2025–2026) | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXAkjUITU1cISR0O6Dg23bcw-Zz3wXHUcZlJ0Q_A2wwijgFZ4rEjHu6l_Zw1S7JB3hsDfn_pNuxCUZO7iTIV6sD6d-zTr05DqHKSWL86Ct3duRNXhCHeLlKPLMA58= | 2026-12-27 |
+| **S54** | Sonu Sharma (secondary L&D benchmark) | India External Corporate L&D Spend per Learner Seat (~$156/seat) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3uQ5xgnrpDqzvdg9PzoehSGvZYFnetfABoQEFAM6PaZ31PfqVqFoAsnofW2WiZlFLH5bQn7YoyY166R2egf9o8BIjoItCwF_kXkCcMGn7Gi0mpzHnw874G59pBS0RY1qaXx3o_VDw== | 2026-12-27 |
+| **S54b** | Entrepreneur India | Historical Indian Corporate Training Budget Share (~1%–2% of Employee Cost) | 2024 / 2025 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2KXXNv8nJtS-y155JhQnJE0Hc6h3mhwtcswBGNtVdVgSJ44RInhP25Ma6eDrH5OPQ2g3Ssp_r0xx9tYLL614KaJtOUtTK7evM-lppCoVY3uVx7_gD3hbXKG-eJgs8x0doavWelOUu15CsDKWYU-fDvE-hvQwT4VlIMi2Z1ZnYE1rXA3AluosdkxzG0vqxAbuX2SuQB8K8S0abk8082PvvQII= | 2026-12-27 |
+| **S54c** | IMARC Group / Mindskillz | India Corporate Training Market Size ($10.8B–$15.2B+, 12%–13.4% CAGR) | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQET66aJL1KIGM84BIm4Mnfo19S2F_Fk9q4ELgEnRAwf54aNsgQ-ZK_LmSkaYiSMk1IELk1EcXKYAFE-ynGP13aHEf8_GPo4q2BKGxR2cgHqAfa2DL_hSFBNXRIn5v2wGGCgQTIfRH-LAkv_X4GHgnSKo | 2026-12-27 |
+| **S55** | ATD (`td.org`) / TrainingCost / CertScope | *State of the Industry* Direct Learning Expenditure per Employee (2023–2025 data) | 2024–2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7wV26H3FIR1Ru0p-SbFobm6GUwVUOKm3nbk1c65g8hXJnJo_xgTkkUdPxka2yP6QM9ILWX6CwQmeaoO3QtUSk1efPbG_vqQUOEEODQ2F7UzVHU5dsJZwdzYBiaoTGFuniUUzwC3BUrbFVbOHJGPdN1Y83reG60XPNuqkygPV8NGvqqudBtxZYQh34Hwc8OhqQD9H9CsXg3J9qCA== | 2026-12-27 |
+| **S56** | Qrelix / AlphaLearn / LearningOwl / Mokbuzz | Shop-Floor QR-Code Safety Training & Microlearning Adoption in Indian Factories | 2025 / 2026 | https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENL6pZ7Nmt9H7mmTNIoaJV6pZ7Nmt9H7mmTNIoaJV1tjtHk4Mq6fwnF8mVpYDBaMquTO_ALV6bd4HXf-u7vXw7w4gKBuAeFuL0J6yYuLE5eft6PXT5kfUFFS8KGfXTuptCUoE0lSqDiy9NEw | 2026-12-27 |

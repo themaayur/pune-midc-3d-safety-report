@@ -58,31 +58,32 @@
     { id: 25, name: "Tripo AI", tier: "T3", hq: "Beijing (China)", offering: "Image/text-to-3D mesh generator", style: "Polygonal AI mesh", mr: false, mrLabel: "N/A (asset tool)", tech: "AI", pricing: "$0 / ~$20/mo+", priceType: "public", gap: "Non-CAD artifacts; no rig/video", strengths: "Quad remesh + API drafting for background props.", url: "https://www.tripo3d.ai", lineage: "", qx: 84, qy: 38 }
   ];
 
-  // Lightbox gallery metadata
+  // Lightbox gallery metadata (v2 Cycles OptiX RTX 3060)
   const GALLERY_ITEMS = [
     { src: "assets/images/style_spectrum.jpg", badge: "AI Conceptual Illustration", badgeClass: "badge-ai", title: "Visual Style Spectrum — Semi-Realistic Sweet Spot", caption: "Illustrates why clean chamfered CAD-like 3D beats clip-art 2D and expensive photoreal CGI for factory safety comprehension.", meta: "Conceptual art direction" },
     { src: "assets/images/loto_pinch_concept.jpg", badge: "AI Conceptual Illustration", badgeClass: "badge-ai", title: "Hydraulic Press Pinch-Point & LOTO Concept", caption: "Mood reference framing pinch-zone danger before LOTO isolation. Not a technical engineering drawing or actual Blender render.", meta: "Storyboard concept" },
-    { src: "assets/images/blender_press_render.png", badge: "Actual Blender 4.5 EEVEE Next Render", badgeClass: "badge-blender", title: "Hero Render — 100-Ton H-Frame Hydraulic Press", caption: "Produced directly via workflow/scripts/build_press_scene_bpy.py on Blender 4.5.1 LTS (AgX color management, bevelled steel, ISO 3864 colors).", meta: "1600×900 • 64 spp • 25.83 s • 86.18 MB peak" },
-    { src: "assets/images/blender_press_loto_frame.png", badge: "Actual Blender 4.5 EEVEE Next Render", badgeClass: "badge-blender", title: "LOTO Verification Frame — Padlock & Safety Die Block", caption: "Post-compile render demonstrating main electrical disconnect OFF, red personal padlock, DANGER tag, 0-bar safe gauge mark, and yellow die safety prop block.", meta: "1600×900 • 64 spp • 1.50 s post-compile" },
-    { src: "assets/images/pipeline_concept.jpg", badge: "AI Conceptual Illustration", badgeClass: "badge-ai", title: "Photo → Gemini → Blender → Shop-Floor Video Concept", caption: "Editorial diagram showing client photo intake converting into semi-realistic localized safety video.", meta: "Conceptual illustration" }
+    { src: "assets/images/blender_press_render.png", badge: "Actual Blender 4.5 Cycles OptiX Render", badgeClass: "badge-blender", title: "Hero Render — 2.85 m Press + 1.72 m Worker (World Scale)", caption: "Produced directly via workflow/scripts/build_press_scene_bpy.py on Blender 4.5.1 LTS Cycles OptiX (RTX 3060 + OpenImageDenoise + AgX).", meta: "1280×720 • 64 spp • 5.15 s • 485.72 MB VRAM" },
+    { src: "assets/images/blender_press_loto_frame.png", badge: "Actual Blender 4.5 Cycles OptiX Render", badgeClass: "badge-blender", title: "LOTO Verification Close-Up — Padlock, Valve & Die Block", caption: "Unobstructed close-up demonstrating electrical disconnect OFF, red personal padlock, DANGER tag, closed ball valve, green 0-bar pressure gauge, and yellow die safety prop block.", meta: "1280×720 • 64 spp • 5.32 s OptiX + OIDN" },
+    { src: "assets/images/pipeline_concept.jpg", badge: "AI Conceptual Illustration", badgeClass: "badge-ai", title: "Photo → Gemini → Blender → Shop-Floor Video Concept", caption: "Editorial diagram showing client photo intake converting into semi-realistic localized safety video.", meta: "Conceptual illustration" },
+    { src: "assets/images/blender_worker_story_frame.png", badge: "Actual Blender 4.5 Cycles OptiX Render", badgeClass: "badge-blender", title: "Story Beat — 1.72 m Worker Reaching Pedestal / Pinch Zone", caption: "Mid-action animated story frame showing articulated hi-vis PPE worker approaching control pedestal while red pinch-point warning pulses (Stop ≠ Energy Isolation).", meta: "1280×720 • 64 spp • 5.70 s OptiX + OIDN" }
   ];
 
-  // 7-Stage Pipeline Stepper
+  // 7-Stage Pipeline Stepper (v2 World Scale + Phase 0 Free API + Cycles OptiX)
   const PIPELINE_STAGES = [
-    { num: "01", name: "Photo Capture", time: "1.5–2 hrs (site or remote)", cost: "₹0 remote / ~₹800 travel", tools: "Smartphone + Tape Measure", desc: "Capture 8–10 structured angles: front, left/right 3/4, mandatory REAR view (hidden hydraulic packs & accumulators), die gap close-up, control pedestal/E-stop, main disconnect hasp, pressure gauge, and nameplate (blur serials if NDA requires).", guardrail: "Missing rear photo = risk of omitting secondary hydraulic/pneumatic energy sources." },
-    { num: "02", name: "Gemini Vision → JSON", time: "0.5 hr (prompt + run)", cost: "₹4.60 lean / ₹48.13 buffered", tools: "google-genai SDK (Paid Tier!)", desc: "Converts photos into schema-validated machine_safety_spec.json (temperature 0.1, response_mime_type=application/json). Tags every component as verified_photo, measured_site, or inferred_requires_check.", guardrail: "CRITICAL: India unpaid Gemini API allows training/human review. Paid Cloud Billing REQUIRED (--confirm-paid-or-public gate)." },
-    { num: "03", name: "Human Spec Review", time: "1.0–1.5 hrs", cost: "Founder labor", tools: "OEM Manual + P&ID", desc: "Verify electrical voltage/kW, max hydraulic bar, accumulator pre-charge, and unverified_measurements list directly against nameplate & client P&ID before touching Blender.", guardrail: "Never assume E-Stop or light curtain replaces physical Lockout/Tagout." },
-    { num: "04", name: "Blender 4.5 Assembly", time: "3–8 hrs (kitbash reuse!)", cost: "₹0 software + ~₹23 power", tools: "Blender 4.5.1 LTS + bpy", desc: "Build clean chamfered (Bevel + WeightedNormal) CAD-like steel frame, animated upper ram, light curtains, rotary disconnect, padlock/hasp, 0-bar gauge & yellow die block using ISO 3864-1 colors.", guardrail: "Kitbash asset reuse cuts build time from ~8 hrs → ~3–4 hrs after initial archetypes." },
-    { num: "05", name: "EEVEE Next Render", time: "0.5–2 hrs local GPU", cost: "₹14–₹40 local electricity", tools: "BLENDER_EEVEE_NEXT + AgX", desc: "Render 1600×900/1080p key stills + short animated loops (96-frame press cycle, valve turn, gauge sweep). Avoid rendering 2,160 static frames — cuts render time by 60–75%.", guardrail: "Check Vulkan opt-in stability with local GPU driver before batch runs." },
+    { num: "01", name: "World-Scale Intake", time: "1.5–2 hrs (site or remote)", cost: "₹0 remote / ~₹800–900 travel", tools: "Tier A/B/C Calibration", desc: "3-tier metric intake (1 unit = 1 m, 1.72 m human anchor): Tier A tape-measured H×W×D + A4/1m marker; Tier B front+side orthographic silhouette refs (--ref-front/--ref-side); Tier C OEM catalog datasheet. Always include REAR view for hidden hydraulic packs.", guardrail: "Missing rear photo = risk of omitting secondary hydraulic/pneumatic energy sources." },
+    { num: "02", name: "Gemini Vision → JSON", time: "0.5 hr (prompt + run)", cost: "₹4.60 lean / ₹48.13 buffered", tools: "free-public-test / paid-client", desc: "Phase 0 tests public/synthetic photos via --mode free-public-test (check live RPM/TPM/RPD quotas at aistudio.google.com/rate-limit). Real client photos require --mode paid-client --confirm-paid-billing to generate v2.0.0 schema JSON.", guardrail: "CRITICAL: India unpaid Gemini API allows training/human review. NEVER upload client NDA photos on free tier." },
+    { num: "03", name: "Human Spec Review", time: "1.0–1.5 hrs", cost: "Founder labor", tools: "OEM Manual + P&ID", desc: "Verify electrical voltage/kW, max hydraulic bar, accumulator pre-charge, and 1.72 m ergonomic reach heights directly against nameplate & client P&ID before Blender assembly.", guardrail: "Never assume E-Stop or light curtain replaces physical Lockout/Tagout." },
+    { num: "04", name: "Blender 4.5 Rigging", time: "3–8 hrs (kitbash reuse!)", cost: "₹0 software + ~₹18 power", tools: "Blender 4.5.1 + 1.72m Worker", desc: "Build world-scale press (2.85 × 1.65 × 1.15 m), power pack, hoses, light curtains, disconnect padlock, 0-bar gauge & articulated 1.72 m hi-vis worker animating the 5-beat LOTO story.", guardrail: "Kitbash rig reuse across Pack M/L clips cuts effective build time per clip sharply." },
+    { num: "05", name: "Cycles OptiX Render", time: "5.4s/still • 2.5s/anim fr", cost: "₹24.75 lean / ₹72.65 buf. power", tools: "RTX 3060 OPTIX + OIDN", desc: "Measured locally on RTX 3060 (170 W TDP, <500 MB VRAM used of 12 GB): 1280×720 64 spp = 5.15–5.70 s/still; 336-frame 960×540 16 spp story = 844.88 s (2.515 s/frame). Hybrid loops save 60–75% render time.", guardrail: "MSEDCL FY26–27 LT-I(B) power basis: ₹19.3024/kWh incl. 16% electricity duty." },
     { num: "06", name: "EN / HI / MR TTS & SRT", time: "1.0–1.5 hrs", cost: "₹0 GCP free / ₹10 Sarvam", tools: "GCP WaveNet / Sarvam Bulbul", desc: "Generate time-aligned UTF-8 .srt files and natural shop-floor audio in English (en-IN), Hindi (hi-IN), and Marathi (mr-IN), keeping familiar English nouns like E-Stop & LOTO.", guardrail: "NO edge-tts in commercial deliverables (GPL wrapper, no Microsoft commercial rights)." },
-    { num: "07", name: "FFmpeg + EHS Sign-Off", time: "1.0 hr + client review", cost: "₹0 FFmpeg + ₹1,500 QA buf.", tools: "FFmpeg 9.1 (H.264 + mov_text)", desc: "Mux frames/stills + AAC + UTF-8 mov_text subtitles into WhatsApp-ready MP4 (<12 MB). Collect written EHS officer approval before shifting qa_signoff.status out of draft_ai_generated.", guardrail: "Mandatory disclaimer card on start/end; native Marathi/Hindi check aloud." }
+    { num: "07", name: "FFmpeg + QR + Sign-Off", time: "1.0 hr + client review", cost: "₹0 FFmpeg + QA/QR buf.", tools: "FFmpeg 9.1 (H.264 + mov_text)", desc: "Mux stills/animated sequences + AAC + UTF-8 mov_text subtitles into WhatsApp-ready MP4. Pair with printable laminated QR posters & get written EHS officer approval before release.", guardrail: "Mandatory disclaimer card on start/end; native Marathi/Hindi check aloud." }
   ];
 
   // Exact verbatim narration cues from workflow/examples/hydraulic_press_loto.json
   const NARRATION = {
     en: [
       { id: "N1", t: "0.5–11.5s", text: "A 100-ton hydraulic press delivers massive crushing force. Before clearing a jam or servicing dies, never rely on the Stop button or light curtain alone." },
-      { id: "N2", t: "12.5–26.5s", text: "Three deadly energy sources stay hidden inside: 415-volt electrical power, 210-bar trapped hydraulic pressure, and gravity pulling down a 1.4-ton upper ram." },
+      { id: "N2", t: "12.5–26.5s", text: "Three deadly energy sources stay hidden inside: 415-volt electrical power, 210-bar trapped hydraulic pressure, and gravity pulling down the heavy upper ram." },
       { id: "N3", t: "28.0–42.0s", text: "Step one: notify all nearby operators. Step two: perform a normal shutdown using the control panel. Remember, an E-Stop is NOT energy isolation." },
       { id: "N4", t: "43.0–58.0s", text: "Step three: turn the main electrical disconnect switch to OFF and close the hydraulic supply valve. Step four: snap on a hasp, your personal red padlock, and your completed Danger tag." },
       { id: "N5", t: "59.0–74.0s", text: "Step five: bleed hydraulic pressure until the gauge reads zero bar. Insert rated yellow mechanical die safety blocks squarely before placing hands inside the die space." },
@@ -90,7 +91,7 @@
     ],
     hi: [
       { id: "N1", t: "0.5–11.5s", text: "100-टन हाइड्रोलिक प्रेस भारी दबाव से काम करती है। जाम हटाने या डाई की मरम्मत से पहले केवल स्टॉप बटन या लाइट कर्टन पर कभी भरोसा न करें।" },
-      { id: "N2", t: "12.5–26.5s", text: "इसके अंदर तीन खतरनाक ऊर्जा स्रोत छिपे होते हैं: 415 वोल्ट बिजली, 210 बार हाइड्रोलिक दबाव, और 1.4 टन वजनी ऊपरी रैम का गुरुत्वाकर्षण बल।" },
+      { id: "N2", t: "12.5–26.5s", text: "इसके अंदर तीन खतरनाक ऊर्जा स्रोत छिपे होते हैं: 415 वोल्ट बिजली, 210 बार हाइड्रोलिक दबाव, और भारी ऊपरी रैम का गुरुत्वाकर्षण बल।" },
       { id: "N3", t: "28.0–42.0s", text: "कदम एक: पास के सभी ऑपरेटरों को सूचित करें। कदम दो: कंट्रोल पैनल से सामान्य शटडाउन करें। याद रखें, इमरजेंसी स्टॉप (E-Stop) ऊर्जा आइसोलेशन नहीं है।" },
       { id: "N4", t: "43.0–58.0s", text: "कदम तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करें और हाइड्रोलिक सप्लाई वाल्व बंद करें। कदम चार: हैस्प, अपना लाल ताला और 'खतरा — चालू न करें' टैग लगाएं।" },
       { id: "N5", t: "59.0–74.0s", text: "कदम पांच: हाइड्रोलिक प्रेशर तब तक निकालें जब तक गेज शून्य बार न दिखाए। डाई के बीच हाथ डालने से पहले पीला मैकेनिकल सेफ्टी ब्लॉक मजबूती से लगाएं।" },
@@ -98,7 +99,7 @@
     ],
     mr: [
       { id: "N1", t: "0.5–11.5s", text: "100-टन हायड्रॉलिक प्रेस अतिशय प्रचंड दाबाने काम करते. जॅम काढण्यापूर्वी किंवा डाय दुरुस्तीपूर्वी फक्त स्टॉप बटण किंवा लाइट कर्टनवर कधीही अवलंबून राहू नका." },
-      { id: "N2", t: "12.5–26.5s", text: "यात तीन घातक ऊर्जा स्रोत लपलेले असतात: 415 व्होल्ट वीज, 210 बार हायड्रॉलिक दाब आणि 1.4 टन वजनाच्या वरच्या रॅमचे गुरुत्वाकर्षण." },
+      { id: "N2", t: "12.5–26.5s", text: "यात तीन घातक ऊर्जा स्रोत लपलेले असतात: 415 व्होल्ट वीज, 210 बार हायड्रॉलिक दाब आणि जड वरच्या रॅमचे गुरुत्वाकर्षण." },
       { id: "N3", t: "28.0–42.0s", text: "पायरी एक: जवळच्या सर्व ऑपरेटरना कल्पना द्या. पायरी दोन: कंट्रोल पॅनेलवरून नेहमीच्या पद्धतीने प्रेस बंद करा. लक्षात ठेवा, E-Stop हे ऊर्जा विलगीकरण नाही." },
       { id: "N4", t: "43.0–58.0s", text: "पायरी तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करा आणि हायड्रॉलिक सप्लाय व्हॉल्व्ह बंद करा. पायरी चार: हॅस्प, तुमचे स्वतःचे लाल कुलूप आणि 'धोका — चालू करू नका' टॅग लावा." },
       { id: "N5", t: "59.0–74.0s", text: "पायरी पाच: गेज शून्य बार दाखवेपर्यंत हायड्रॉलिक दाब रिकामा करा. डायमध्ये हात घालण्यापूर्वी पिवळा मॅकेनिकल सेफ्टी ब्लॉक घट्ट बसवा." },
@@ -167,6 +168,21 @@
         { title: "Official GST Portal & MH ₹20L Service Turnover Threshold", pub: "GST Council / CBIC", url: "https://www.gst.gov.in/" },
         { title: "Cloudflare Pages Free Tier ($0/mo Static Hosting, SSL, 500 builds/mo)", pub: "Cloudflare", url: "https://pages.cloudflare.com/" },
         { title: "Hostinger .in Domain Renewal (~₹899/yr + 18% GST = ₹1,061/yr)", pub: "Hostinger India", url: "https://www.hostinger.in/domain-name-search" }
+      ]
+    },
+    {
+      group: "6. v2 Addendum: MSME WTP, Packages, Gemini Free Tier & RTX 3060 Cycles (2026-12-27)",
+      items: [
+        { title: "S.O. 1364(E) Revised Apr 1, 2025 MSME Limits (Micro ≤₹2.5/10 Cr, Small ≤₹25/100 Cr, Med ≤₹125/500 Cr) [S43–S44]", pub: "Ministry of MSME / PIB", url: "https://msme.gov.in" },
+        { title: "Udyam + UAP Size Skew (~99.3% Micro / ~0.62% Small / ~0.05% Med) & Credit Data [S45–S46]", pub: "SIDBI / Sansad.in / PIB", url: "https://sansad.in" },
+        { title: "IS 14489:2018 Safety Audit & Pressure Vessel Testing Fee Ranges [S47–S48]", pub: "DGFASLI / MSMEmart / IndiaMART", url: "https://www.msmemart.com" },
+        { title: "ISO 45001:2018 MSME Certification & Surveillance Fees [S49–S50]", pub: "iPro / Lakshy / Qualitech", url: "https://www.iso.org" },
+        { title: "MSME Sustainable (ZED) Subsidies (80%/60%/50% + ₹10K Reward) [S51]", pub: "Ministry of MSME / PIB", url: "https://zed.msme.gov.in" },
+        { title: "Pune / MH Safety Officer Salaries & OSH Code Sec. 103/102 Penalties [S52–S53]", pub: "Naukri / Indeed / Indian Kanoon", url: "https://indiankanoon.org" },
+        { title: "India Corporate L&D (~$156/seat) vs ATD State of the Industry ($846–$1,283) [S54–S55]", pub: "ATD (td.org) / Secondary", url: "https://www.td.org" },
+        { title: "Shop-Floor QR-Code Safety Microlearning Adoption in Indian Factories [S56]", pub: "Qrelix / AlphaLearn / Mokbuzz", url: "https://www.alphalearn.com" },
+        { title: "Gemini API Live Per-Project Free-Tier Rate Limits (RPM / TPM / RPD)", pub: "Google AI Studio", url: "https://aistudio.google.com/rate-limit" },
+        { title: "NVIDIA GeForce RTX 3060 12 GB (170 W TDP, OptiX) & RHTC Press Envelope Specs", pub: "NVIDIA / RHTC", url: "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/" }
       ]
     }
   ];
@@ -667,13 +683,25 @@
   });
 
   // --------------------------------------------------------------------------
-  // 9. SECTION 6: UNIT ECONOMICS CALCULATOR & COST-STACK CHART
+  // 9. SECTION 6: UNIT ECONOMICS CALCULATOR (v2 Packages + Uncapped numPrice)
   // --------------------------------------------------------------------------
   let apiMode = "buffered";
-  const API_COSTS = { lean: 41.27, buffered: 121.82 };
+  const API_COSTS = { lean: 29.35, buffered: 130.78 };
+  const PACKAGE_PRESETS = {
+    packS: { price: 12000, travelQa: 400, hours: 6, videos: 24 },
+    tierB: { price: 35000, travelQa: 2300, hours: 18, videos: 24 },
+    packM: { price: 48000, travelQa: 3700, hours: 22, videos: 16 },
+    packL: { price: 145000, travelQa: 9800, hours: 48, videos: 6 },
+    export3: { price: 223200, travelQa: 1700, hours: 22, videos: 6 }
+  };
+
+  function getTypedPrice() {
+    const raw = Number($("#numPrice").value);
+    return Number.isFinite(raw) && raw >= 0 ? raw : 0;
+  }
 
   function updateCalculator() {
-    const price = Number($("#slPrice").value);
+    const price = getTypedPrice();
     const videos = Number($("#slVideos").value);
     const travelQa = Number($("#slTravelQa").value);
     const hours = Number($("#slHours").value);
@@ -681,8 +709,11 @@
     const overhead = Number($("#slOverhead").value);
     const apiCost = API_COSTS[apiMode];
 
-    $("#valPrice").textContent = fmtINR(price);
-    $("#valVideos").textContent = `${videos} video${videos === 1 ? "" : "s"}`;
+    const slMax = Number($("#slPrice").max);
+    $("#slPrice").value = Math.min(slMax, Math.max(0, price));
+
+    $("#valPrice").textContent = fmtINR(price) + (price > slMax ? " (custom)" : "");
+    $("#valVideos").textContent = `${videos} order${videos === 1 ? "" : "s"}`;
     $("#valTravelQa").textContent = fmtINR(travelQa);
     $("#valHours").textContent = `${hours} hrs`;
     $("#valDraw").textContent = `${fmtINR(drawMo)} / mo`;
@@ -700,17 +731,17 @@
     const drawBE = cm > 0 ? (annualDraw + overhead) / cm : Infinity;
 
     $("#outCM").textContent = fmtINR(cm);
-    $("#outCMPct").textContent = `${cmPct.toFixed(1)}% margin • Var cost ${fmtINR(Math.round(varCost))} (API ₹${apiCost.toFixed(2)})`;
+    $("#outCMPct").textContent = `${cmPct.toFixed(1)}% margin • Var cost ${fmtINR(Math.round(varCost))} (Cycles ₹${apiCost.toFixed(2)})`;
     $("#outHourly").textContent = `${fmtINR(hourly)}/hr`;
     $("#outHoursYear").textContent = `${(videos * hours).toLocaleString("en-IN")} prod hrs/yr (${((videos * hours) / 12).toFixed(0)} hrs/mo)`;
-    $("#outCashBE").textContent = isFinite(cashBE) ? `${Math.max(1, Math.ceil(cashBE))} video${Math.ceil(cashBE) === 1 ? "" : "s"}` : "N/A";
-    $("#outCashBEExact").textContent = isFinite(cashBE) ? `Exact: ${cashBE.toFixed(2)} videos/yr` : "Negative margin";
-    $("#outDrawBE").textContent = isFinite(drawBE) ? `${Math.ceil(drawBE)} videos` : "N/A";
-    $("#outDrawBEExact").textContent = isFinite(drawBE) ? `Exact: ${drawBE.toFixed(2)} videos/yr (${(drawBE / 12).toFixed(1)}/mo)` : "Negative margin";
+    $("#outCashBE").textContent = isFinite(cashBE) ? `${Math.max(1, Math.ceil(cashBE))} order${Math.ceil(cashBE) === 1 ? "" : "s"}` : "N/A";
+    $("#outCashBEExact").textContent = isFinite(cashBE) ? `Exact: ${cashBE.toFixed(2)} orders/yr` : "Negative margin";
+    $("#outDrawBE").textContent = isFinite(drawBE) ? `${Math.ceil(drawBE)} orders` : "N/A";
+    $("#outDrawBEExact").textContent = isFinite(drawBE) ? `Exact: ${drawBE.toFixed(2)} orders/yr (${(drawBE / 12).toFixed(1)}/mo)` : "Negative margin";
 
     const netEl = $("#outNetSummary");
     netEl.className = "callout " + (netAfterDraw >= 0 ? "teal" : "red");
-    netEl.innerHTML = `<div><strong>Annual Projection (${videos} videos):</strong> Gross Rev <strong>${fmtINR(annualRev)}</strong> &minus; Var Costs <strong>${fmtINR(varCost * videos)}</strong> &minus; Overhead <strong>${fmtINR(overhead)}</strong> &minus; Draw <strong>${fmtINR(annualDraw)}</strong> = <strong>${netAfterDraw >= 0 ? "+" : ""}${fmtINR(netAfterDraw)}</strong> surplus/deficit.</div>`;
+    netEl.innerHTML = `<div><strong>Annual Projection (${videos} orders):</strong> Gross Rev <strong>${fmtINR(annualRev)}</strong> &minus; Var Costs <strong>${fmtINR(varCost * videos)}</strong> &minus; Overhead <strong>${fmtINR(overhead)}</strong> &minus; Draw <strong>${fmtINR(annualDraw)}</strong> = <strong>${netAfterDraw >= 0 ? "+" : ""}${fmtINR(netAfterDraw)}</strong> surplus/deficit.</div>`;
 
     renderCostStackChart(apiCost, price);
   }
@@ -718,20 +749,20 @@
   function renderCostStackChart(apiCost, yourPrice) {
     const c = chartColors();
     const bars = [
-      { label: "Our API+TTS+Power", val: apiCost, display: `₹${apiCost.toFixed(2)}`, color: "#14B8A6" },
+      { label: "Cycles Digital Floor", val: apiCost, display: `₹${apiCost.toFixed(2)}`, color: "#14B8A6" },
       { label: "Your Modeled Price", val: yourPrice, display: fmtINR(yourPrice), color: "#F59E0B" },
       { label: "IndiaMART 3D Mid", val: 35000, display: "₹35,000/min", color: "#64748B" },
       { label: "India Mid-Tier CAD", val: 187500, display: "₹1.88L/min mid", color: "#38BDF8" },
       { label: "USA Mid-Tier Studio", val: 974727, display: "₹9.75L/min mid", color: "#DC2626" }
     ];
-    // Log scale for honest readability across 4 orders of magnitude
-    const maxLog = Math.log10(1200000);
+    const maxVal = Math.max(1200000, yourPrice * 1.15);
+    const maxLog = Math.log10(maxVal);
     const w = 520, h = 158, padL = 148, padR = 100;
     const plotW = w - padL - padR;
     let svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Log-scale cost stack benchmark">`;
     bars.forEach((b, i) => {
       const y = 10 + i * 29;
-      const bw = Math.max(8, (Math.log10(Math.max(10, b.val)) / maxLog) * plotW);
+      const bw = b.val <= 0 ? 4 : Math.max(8, (Math.log10(Math.max(10, b.val)) / maxLog) * plotW);
       svg += `<text x="${padL - 8}" y="${y + 15}" text-anchor="end" font-size="10.5" fill="${c.text}">${b.label}</text>`;
       svg += `<rect x="${padL}" y="${y + 3}" width="${plotW}" height="16" rx="4" fill="${c.grid}"/>`;
       svg += `<rect class="tip-el" data-tip="<strong>${b.label}</strong><br/>${b.display} (log scale)" x="${padL}" y="${y + 3}" width="${bw}" height="16" rx="4" fill="${b.color}"/>`;
@@ -742,7 +773,31 @@
     bindTooltips();
   }
 
-  ["slPrice", "slVideos", "slTravelQa", "slHours", "slDraw", "slOverhead"].forEach((id) => $("#" + id).addEventListener("input", updateCalculator));
+  // Bi-directional sync between unconstrained #numPrice and #slPrice
+  $("#numPrice").addEventListener("input", () => {
+    $$("[data-preset]").forEach((b) => b.classList.remove("active"));
+    updateCalculator();
+  });
+  $("#slPrice").addEventListener("input", () => {
+    $("#numPrice").value = $("#slPrice").value;
+    $$("[data-preset]").forEach((b) => b.classList.remove("active"));
+    updateCalculator();
+  });
+  ["slVideos", "slTravelQa", "slHours", "slDraw", "slOverhead"].forEach((id) => $("#" + id).addEventListener("input", updateCalculator));
+
+  $$("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = PACKAGE_PRESETS[btn.dataset.preset];
+      if (!p) return;
+      $$("[data-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+      $("#numPrice").value = p.price;
+      $("#slTravelQa").value = p.travelQa;
+      $("#slHours").value = p.hours;
+      $("#slVideos").value = p.videos;
+      updateCalculator();
+    });
+  });
+
   $("#apiLeanBtn").addEventListener("click", () => {
     apiMode = "lean";
     $("#apiLeanBtn").classList.add("active");
@@ -759,6 +814,8 @@
     apiMode = "buffered";
     $("#apiBufBtn").classList.add("active");
     $("#apiLeanBtn").classList.remove("active");
+    $$("[data-preset]").forEach((b) => b.classList.toggle("active", b.dataset.preset === "tierB"));
+    $("#numPrice").value = 35000;
     $("#slPrice").value = 35000;
     $("#slVideos").value = 24;
     $("#slTravelQa").value = 2300;
@@ -819,7 +876,7 @@
     { term: "FX Rate (Foreign Exchange Note)", cat: "market", key: true, def: "How many Indian Rupees equal 1 USD, EUR, GBP, or AED. Market/export sections use the official Dec 24, 2026 FBIL benchmark (₹92.8311/USD), while the cost calculator rounds it to ₹93.00/USD — only a ₹0.17 (0.18%) difference, noted openly for honesty." },
     { term: "OSH Code 2020", cat: "safety", key: true, def: "India's new unified workplace safety law (Occupational Safety, Health and Working Conditions Code) merging 13 older laws including the Factories Act, 1948. It raised the minimum fine for a fatal lapse from ₹25,000 to ₹5,00,000 and lowered the Safety Officer threshold from 1,000 to 500 workers. Central law is live (Nov 21, 2025); Maharashtra's state rules are still in draft as of Dec 2026." },
     { term: "DGFASLI / DGOSH vs. NCRB ADSI", cat: "safety", key: true, def: "Two separate Indian government agencies that count factory deaths differently. DGFASLI / DGOSH (Labour Ministry) counts deaths reported by registered factories under factory law; NCRB ADSI (National Crime Records Bureau) counts deaths from police FIRs (which can include unregistered workshops). The report separates them so incompatible counts are never mixed." },
-    { term: "2027 Buffered (3× retry) — ₹121.82 / video", cat: "tech", key: true, def: "A safe 'worst-case' estimate of the pure computer cost for one 90-second, 3-language video (versus Lean ₹41.27). It budgets 2027 standard Gemini Flash prices (after the Dec 31, 2026 intro discount ends), 3× retries for AI/rendering fixes, and paid Indian voiceover: ₹48.13 Gemini AI + ₹10.00 Sarvam voice + ₹63.69 electricity." },
+    { term: "Buffered 2× 720p Cycles — ₹130.78 / video", cat: "tech", key: true, def: "A safe 'worst-case' measured computer cost for one 90-second, 3-language video (versus Lean Cycles ₹29.35). It budgets 2027 standard Gemini Flash prices (after Dec 31, 2026 intro rates end), 3× AI retries, paid Indian voiceover, and 2× full 720p Cycles OptiX re-renders on the RTX 3060: ₹48.13 Gemini AI + ₹10.00 Sarvam voice + ₹72.65 electricity." },
 
     // Safety, Machines & Regulations
     { term: "MIDC", cat: "safety", def: "Maharashtra Industrial Development Corporation — government-built industrial zones such as Chakan, Bhosari, Talegaon, and Ranjangaon." },
@@ -888,7 +945,16 @@
     { term: "Founder Draw", cat: "business", def: "The monthly personal salary you take home from the business." },
     { term: "GST / GSTIN / ITC", cat: "business", def: "India's Goods & Services Tax (mandatory registration above ₹20L/yr for services in Maharashtra), tax ID (GSTIN), and Input Tax Credit (ITC) large buyers claim back." },
     { term: "NDA", cat: "business", def: "Non-Disclosure Agreement — a written contract promising to keep a client's machine photos and accident records confidential." },
-    { term: "Logarithmic Scale", cat: "business", def: "A compressed chart axis used when comparing tiny numbers (₹41) alongside huge numbers (₹9,75,000) so both bars stay visible on one screen." }
+    { term: "Logarithmic Scale", cat: "business", def: "A compressed chart axis used when comparing tiny numbers (₹29–₹131) alongside huge numbers (₹9,75,000) so both bars stay visible on one screen." },
+    { term: "Cycles", cat: "tech", key: true, def: "Blender's path-tracing rendering engine that simulates real light bounces and crisp shadows for industrial-grade 3D visuals." },
+    { term: "OptiX", cat: "tech", def: "NVIDIA's hardware ray-tracing backend for RTX GPUs (like our RTX 3060) that speeds up Cycles rendering dramatically." },
+    { term: "OpenImageDenoise (OIDN)", cat: "tech", def: "Intel's AI denoiser built into Blender that wipes grain out of low-sample Cycles frames so renders stay clean in seconds." },
+    { term: "World Scale (1m)", cat: "tech", def: "Modeling every machine and worker at exact real-world metric dimensions (1 Blender unit = 1 meter, e.g., 2.85 m press next to 1.72 m adult worker)." },
+    { term: "Silhouette Reference", cat: "tech", def: "Loading straight-on front and side machine photos as background planes inside Blender so the 3D frame matches real proportions." },
+    { term: "Phase 0 Free API Mode", cat: "tech", key: true, def: "Using Gemini's free tier strictly for public OEM catalogs or synthetic test photos (--mode free-public-test) before touching confidential client NDA files." },
+    { term: "Pack S / M / L", cat: "business", key: true, def: "Size-tiered combo packages replacing single-video pricing: Pack S ₹12K (Micro shops), Pack M ₹48K (Medium plants, 3 clips EN/HI/MR), Pack L ₹1.45L (Large/OEM suite)." },
+    { term: "IS 14489:2018", cat: "safety", def: "India's Code of Practice for Occupational Safety & Health Audit — small units pay ~₹18k–₹50k, medium ~₹50k–₹1.5L, large/MAH ₹1L–₹3L+." },
+    { term: "ZED Scheme", cat: "business", def: "Ministry of MSME Zero Defect Zero Effect certification offering 80% subsidy for Micro, 60% for Small, and 50% for Medium firms (+₹10K reward)." }
   ];
 
   let activeGlossaryCat = "all";

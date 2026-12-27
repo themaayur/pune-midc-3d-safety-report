@@ -2,7 +2,7 @@
 
 **Target Market:** Pune-Region MIDCs (Maharashtra, India) → Pan-India Online & Global Export  
 **Concept:** Zero-Funding, Solo-Founder Hybrid Studio — Semi-Realistic CAD-Like 3D Safety Videos (`Photos → Gemini Structured JSON → Blender 4.5 EEVEE Next → EN / HI / MR MP4`)  
-**Report Date / Data Access Date:** `2026-12-26`  
+**Report Date / Data Access Date:** `2026-12-26 / 2026-12-27` (v2 Upgrade: Cycles OptiX RTX 3060 + Worker Story MP4 + MSME WTP & Combo Packages)  
 **Color & Design Standard:** Dark Slate (`#0F172A`) · Brushed Steel (`#64748B`) · ISO Safety Amber (`#F59E0B`) · Hazard Red (`#DC2626`) · Teal (`#14B8A6`)
 
 > **FX Reconciliation Note (Late December 2026):** Official **Financial Benchmarks India Pvt. Ltd. (FBIL)** reference rates published in December 2026 are **`1 USD = ₹92.8311`**, **`1 GBP = ₹118.5506`**, and **`1 EUR = ₹99.2074`** (24 Dec 2026), plus **`1 AED = ₹25.0874`** (17 Dec 2026) — used strictly for all market sizing and export arbitrage comparisons in Section 2 (`research/online_market_and_pricing.md`). API/TTS and unit-economics models (`research/gemini_blender_workflow.md`, `research/business_model_and_gtm.md`) use a conservative rounded late-December spot rate of **`1 USD = ₹93.00`** (spot range `₹92.85–₹93.20`; variance `+0.18%`, <₹0.17/USD).
@@ -26,15 +26,15 @@
 | **Pune mother tongue (Census 2011 C-16)** | **Marathi 78.17%** · **Hindi 10.04%** *(MH English: ~14.3%)* | `Exact` | Census of India 2011 (Tables C-16 & C-17) |
 | **India Udyam/UAP MSMEs (Nov 30, 2026)** | **10.26 Cr** India · **1.27 Cr** Maharashtra | `Exact` | PIB / Ministry of MSME (`udyamregistration.gov.in`) |
 | **India 3D Animation market growth** | **17.5% CAGR** *(USD 390.4M in 2023 → USD 1,185.7M by 2030)* | `Exact` | Grand View Research (broad 3D animation incl. VFX) |
-| **Pure digital/API cost (90s, EN+HI+MR)** | **₹41.27** *(Lean)* / **₹121.82** *(2027 Buffered)* | `Exact` | Gemini + TTS + MSEDCL power calculation |
-| **Tier B launch price & contribution margin** | **₹35,000** → **₹32,578 CM (93.1%)** | `Illustrative` | Pre-founder-labor; excl. 18% GST where applicable |
+| **Pure digital/API cost (90s, EN+HI+MR)** | **₹29.35** *(Lean Cycles)* / **₹130.78** *(Buf. 2× 720p Cycles)* | `Measured` | RTX 3060 OptiX + Gemini + TTS + MSEDCL `₹19.3024/kWh` |
+| **Size-tiered combo packages (v2)** | **Pack S ₹12K** · **Pack M ₹48K** · **Pack L ₹1.45L** · **Single B ₹35K** | `Illustrative` | Pre-founder-labor; excl. 18% GST where applicable |
 | **Fixed annual cash overhead (zero-funding)** | **₹7,061 – ₹13,061 / yr** | `Verified + Buffer` | Hostinger `.in` + Cloudflare Pages ₹0 + Udyam ₹0 |
-| **Break-even video count (Tier B)** | **1 video** (cash overhead) · **~19 videos/yr** (₹50k/mo draw) | `Calculated` | `₹13,061÷₹32,578=0.40` · `(₹6L+₹13,061)÷₹32,578=18.82` |
+| **Break-even order count (Pack M / Single B)** | **1 order** (cash overhead) · **~14 Pack M/yr** or **~19 B/yr** (₹50k/mo draw) | `Calculated` | Pack M CM `₹44,134` (`91.9%`) · B CM `₹32,578` (`93.1%`) |
 
 ### Strategic Verdict
 1. **Acute local demand with enforceable urgency:** Pune district alone hosts **6,404 registered factories** and **8.72 lakh formal workers** (over a quarter of Maharashtra's registered factory workforce). With the **OSH&WC Code, 2020** in force nationally since **November 21, 2025** — raising the fatal-accident statutory minimum fine **20×** (from ₹25,000 to **₹5,00,000**) and lowering the Safety Officer threshold from 1,000 to **500 workers** (**250** for hazardous processes) — compliance-driven visual training budgets have a clear statutory catalyst.
 2. **Real but narrower white space:** Marathi alone is **not** a moat — `TECH EHS`, `CORE-EHS`, `Santanu Productions`, `Synthesia`, and `HeyGen` already support Marathi. The defensible wedge combines **(a) semi-realistic CAD-like Blender 4.5 parametric 3D** (cleaner than AI meshes like Meshy/Tripo; vastly cheaper/faster than Unreal/Maya agencies; capable of pinch-point/LOTO physics that talking-head avatars cannot show), **(b) physical Pune MIDC site access**, **(c) transparent fixed MSME pricing**, and **(d) default EN/HI/MR deliverables**.
-3. **Zero-funding viability:** Direct software, API, TTS, and workstation electricity cost for a 90-second trilingual video is **₹41.27 (Lean)** to **₹121.82 (2027 Buffered)** — meaning **human engineering/EHS-QA hours, not compute**, are the bottleneck. Starting as a **hybrid DFY service** in Pune MIDCs funds kitbash asset reuse (cutting hours from ~18 to ~13/video) before launching an online photo-upload portal and export pricing (where US/UK/EU/UAE studios charge **4.0×–8.3×** India mid-tier CAD animation rates).
+3. **Zero-funding viability:** Measured direct software, API, TTS, and RTX 3060 workstation electricity cost for a 90-second trilingual video is **₹29.35 (Lean Cycles hybrid-loop)** to **₹130.78 (Buffered 2× 720p Cycles, 2027 std rates + 3× retries)** — meaning **human engineering/EHS-QA hours, not compute**, are the bottleneck. Starting with **size-tiered DFY combo packages** (`Pack S ₹12K`, `Pack M ₹48K`, `Pack L ₹1.45L`) in Pune MIDCs funds kitbash asset reuse before launching an online photo-upload portal and export bundles (where US/UK/EU/UAE studios charge **4.0×–8.3×** India mid-tier CAD animation rates).
 
 ---
 
@@ -160,6 +160,21 @@
 
 *Global SaaS libraries:* **HSI** (acquired **SafetySkills** Sep 2022 / announced Oct 3, 2022) and **Vector Solutions** are **quote-based**. **SafetyCulture** lists **$0 (up to 10 users)** and **~$24/user/mo annual** (`~$29` monthly). Retail **OSHA 10/30** courses list **$59–$89** / **$149–$189**.
 
+### 2.4 MSME Willingness-to-Pay Reality Check (₹15,000+ Single Video vs. Size-Tiered Combos)
+
+> Full evidence & citations `S43`–`S56`: [`research/online_market_and_pricing.md`](research/online_market_and_pricing.md) (Section 8)
+
+- **Apr 1, 2025 Revised MSME Limits (`S.O. 1364(E)`):** Micro **≤₹2.5 Cr inv / ≤₹10 Cr turnover**, Small **≤₹25 Cr / ≤₹100 Cr**, Medium **≤₹125 Cr / ≤₹500 Cr** *(exports excluded)*.
+- **Extreme Micro Skew (Udyam + UAP):** **~99.3% Micro**, **~0.62% Small**, **~0.05% Medium**. Maharashtra all-sector proxy: `4.27 Cr ÷ 1.27 Cr =` **~3.36 reported workers/unit** *(all sectors, NOT manufacturing-only)*.
+- **Verified Compliance & L&D Spend Anchors:**
+  - **IS 14489:2018 Safety Audit:** ₹25k–₹50k small *(very small from ~₹18k)* · ₹50k–₹1.5L medium · ₹1L–₹3L+ MAH. Pressure vessel testing: ₹3k–₹15k/vessel.
+  - **ISO 45001:2018 (MSME):** Yr 1 **₹30k–₹1.2L + GST**; Yr 2–3 surveillance **₹10k–₹25k/yr**.
+  - **MSME ZED Subsidy:** **80% Micro / 60% Small / 50% Medium** (+₹10K joining reward).
+  - **Pune/MH Safety Officer Salaries:** Entry ₹1.5L–₹3.5L · Mid **₹3.5L–₹7.5L/yr** · Senior ₹7L–₹15L+/yr.
+  - **OSH Code Sec. 103 / Sec. 102:** **₹5L min fatality fine** (2× repeat); ₹25k/day continuing hazard breach.
+  - **India Corporate L&D vs Global ATD:** India **~$156/seat (`₹14,482` at FBIL ₹92.8311)** *(formal corporate/GCC skewed)* vs ATD **2023: $1,283 / 2024: $1,254 / 2025: $846** (`~5.4×–8.0×` India).
+- **Verdict:** Micro workshops (10–25 workers) resist ₹18k–₹35k for *one* standalone clip (comparable to an entire small IS 14489 audit). **Size-tiered combo packages solve this:** sell **Pack S (`₹12,000`)** to Micro/Small workshops, **Pack M (`₹48,000`)** to Medium Tier-2 plants, and **Pack L (`₹1,45,000`)** to Large/Tier-1/OEM builders — using 5 levers: EN/HI/MR bundling, shared 3D rig reuse, laminated shop-floor QR posters, ISO surveillance refreshers, and OEM/auditor B2B2B distribution.
+
 ---
 
 ## 3. Competitor Landscape — 25 Verified Companies Across 3 Tiers
@@ -213,11 +228,16 @@
 ![Hydraulic press pinch-point and LOTO concept illustration — AI Conceptual Illustration](assets/images/loto_pinch_concept.jpg)
 *Figure 3 — **AI Conceptual Illustration**: Early storyboard mood reference for the hydraulic press pinch-point & LOTO narrative (not an actual Blender output).*
 
-![Actual Blender 4.5.1 LTS EEVEE Next hero render — 1600x900, 64 spp](assets/images/blender_press_render.png)
-*Figure 4 — **Actual Blender 4.5.1 LTS EEVEE Next Render** (`1600×900`, `64 samples`, `25.83 s` incl. initial shader compile, peak memory `86.18 MB`): Parametric H-frame 100-ton hydraulic press with light-curtain stanchions, two-hand control pedestal, E-stop, disconnect box, and pulsing translucent red pinch-point danger zone.*
+![Actual Blender 4.5.1 LTS Cycles OptiX hero render — 1280x720, 64 spp](assets/images/blender_press_render.png)
+*Figure 4 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1280×720`, `64 samples`, **`5.15 s`**, peak VRAM `485.72 MB`): World-scale `2.85 m` H-frame 100-ton hydraulic press next to articulated `1.72 m` hi-vis PPE worker, rear-right hydraulic power pack, hoses, light curtains, pedestal & E-stop.*
 
-![Actual Blender 4.5.1 LTS EEVEE Next LOTO frame — 1600x900, 64 spp](assets/images/blender_press_loto_frame.png)
-*Figure 5 — **Actual Blender 4.5.1 LTS EEVEE Next Render** (`1600×900`, `64 samples`, `1.50 s` post-shader compile): Zero-energy LOTO verification frame featuring electrical disconnect padlock & DANGER tag, 0-bar gauge indicator, and yellow mechanical die safety prop block.*
+![Actual Blender 4.5.1 LTS Cycles OptiX worker story frame — 1280x720, 64 spp](assets/images/blender_worker_story_frame.png)
+*Figure 5 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1280×720`, `64 samples`, **`5.70 s`**): Mid-action story frame showing the articulated `1.72 m` worker stepping to the control pedestal & light curtain while the red pinch-point warning pulses (`Stop ≠ Energy Isolation`).*
+
+![Actual Blender 4.5.1 LTS Cycles OptiX LOTO frame — 1280x720, 64 spp](assets/images/blender_press_loto_frame.png)
+*Figure 6 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1280×720`, `64 samples`, **`5.32 s`**): Unobstructed LOTO verification close-up showing electrical disconnect OFF, red personal padlock, DANGER tag, closed ball valve, green 0-bar pressure gauge, and yellow mechanical die safety prop block.*
+
+- **Playable Animated Cycles Story MP4:** [`assets/videos/press_loto_cycles_story.mp4`](assets/videos/press_loto_cycles_story.mp4) (`h264`, `960×540` @ `24 fps`, **`336` frames**, **`14.000 s`**, **`2,665,501` bytes / 2.54 MB**, rendered in `844.88 s` = **`2.515 s/frame`** on RTX 3060 Cycles OptiX + OIDN).
 
 ### 4.2 End-to-End Architecture & API / TTS Hygiene
 
@@ -227,9 +247,11 @@
 ![Editorial pipeline workflow illustration — AI Conceptual Illustration](assets/images/pipeline_concept.jpg)
 *Figure 7 — **AI Conceptual Illustration**: Conceptual depiction of photo intake → structured AI spec → parametric 3D assembly → localized shop-floor MP4 delivery.*
 
-- **Per-Video Variable Cost (90s, EN+HI+MR, `₹93.00/USD` spot, MSEDCL `₹19.30/kWh`):**
-  - **Lean Launch Stack:** Gemini 2.5 Flash `₹4.60` (`$0.0495`) + GCP WaveNet TTS free tier (4M chars/mo) `₹0.00` + Blender/FFmpeg `₹0.00` + Electricity (1.90 kWh) `₹36.67` = **`₹41.27`**.
-  - **2027 Conservative Buffered Stack (3× retries, new std rates `$1.50/$7.50` per 1M):** Gemini `₹48.13` + Sarvam Bulbul V4 Flash (5K chars × ₹2/1K) `₹10.00` + Electricity (3.30 kWh) `₹63.69` = **`₹121.82`**.
+- **Measured RTX 3060 Cycles OptiX Digital Cost (90s, EN+HI+MR, `₹93.00/USD` spot, MSEDCL `₹19.3024/kWh`):**
+  - **Lean Hybrid-Loop Stack:** Gemini 2.5 Flash `₹4.60` + GCP WaveNet TTS free tier `₹0.00` + Blender/FFmpeg `₹0.00` + RTX 3060 Electricity (`1.28 kWh`) `₹24.75` = **`₹29.35`**.
+  - **Buffered 2× Full 720p Stack (2027 std rates `$1.50/$7.50` + 3× retries):** Gemini `₹48.13` + Sarvam Bulbul V4 Flash (`5K × ₹2/1K`) `₹10.00` + RTX 3060 Electricity (`3.76 kWh`) `₹72.65` = **`₹130.78`** *(business model conservatively budgets `₹122/90s clip` inside multi-clip packs)*.
+- **Phase 0 Free Gemini API vs. Paid Client Mode:** Use `--mode free-public-test` strictly for public OEM catalogs or synthetic test photos (check live per-project RPM/TPM/RPD quotas at `https://aistudio.google.com/rate-limit`). Switch to `--mode paid-client --confirm-paid-billing` before uploading ANY real client NDA photo (India unpaid tier allows Google model training/human review).
+- **3-Tier World-Scale Calibration (`1 unit = 1 m`, `1.72 m` worker anchor):** Tier A (tape-measured `H×W×D` + A4/1m marker) · Tier B (straight-on `--ref-front`/`--ref-side` orthographic silhouette planes) · Tier C (OEM catalog envelope sheet).
 - **CRITICAL Privacy & Licensing Gates:**
   - **Gemini API Unpaid Tier (India):** Data **may be used to improve Google products and reviewed by humans** (EEA/CH/UK exempt; India is NOT). **ALWAYS enable Cloud Billing / Paid Tier** before uploading any client photo (`--confirm-paid-or-public` guard built into `generate_spec_gemini.py`).
   - **TTS Commercial Hygiene:** **`edge-tts` has NO commercial rights** — prototyping ONLY. Ship paid videos exclusively with **Google Cloud TTS WaveNet** (4M free/mo), **Sarvam AI Bulbul V4 Flash** (₹2/1K chars), **Azure AI Speech** (500K free/mo), **ElevenLabs Paid** (Starter+), or self-hosted **Indic Parler-TTS (Apache 2.0)**.
@@ -243,11 +265,12 @@
 | **N4** | `43.0–58.0s` | Step three: turn the main electrical disconnect switch to OFF and close the hydraulic supply valve. Step four: snap on a hasp, your personal red padlock, and your completed Danger tag. | कदम तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करें और हाइड्रोलिक सप्लाई वाल्व बंद करें। कदम चार: हैस्प, अपना लाल ताला और 'खतरा — चालू न करें' टैग लगाएं। | पायरी तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करा आणि हायड्रॉलिक सप्लाय व्हॉल्व्ह बंद करा. पायरी चार: हॅस्प, तुमचे स्वतःचे लाल कुलूप आणि 'धोका — चालू करू नका' टॅग लावा. |
 | **N6** | `75.0–89.0s` | Step six: try the start button to verify zero movement, then return it to neutral. One person, one lock, one key — zero energy saves lives. | कदम छह: स्टार्ट बटन दबाकर ट्राई-आउट करें कि कोई गति न हो, फिर स्विच को न्यूट्रल पर लाएं। एक व्यक्ति, एक ताला, एक चाबी — शून्य ऊर्जा ही जीवन बचाती है। | पायरी सहा: कोणतीही हालचाल होत नाही याची खात्री करण्यासाठी स्टार्ट बटण दाबून तपासा, नंतर स्विच न्यूट्रलवर ठेवा. एक व्यक्ती, एक कुलूप, एक किल्ली — शून्य ऊर्जाच जीव वाचवते. |
 
-### 4.4 Verified Workstation Execution Evidence (`2026-12-26`)
+### 4.4 Verified Workstation Execution Evidence (`2026-12-27`, RTX 3060 OptiX)
 - `py_compile`: Passed on all 4 scripts in `workflow/scripts/`.
-- Schema validation: `hydraulic_press_loto.json` validated offline (`components=8, hazards=2, loto_steps=6, languages=['en', 'hi', 'mr']`).
-- Blender 4.5.1 LTS (`BLENDER_EEVEE_NEXT`): Rendered both 1600×900 64-spp PNGs above + saved `workflow/output/hydraulic_press_loto.blend` (`1,996,783` bytes).
-- FFmpeg 9.1 playable MP4: **`workflow/output/videos/hydraulic_press_loto_mr.mp4`** (`h264` 1280×720 + `aac` + UTF-8 `mov_text` `mar` subtitles, **`90.000000 s`**, **`1,520,929` bytes**, encoded in `9.99 s` at `9×` realtime). *(Audio uses offline silent WAV stub for pipeline test — replace with commercial TTS before client release.)*
+- Schema validation (`v2.0.0`): `hydraulic_press_loto.json` validated (`engine=CYCLES, worker_ref=1.72m, components=9, loto_steps=6, langs=['en', 'hi', 'mr']`).
+- Blender 4.5.1 LTS (`CYCLES` `OPTIX` + `OPENIMAGEDENOISE`): Rendered 3× `1280×720` `64`-spp PNGs (`5.15 s` / `5.70 s` / `5.32 s`, peak VRAM `485.72 MB`).
+- Animated Cycles Story MP4: **`assets/videos/press_loto_cycles_story.mp4`** (`h264`, `960×540` @ `24 fps`, `336` frames, **`14.000 s`**, **`2,665,501` bytes** / 2.54 MB, `844.88 s` total render = `2.515 s/frame`).
+- Marathi Still Preview MP4: **`workflow/output/videos/hydraulic_press_loto_mr.mp4`** (`h264` 1280×720 + `aac` + UTF-8 `mov_text` `mar` subtitles, **`90.000000 s`**, **`1,520,929` bytes**). *(Both test MP4s use offline silent WAV stubs — replace with commercial TTS before client release.)*
 
 ---
 
@@ -255,43 +278,33 @@
 
 > Detailed primary file: [`research/business_model_and_gtm.md`](research/business_model_and_gtm.md)
 
-### 5.1 Illustrative Launch Menu (Excl. 18% GST Where Applicable)
+### 5.1 Size-Tiered Combo Packages & Unit Economics Matrix (v2, Excl. 18% GST Where Applicable)
 
-| Tier | Scope | Illustrative Price | Benchmark Comparison |
-| :--- | :--- | ---: | :--- |
-| **Tier A: Pilot Micro-Clip** | 60–90s, 1 language, remote photos, 1 revision | **₹18,000** | MSME entry wedge / case-study proof |
-| **Tier B: MIDC Standard LOTO/SOP** | 90–120s, **all 3 languages (EN+HI+MR)**, 1 Pune site visit, 2 revisions | **₹35,000** | **~81–86% below** ₹1.25L/min floor (**~81–93%** below ₹1.25L–₹2.50L/min range) |
-| **Tier C: Annual Compliance Retainer** | 4 custom/updated 90s trilingual modules/yr + priority 5-day incident clip | **₹90,000 / yr** | Recurring cash flow (`₹22,500`/module) |
-| **Tier D: Export Global Remote Pack** | 90s EN CAD-like 3D clip, remote photos/CAD | **$650–$950** *(~₹60.5K–₹88.4K)* | Below US/UK/EU/UAE studio rates |
+*(API/TTS/RTX 3060 power buffered at `₹122 / 90s clip` inside multi-clip packs; `₹120` for Pack S 2×45s. Fixed overhead `₹7,061–₹13,061/yr`; break-even uses `₹13,061/yr` cash & `₹6,13,061/yr` with `₹50k/mo` draw.)*
 
-### 5.2 Unit Economics & Break-Even (Tier B Default — `₹35,000`)
+| Package Tier | Target Buyer & Scope | Price | Var Cost | CM (Pre-Labor) | Hrs & ₹/hr | BE (Cash / ₹50k Draw) |
+| :--- | :--- | ---: | ---: | ---: | :---: | :---: |
+| **Pack S (Starter)** | 10–40 worker Micro; 2×45s + 1 lang + 2 QR posters | **₹12,000** | ₹500 | **₹11,500** (`95.8%`) | 6h · ₹1,917/h | **2** (`1.14`) / **54** (`53.3`) |
+| **Single Tier B** | One-off 90–120s custom + EN/HI/MR + site visit | **₹35,000** | ₹2,422 | **₹32,578** (`93.1%`) | 18h · ₹1,810/h | **1** (`0.40`) / **19** (`18.8`) |
+| **Pack M (Flagship)** | 50–250 worker Med; 3×90s (1 rig) + EN/HI/MR + QR + checklist | **₹48,000** | ₹3,866 | **₹44,134** (`91.9%`) | 22h · ₹2,006/h | **1** (`0.30`) / **14** (`13.9`) |
+| **Pack L (Enterprise/OEM)** | 250–500+/OEM; 6×90s + EN/HI/MR + SCORM + annual edits | **₹1,45,000** | ₹10,032 | **₹1,34,968** (`93.1%`) | 48h · ₹2,812/h | **1** (`0.10`) / **5** (`4.54`) |
+| **Export 3-Clip ($2,400)** | US/UK/EU/GCC remote; 3×90s EN (`₹93/USD` ref) | **₹2,23,200** | ₹1,866 | **₹2,21,334** (`99.2%`) | 22h · ₹10,061/h | **1** (`0.06`) / **3** (`2.77`) |
 
-| Line Item | Amount (INR) | Notes |
-| :--- | ---: | :--- |
-| **Revenue per Video** | **₹35,000** | Tier B illustrative price |
-| Digital API + TTS + Electricity (Buffered) | **−₹122** | Exact: `₹121.82` (Lean: `₹41.27`) |
-| Local Pune MIDC Site Visit Travel | **−₹800** | Fuel/cab estimate (Bhosari/Chakan belt) |
-| Native Language / QA Contingency | **−₹1,500** | Freelance MR/HI proofread buffer |
-| **Total Direct Variable Cost** | **₹2,422** | Conservative cash floor per video |
-| **Gross Contribution Margin** | **₹32,578 (93.1%)** | Pre-founder labor |
-| **Effective Hourly Return (18 hrs)** | **₹1,810 / hr** | Rises to **₹2,506 / hr** at 13 hrs with kitbash reuse |
-
-- **Bare-Bones Annual Fixed Overhead:** Hostinger `.in` renewal **`₹1,061/yr`** (~₹899 + 18% GST) + Cloudflare Pages **`₹0`** + Udyam **`₹0`** (`udyamregistration.gov.in`) + GST govt fee **`₹0`** (`gst.gov.in`) + Optional NDA/CA/Email buffer **`₹6,000–₹12,000`** = **`₹7,061 – ₹13,061 / yr`**.
-- **Cash Break-Even:** `₹13,061 ÷ ₹32,578 = 0.40` → **1 paid Tier B video covers the entire year's fixed cash overhead**.
-- **Living-Draw Break-Even (₹50,000/mo = ₹6L/yr target):** `(₹6,00,000 + ₹13,061) ÷ ₹32,578 = 18.82` → **~19 Tier B videos/year (~1.6/month, ~29 production hrs/mo)**.
-- **Solo Capacity Ceiling:** 120 prod hrs/mo ÷ 13 hrs reused ≈ **8–9 videos/month** (`~₹2.8L–₹3.1L/mo` illustrative gross).
-- **Regulatory Thresholds:** Free **Udyam** Day 1 (Micro ≤ ₹2.5 Cr inv / ₹10 Cr turnover). **GST** mandatory in Maharashtra for services above **₹20L** annual aggregate turnover (voluntary earlier if Tier-1 OEMs require GSTIN/ITC).
+- **Benchmark Gaps:** **Pack M** (`~₹10,667/min`) sits **`~91.5% below`** the ₹1.25L/min mid-tier floor (`~95.7%` vs ₹2.5L/min); **Pack L** (`~₹16,111/min`) sits **`~87.1% below`** floor (`~93.6%` vs ₹2.5L/min); **Single Tier B** sits **`~81–86% below`** floor (`~81–93%` vs ₹1.25L–₹2.50L/min range).
+- **Sweet-Spot Run-Rate:** **12 × Pack M + 2 × Pack L** per year (14 orders total) = **`₹8.66L` gross revenue** and **`₹7,99,544` pre-tax net contribution** — comfortably above a `₹50k/mo` draw!
+- **Bare-Bones Annual Fixed Overhead:** Hostinger `.in` renewal **`₹1,061/yr`** + Cloudflare Pages **`₹0`** + Udyam **`₹0`** (`udyamregistration.gov.in`) + GST govt fee **`₹0`** (`gst.gov.in`) + Optional NDA/CA/Email buffer **`₹6,000–₹12,000`** = **`₹7,061 – ₹13,061 / yr`**.
+- **Regulatory Thresholds:** Free **Udyam** Day 1 (Apr 1, 2025 limits `S.O. 1364(E)`). **GST** mandatory in Maharashtra for services above **₹20L** annual aggregate turnover (voluntary earlier if Tier-1 OEMs require GSTIN/ITC).
 
 ### 5.3 Legal, Safety Guardrails & Key Risks
 1. **Mandatory EHS Sign-Off & Disclaimer:** Videos are illustrative training aids, NOT engineering certifications or statutory audits. Client EHS officer signs written verification against OEM manual/P&ID before shop-floor release.
 2. **Confidential IP & Paid Gemini API:** Mutual 1-page NDA before photographing dies/fixtures; Paid Gemini API strictly enforced for all client photos.
 3. **Key Risks:** (a) AI hallucinating hidden valves → mandatory rear photo + `inferred_requires_check` tag; (b) `edge-tts` commercial violation → strict TTS provenance log; (c) Solo founder credibility vs incumbents (`Santanu`, `Dreamfoot`, `CORE-EHS`) → solve via 2 founding Pune pilot case studies + certified EHS consultant partnerships.
 
-### 5.4 12-Month Roadmap
-- **Months 1–2 (Foundation):** Register free Udyam, `.in` + Cloudflare Pages site, polish 60s EN/HI/MR hydraulic press demo reel, finalize 1-page NDA & EHS sign-off form *(cash outlay ~₹1.1k–₹3k)*.
-- **Months 3–4 (Pune Pilots):** Outreach to 100 Bhosari/Chakan plants + 10 EHS consultants; close **2 Pilots (₹18k) + 2 Standard (₹35k)** = **₹1.06L revenue** (cash break-even cleared).
-- **Months 5–8 (Reuse & Retainers):** Kitbash library cuts build time to ~13 hrs/video; close **2 Annual Retainers (₹90k) + 10 Standard videos**; launch YouTube MR/HI/EN safety shorts *(+₹5.30L; ₹6.36L cumulative)*.
-- **Months 9–12 (Portal & Export):** Launch Cloudflare Pages photo-upload fixed-menu portal; test **2–4 USD Export gigs ($650–$950)**; register GST proactively before crossing ₹20L run-rate *(target ₹10L–₹18L/yr run-rate)*.
+### 5.4 12-Month Roadmap (v2 Combos)
+- **Months 1–2 (Foundation):** Register free Udyam, `.in` + Cloudflare Pages site, build 3 public-ref archetype rigs (`--mode free-public-test`), polish Cycles LOTO reel, draft 1-page NDA & EHS sign-off *(outlay ~₹1.1k–₹3k)*.
+- **Months 3–4 (Pune MIDC Combos):** Outreach to 100 Bhosari/Chakan plants + 10 EHS consultants; close **2× Pack S (₹24k) + 2× Pack M (₹96k)** = **₹1.20L revenue** (cash break-even cleared).
+- **Months 5–8 (Reuse & Enterprise/OEM):** Close **6× Pack M (₹2.88L) + 2× Pack L (₹2.90L)**; launch YouTube MR/HI/EN shorts & QR-poster upsell *(+₹5.78L; ₹6.98L cumulative)*.
+- **Months 9–12 (Portal & Export):** Launch photo/PDF intake portal on Cloudflare Pages; close **2–4 Export 3-Clip Packs ($2,400 ea)**; register GST proactively before crossing ₹20L run-rate *(target ₹12L–₹20L/yr run-rate)*.
 
 ---
 

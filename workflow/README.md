@@ -1,30 +1,14 @@
-# Starter Pipeline: Photo -> Gemini Spec -> Blender 4.5 -> EN/HI/MR Safety Video
+# Starter Pipeline v2: Free/Paid Gemini -> World-Scale Blender 4.5 Cycles OptiX -> Articulated Worker LOTO Video
 
-Zero-funding, local-GPU starter pipeline for **semi-realistic stylized industrial CAD-like** EHS training videos (worked example: **100-Ton Hydraulic Press Pinch-Point & LOTO**, localized in **English, Hindi, and Marathi**).
+Zero-funding, local-GPU starter pipeline for **semi-realistic stylized industrial CAD-like** EHS training videos — upgraded to **world-scale metric modeling (`1 unit = 1 m`)**, an **articulated `1.72 m` factory worker rig**, **5-beat LOTO story animation**, and **Blender 4.5 Cycles OptiX (`NVIDIA GeForce RTX 3060`) + OpenImageDenoise**.
 
-## Prerequisites (Verified on This Workstation)
+## Verified Workstation Hardware
 
-- Python 3.12: `C:\Users\THEMAAYUR\AppData\Local\Programs\Python\Python312\python.exe`
-- Blender 4.5.1 LTS: `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`
-- FFmpeg 9.1 on `PATH`
-
-## Folder Layout
-
-```text
-workflow/
-├── README.md
-├── schema/machine_safety_spec.schema.json
-├── prompts/
-│   ├── gemini_vision_to_spec.md
-│   └── gemini_script_and_loto.md
-├── examples/hydraulic_press_loto.json
-├── scripts/
-│   ├── generate_spec_gemini.py
-│   ├── build_press_scene_bpy.py
-│   ├── generate_tts_and_subs.py
-│   └── assemble_video_ffmpeg.py
-└── output/   (created automatically on run)
-```
+- **GPU:** `NVIDIA GeForce RTX 3060` (`OPTIX` + `CUDA` enabled, 12 GB VRAM)
+- **CPU:** `AMD Ryzen 7 5800X 8-Core Processor`
+- **Blender:** `4.5.1 LTS` (`C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`)
+- **Python:** `3.12.10` (`C:\Users\THEMAAYUR\AppData\Local\Programs\Python\Python312\python.exe`)
+- **FFmpeg:** `9.1` on `PATH`
 
 ## Step-by-Step Windows PowerShell Commands
 
@@ -35,54 +19,59 @@ $py = "C:\Users\THEMAAYUR\AppData\Local\Programs\Python\Python312\python.exe"
 & $py -m py_compile workflow\scripts\generate_spec_gemini.py workflow\scripts\build_press_scene_bpy.py workflow\scripts\generate_tts_and_subs.py workflow\scripts\assemble_video_ffmpeg.py
 ```
 
-### 2. Validate the worked JSON spec (offline, no API key needed)
+### 2. Validate the v2.0 world-scale JSON spec (offline, no API key needed)
 
 ```powershell
 & $py workflow\scripts\generate_spec_gemini.py --validate-only workflow\examples\hydraulic_press_loto.json
 ```
 
-*(Optional — live Gemini API call once Cloud Billing / Paid Tier is enabled for confidential client photos):*
+**Phase 0 — Free Gemini API test (public OEM / synthetic photos ONLY — NEVER client NDA photos!):**
 
 ```powershell
 & $py -m pip install google-genai pydantic
+$env:GEMINI_API_KEY = "YOUR_FREE_TIER_KEY"
+& $py workflow\scripts\generate_spec_gemini.py --mode free-public-test --calibration-tier tier_c_oem_catalog_sheet --images public_press.jpg --out workflow\output\test_spec.json
+```
+
+**Client Production — Paid Tier Gemini API (Cloud Billing enabled so client IP is NOT used for training):**
+
+```powershell
 $env:GEMINI_API_KEY = "YOUR_PAID_TIER_KEY"
-& $py workflow\scripts\generate_spec_gemini.py --images photo1.jpg photo2.jpg --confirm-paid-or-public --out workflow\output\spec.json
+& $py workflow\scripts\generate_spec_gemini.py --mode paid-client --confirm-paid-billing --calibration-tier tier_a_tape_and_marker --images front.jpg side.jpg rear.jpg --out workflow\output\client_spec.json
 ```
 
-### 3. Build & render the semi-realistic hydraulic press in Blender 4.5 (EEVEE Next)
+### 3. Build & render Blender 4.5 Cycles OptiX (RTX 3060) scene + optional silhouette ref planes
 
 ```powershell
+# Render 3 crisp Cycles OptiX denoised PNGs (Hero 1.72m worker + 2.85m press, Worker Story Beat, LOTO Close-up):
 & "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py
-```
 
-This outputs:
-- `assets\images\blender_press_render.png` (1600×900 hero establishing shot with pinch-point zone)
-- `assets\images\blender_press_loto_frame.png` (1600×900 LOTO disconnect padlock, DANGER tag, 0-bar gauge & yellow safety die block)
-- `workflow\output\hydraulic_press_loto.blend`
+# Optional: load real straight-on silhouette reference planes onto X/Y axes inside .blend:
+& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py -- --ref-front path\to\front.png --ref-side path\to\side.png
 
-To also render the full 96-frame 1280×720 animation sequence:
-
-```powershell
-& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py -- --render-frames
+# Benchmark 1 Cycles frame OR render full animated story sequence:
+& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py -- --benchmark-only
+& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py -- --render-story
 ```
 
 ### 4. Generate EN / HI / MR SRT subtitles + offline stub WAV narration
 
 ```powershell
-& $py workflow\scripts\generate_tts_and_subs.py --spec workflow\examples\hydraulic_press_loto.json --provider stub
+& $py workflow\scripts\generate_tts_and_subs.py --spec workflow\examples\hydraulic_press_loto.json --provider stub --out-dir workflow\output\audio
 ```
 
-> **Licensing note**: For commercial client deliverables, use **Google Cloud TTS**, **Azure AI Speech**, **Sarvam AI (Bulbul)**, **ElevenLabs Paid**, or self-hosted **Indic Parler-TTS (Apache 2.0)** — do NOT use `edge-tts` for paid commercial audio.
+> **Licensing note:** Commercial deliverables must use **Google Cloud TTS**, **Azure AI Speech**, **Sarvam AI (Bulbul)**, **ElevenLabs Paid**, or self-hosted **Indic Parler-TTS (Apache 2.0)** — do NOT ship `edge-tts` audio to paying clients.
 
-### 5. Preview / run FFmpeg video assembly
+### 5. Assemble MP4 with FFmpeg 9.1
 
 ```powershell
-& $py workflow\scripts\assemble_video_ffmpeg.py --mode stills --lang mr --dry-run
-# Add --run to produce workflow\output\videos\hydraulic_press_loto_mr.mp4
-```
+# Still-frame 90s Marathi-subtitled preview:
+& $py workflow\scripts\assemble_video_ffmpeg.py --mode stills --lang mr --run
 
-*(Note: For **burned-in** Devanagari Marathi/Hindi subtitles with FFmpeg `subtitles=` filter, specify a Devanagari-capable system font such as `Nirmala UI` or `Noto Sans Devanagari`. Soft `mov_text` muxing preserves UTF-8 Devanagari cleanly without shaping artifacts.)*
+# Animated Cycles story sequence (960x540 or 1280x720 @ 24fps):
+& $py workflow\scripts\assemble_video_ffmpeg.py --mode sequence --lang en --fps 24 --max-sec 14 --frames-dir workflow\output\story_frames --run
+```
 
 ## Safety Disclaimer
 
-Every output is an **illustrative training visual** and must be reviewed and signed off by the client's certified EHS officer / maintenance engineer against the physical machine's OEM manual before shop-floor deployment.
+Every output is an **illustrative training visual** and must be reviewed and signed off by the client's certified EHS officer against the physical machine's OEM manual before shop-floor deployment.

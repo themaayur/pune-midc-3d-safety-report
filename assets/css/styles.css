@@ -694,6 +694,82 @@ tbody tr.clickable { cursor: pointer; }
 }
 .slider-head label { color: var(--text-secondary); font-weight: 600; }
 .slider-val { font-family: var(--font-mono); color: var(--amber); font-weight: 700; font-size: 0.86rem; }
+.num-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.3rem 0 0.45rem;
+}
+.num-prefix {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--amber);
+  font-size: 0.92rem;
+}
+.num-input {
+  width: 100%;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 0.42rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.num-input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.95rem;
+}
+.preset-btn {
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 0.36rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.preset-btn:hover { border-color: var(--amber); color: var(--text-primary); }
+.preset-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.video-showcase {
+  background: var(--bg-card);
+  border: 1px solid rgba(20, 184, 166, 0.5);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.video-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+.video-showcase video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
+  background: #050911;
+}
+.video-showcase-foot {
+  padding: 0.7rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
 input[type="range"] {
   width: 100%;
   accent-color: var(--amber);

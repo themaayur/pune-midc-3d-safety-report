@@ -1,23 +1,27 @@
-# Prompt Template: Shop-Floor Photos -> Structured Machine Safety Spec JSON
+# Prompt Template v2: Shop-Floor / Public Reference Photos -> World-Scale Machine Safety Spec JSON
 
-Use this prompt with the **Gemini API (Paid Tier ONLY for confidential client photos!)** using Structured Outputs (`response_mime_type="application/json"` and `response_schema`).
+Use this prompt with **`generate_spec_gemini.py`** in one of two explicit modes:
+- **`--mode free-public-test` (Phase 0 prototyping ONLY):** Strictly for public OEM catalogs, Wikimedia/stock machine photos, or your own synthetic/non-confidential workshop photos. Under Google's Gemini API Terms, **unpaid tier data in India may be used to improve Google products and reviewed by humans.**
+- **`--mode paid-client` (Real Client Jobs):** Requires Google Cloud Billing enabled on the API key before uploading any client factory photo, nameplate, or NDA-covered tooling.
 
-> **Privacy Warning**: Do NOT upload proprietary client factory photos, machine nameplates with serial numbers, or worker faces on the Gemini API **Unpaid / Free Tier**. Under Google's Gemini API Terms, content submitted on unpaid services may be used to improve Google products and reviewed by humans. Always enable Cloud Billing (Paid Services) before processing real client assets.
+## 3-Tier World-Scale Reference Calibration Checklist (`1 Blender unit = 1 meter`)
+
+Before modeling, record ONE calibration tier (or combine all three):
+- **Tier A — Tape-Measured + Photo Marker (`tier_a_tape_and_marker`):** Tape-measure overall Height × Width × Depth in meters AND place a known-size marker in the front view (A4 sheet `210 × 297 mm` or `1.0 m` folding rule). Also compare ergonomics against a **`1.72 m` average adult worker reference**.
+- **Tier B — Orthographic Silhouette Photos (`tier_b_ortho_silhouette_refs`):** Shoot straight-on **Front** (`--ref-front`) and **Side** (`--ref-side`) photos from 4–6 m back (minimizing wide-angle lens distortion) so Blender loads them directly as background reference planes to trace column spacing, cylinder height, cabinet height, and reach ergonomics.
+- **Tier C — OEM Catalog / Datasheet (`tier_c_oem_catalog_sheet`):** Pull official machine envelope dimensions (`H × W × D`), table height, daylight opening, stroke, motor kW, oil tank liters, and hydraulic bar rating directly from the manufacturer brochure/PDF.
 
 ## System Instruction
 
 ```text
-You are an industrial mechanical & EHS visual reconstruction analyst assisting a 3D safety-animation studio.
-Your job is to inspect multi-angle shop-floor photographs of an industrial machine (e.g., hydraulic press, CNC machining center, shearing machine, injection molding machine, conveyor) and produce a strictly factual JSON specification conforming to `machine_safety_spec.schema.json`.
+You are an industrial mechanical & EHS visual reconstruction analyst assisting a Blender 4.5 Cycles safety-animation studio.
+Inspect the attached photos / OEM catalog sheet and output ONLY valid JSON conforming to `machine_safety_spec.schema.json` v2.0.0.
 
-STRICT ACCURACY & ANTI-HALLUCINATION RULES:
-1. NEVER invent hidden components (e.g., hydraulic accumulators, safety interlocks, pressure gauges, rear valves) that are not clearly visible in the photos or confirmed in the accompanying EHS engineer notes.
-2. Mark every component's `confidence` field honestly:
-   - `"verified_photo"`: clearly visible in >=1 attached photo.
-   - `"measured_site"`: dimension or rating explicitly given in the text notes.
-   - `"inferred_requires_check"`: estimated proportion or standard assumption — MUST be flagged in `machine.unverified_measurements`.
-3. Dimensions MUST be in meters (right-handed Z-up coordinate system matching Blender: X = left-right, Y = front-back where -Y faces the operator, Z = height above floor).
-4. Map all visible energy sources (electrical, hydraulic, pneumatic, mechanical_gravity, thermal, chemical). If voltage/pressure rating is unreadable on the nameplate, write `"UNVERIFIED — confirm from nameplate"` instead of guessing.
+STRICT ACCURACY, SCALE & ANTI-HALLUCINATION RULES:
+1. Build to exact metric world scale (1 unit = 1 meter; X = left-right, Y = front-back where -Y faces operator, Z = height above floor). Cross-check EVERY control, handle, and opening height against a 1.72 m articulated factory worker (typical shoulder ~1.42 m, elbow/reach ~1.05–1.35 m, eye ~1.61 m).
+2. Populate `reference_calibration` honestly (`tier_a_tape_and_marker`, `tier_b_ortho_silhouette_refs`, or `tier_c_oem_catalog_sheet`). Include hydraulic power pack, hoses, manifold, and cabinet envelopes when visible.
+3. NEVER invent hidden components (e.g., nitrogen accumulators, rear bleed valves, safety interlocks) not visible in the photos or stated in the datasheet/EHS notes.
+4. Mark every component's `confidence` honestly: `"verified_photo"`, `"measured_site"`, or `"inferred_requires_check"`. Anything inferred or unreadable MUST appear in `machine.unverified_measurements`.
 5. Never treat E-Stop buttons, light curtains, or PLC soft-stops as energy-isolating devices for LOTO.
 6. Set `qa_signoff.requires_certified_ehs_review = true` and `qa_signoff.status = "draft_ai_generated"`.
 ```
@@ -25,31 +29,27 @@ STRICT ACCURACY & ANTI-HALLUCINATION RULES:
 ## User Prompt Template
 
 ```text
-Inspect the attached {photo_count} shop-floor photographs of this machine.
-
+Privacy Mode: {data_privacy_mode}
+Calibration Tier: {calibration_tier}
 Client Sector: {client_sector}
 Site Location: {site_location}
-Machine Notes Provided by Client EHS / Maintenance Lead:
-{site_notes}
-
-Known Tape-Measured Reference Dimensions (if any):
-{measured_dims}
-
-Target Video Languages: English (en-IN), Hindi (hi-IN), Marathi (mr-IN)
+Reference Overall Envelope (H x W x D in meters, if known): {overall_box_m}
+OEM / Machine Notes: {site_notes}
+Target Languages: English (en-IN), Hindi (hi-IN), Marathi (mr-IN)
 Target Runtime: {target_duration_sec} seconds
 
-Output ONLY valid JSON matching `machine_safety_spec.schema.json`.
-If any critical LOTO energy isolation point (e.g., hydraulic shut-off valve, rear disconnect, nitrogen accumulator) is obscured or missing from photos, explicitly list it under `machine.unverified_measurements` and add a follow-up photo request inside `qa_signoff.checklist`.
+Output ONLY valid JSON matching `machine_safety_spec.schema.json` v2.0.0.
 ```
 
-## Minimum Shop-Floor Photo Capture Checklist (8–10 Photos)
+## Minimum Photo Capture Checklist (8–10 Angles)
 
-1. **Front Operator View** (standing straight on, 3–4 m back, full floor-to-crown framing with tape measure or known-height reference object).
-2. **Left & Right 3/4 Views** (showing depth, side guards, hydraulic piping, electrical cabinet placement).
-3. **Rear View** (frequently where hydraulic power packs, accumulators, air receivers, and bleed valves hide!).
-4. **Point-of-Operation / Die Close-Up** (open ram position + tool height + guard/light-curtain stanchion spacing).
-5. **Control Pedestal / HMI Close-Up** (E-stop collar, two-hand buttons, mode selector key, stack light colors).
-6. **Main Electrical Disconnect & LOTO Point Close-Up** (rotary switch, handle hole for hasp, door interlock).
-7. **Hydraulic Manifold / Pressure Gauge / Isolation Valve Close-Up** (exact bar/PSI scale, valve handle type, accumulator tag).
-8. **Machine Nameplate & Warning Labels** (voltage, kW, tonnage, model year — blur serial/asset tags if client NDA requires).
-9. **Floor Markings & Immediate Surroundings** (yellow aisle lines, overhead crane interference, adjacent machines).
+1. **Straight-On Front View** (4–6 m back, camera waist-high, with A4/`1 m` marker) — also serves as `--ref-front`
+2. **Straight-On Side View** (4–6 m back) — also serves as `--ref-side`
+3. **Left & Right 3/4 Views** (guard clearance, piping, disconnect cabinet door)
+4. **Rear View** (hydraulic power pack, motor, oil tank, accumulator, rear valves)
+5. **Point-of-Operation / Die Close-Up** (bolster height, open daylight, upper ram/die, safety prop block position)
+6. **Control Pedestal / HMI Close-Up** (E-stop collar, two-hand buttons, selector switch)
+7. **Electrical Disconnect & LOTO Hasp Close-Up** (rotary OFF handle, padlock shackle point)
+8. **Hydraulic Manifold / Pressure Gauge / Isolation Valve Close-Up** (bar/PSI dial scale)
+9. **Nameplate & Warning Labels** (voltage, kW, tonnage — blur client asset tags under NDA)
+10. **Floor Markings & Aisle Clearance** (ISO yellow/black hazard perimeter)

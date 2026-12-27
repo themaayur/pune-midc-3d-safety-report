@@ -2,12 +2,13 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://example.local/schemas/machine_safety_spec.schema.json",
   "title": "MachineSafetyVideoSpec",
-  "description": "Structured specification converting shop-floor photos and EHS notes into a modular Blender 4.5 semi-realistic safety animation and EN/HI/MR localized training video.",
+  "description": "v2.0 structured specification converting shop-floor photos and EHS notes into world-scale (1 unit = 1 meter) Blender 4.5 Cycles OptiX animations with a 1.72 m articulated worker and EN/HI/MR localization.",
   "type": "object",
   "required": [
     "schema_version",
     "project_id",
     "machine",
+    "reference_calibration",
     "visual_style",
     "components",
     "hazards",
@@ -17,22 +18,40 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "project_id": { "type": "string", "minLength": 3 },
+    "created_date": { "type": "string" },
+    "client_sector": { "type": "string" },
+    "site_location": { "type": "string" },
+    "data_privacy_mode": {
       "type": "string",
-      "const": "1.0.0"
+      "enum": ["free_public_test_non_confidential", "paid_client_confidential"]
     },
-    "project_id": {
-      "type": "string",
-      "minLength": 3
-    },
-    "created_date": {
-      "type": "string"
-    },
-    "client_sector": {
-      "type": "string"
-    },
-    "site_location": {
-      "type": "string"
+    "reference_calibration": {
+      "type": "object",
+      "required": ["world_unit", "human_reference_m", "calibration_tier", "overall_box_m"],
+      "properties": {
+        "world_unit": { "type": "string", "const": "meter" },
+        "human_reference_m": { "type": "number", "minimum": 1.4, "maximum": 2.0 },
+        "calibration_tier": {
+          "type": "string",
+          "enum": ["tier_a_tape_and_marker", "tier_b_ortho_silhouette_refs", "tier_c_oem_catalog_sheet"]
+        },
+        "scale_marker_used": { "type": "string" },
+        "overall_box_m": {
+          "type": "object",
+          "required": ["width_x", "depth_y", "height_z"],
+          "properties": {
+            "width_x": { "type": "number", "exclusiveMinimum": 0 },
+            "depth_y": { "type": "number", "exclusiveMinimum": 0 },
+            "height_z": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "ref_front_image": { "type": "string" },
+        "ref_side_image": { "type": "string" },
+        "oem_datasheet_source": { "type": "string" },
+        "silhouette_notes": { "type": "string" }
+      }
     },
     "machine": {
       "type": "object",
@@ -70,10 +89,7 @@
             }
           }
         },
-        "unverified_measurements": {
-          "type": "array",
-          "items": { "type": "string" }
-        }
+        "unverified_measurements": { "type": "array", "items": { "type": "string" } }
       }
     },
     "visual_style": {
@@ -81,7 +97,10 @@
       "required": ["preset", "render_engine", "resolution", "fps", "iso_3864_colors"],
       "properties": {
         "preset": { "type": "string" },
-        "render_engine": { "type": "string" },
+        "render_engine": { "type": "string", "enum": ["CYCLES", "BLENDER_EEVEE_NEXT"] },
+        "compute_device": { "type": "string" },
+        "denoiser": { "type": "string" },
+        "cycles_samples": { "type": "integer", "minimum": 8, "maximum": 512 },
         "resolution": {
           "type": "object",
           "required": ["width", "height"],
@@ -115,7 +134,7 @@
           "name": { "type": "string" },
           "category": {
             "type": "string",
-            "enum": ["structure", "moving_part", "tooling", "guarding", "control", "isolation", "hazard_overlay", "signage"]
+            "enum": ["structure", "moving_part", "tooling", "guarding", "control", "isolation", "power_pack", "hazard_overlay", "signage", "human_character"]
           },
           "dimensions_m": {
             "type": "array",
@@ -153,10 +172,7 @@
           "iso_signal_color": { "type": "string", "enum": ["red", "yellow", "orange", "blue", "green"] },
           "description": { "type": "string" },
           "wrong_practice_shown": { "type": "string" },
-          "engineering_controls": {
-            "type": "array",
-            "items": { "type": "string" }
-          }
+          "engineering_controls": { "type": "array", "items": { "type": "string" } }
         }
       }
     },
@@ -214,11 +230,7 @@
         },
         "reviewer_name": { "type": "string" },
         "review_date": { "type": "string" },
-        "checklist": {
-          "type": "array",
-          "minItems": 3,
-          "items": { "type": "string" }
-        }
+        "checklist": { "type": "array", "minItems": 3, "items": { "type": "string" } }
       }
     }
   },
