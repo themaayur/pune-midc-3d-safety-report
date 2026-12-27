@@ -123,13 +123,19 @@ Measured directly on **this workstation** (`NVIDIA GeForce RTX 3060`, `OPTIX` + 
 
 ---
 
-## 8. Verified Execution Evidence (This Workstation, 2026-12-27)
+## 8. Verified Execution Evidence — v4 Libraries, 1080p Stills & 32s Spoken Showcase (2026-12-27)
 
-- **Python `py_compile`:** All 4 scripts in `workflow/scripts/` passed exit 0.
+- **Reusable BMesh/PBR Kitbash Library:** `workflow/assets/industrial_kitbash.blend` (`1,674,607` B — **24 procedural PBR materials** w/ `use_fake_user=True`, **87 BMesh machined objects**: recessed bolted panels, T-slot boolean bolster, stepped main cylinder, scissor-jaw LOTO hasp + brass-shackle padlock, glass-face pressure gauge, ball valve, finned motor power pack).
+- **Reusable 3-Worker Armature Library:** `workflow/assets/worker_library.blend` (`1,821,337` B — **3 rigged `1.72 m` variants**: `Worker_Operator`, `Worker_MaintenanceTech` w/ tool pouch, `Worker_EHSSupervisor` w/ clipboard; exact `bone.matrix_local` tail parenting).
+- **Cycles OptiX `1920×1080` @ `96` spp Hero Stills (RTX 3060, OIDN, AgX, AO kernel cached):**
+  - `assets/images/blender_press_render.png` — **`12.32 s`**
+  - `assets/images/blender_worker_story_frame.png` — **`15.04 s`**
+  - `assets/images/blender_press_loto_frame.png` — **`14.10 s`** *(all 5 LOTO proofs unobstructed!)*
+  - *(Note: first run with `ShaderNodeBevel` triggered >1 min OptiX kernel compile and was removed in favor of real BMesh bevels; 1st AO kernel compile took `124.72 s` once, cached thereafter.)*
+- **Offline Demo Audio (`--provider sapi5`):** `workflow/scripts/generate_tts_and_subs.py` added Windows SAPI5 (`Microsoft David Desktop`) support — **demo/prototype English ONLY**; commercial client deliverables still use **Google Cloud TTS WaveNet**, **Azure AI Speech**, **Sarvam AI Bulbul**, **ElevenLabs Paid**, or **Indic Parler-TTS (Apache 2.0)**.
+- **32s 4-Camera Showcase MP4 (`workflow/scripts/build_v4_showcase_mp4.py`):** `workflow/output/videos/press_loto_cycles_showcase.mp4` + web copy `assets/videos/press_loto_cycles_story.mp4` (`ffprobe`: `h264` `1280×720` `+faststart` + `aac` spoken English SAPI5 `story_32s_en.wav` + `mov_text` `eng` SRT + 2s Title Card & 2s EHS Disclaimer Card; **`32.000000 s`**, **`1,934,414` bytes** = `1.84 MB`; **192 v4 Cycles OptiX frames** `frame_step=4` `16 spp` rendered in **`787.14 s`** = **`4.100 s/fr`**; extrapolated full 768-fr 24 fps ≈ `~52 min` at `4.1 s/fr`).
+- **Python `py_compile`:** All 7 workflow & asset-builder scripts passed exit 0.
 - **JSON Schema v2.0.0 validation:** `hydraulic_press_loto.json` passed (`engine=CYCLES, worker_ref=1.72m, tier=tier_c_oem_catalog_sheet, components=9, loto_steps=6, langs=['en','hi','mr']`).
-- **Cycles OptiX Stills (`1280×720`, `64` spp + OIDN):** `assets/images/blender_press_render.png`, `blender_worker_story_frame.png`, `blender_press_loto_frame.png` rendered & visually inspected.
-- **Animated Cycles Story Video:** `workflow/output/videos/press_loto_cycles_story.mp4` (`ffprobe`: `h264` `960×540` @ `24 fps` + `aac` + `mov_text` `eng`, **`14.000000 s`**, **`2,665,501` bytes** = `2.54 MB`, encoded in `1.41 s`!).
-- **Marathi Still Preview MP4:** `workflow/output/videos/hydraulic_press_loto_mr.mp4` (`90.000000 s`, `1,520,929` bytes, `mov_text` `mar`).
 
 ---
 

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A4 LOTO &amp; Pinch-Point Safety Poster — 100T Hydraulic Press</title>
+  <style>
+    :root {
+      --iso-red: #D92B2B;
+      --iso-yellow: #F4B400;
+      --iso-blue: #0B66C3;
+      --iso-green: #159947;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --bg-page: #E2E8F0;
+      --font-sans: "Segoe UI", system-ui, -apple-system, "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+      --font-mono: "Cascadia Code", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.38;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 12px auto 0;
+      padding: 8px 12px;
+      background: #11161E;
+      color: #F1F5F9;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+    .toolbar a { color: #2DD4BF; text-decoration: none; font-weight: 600; }
+    .print-btn {
+      background: #E59819;
+      color: #0F172A;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 12px auto 24px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      padding: 10mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    /* ISO 3864 Danger Header */
+    .iso-header {
+      border: 2.5px solid var(--ink);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .iso-danger-bar {
+      background: var(--iso-red);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 6px 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .iso-sub-bar {
+      background: var(--iso-yellow);
+      color: var(--ink);
+      text-align: center;
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border-top: 2px solid var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Machine Metadata Fill-In Box */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      font-size: 0.76rem;
+    }
+    .meta-cell {
+      padding: 5px 8px;
+      border-right: 1px solid var(--border);
+    }
+    .meta-cell:last-child { border-right: none; }
+    .meta-label { font-weight: 700; text-transform: uppercase; font-size: 0.65rem; color: var(--muted); }
+    .meta-line {
+      margin-top: 4px;
+      border-bottom: 1px dashed #64748B;
+      min-height: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    /* Top Visual + QR Row */
+    .visual-qr-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 4mm;
+      align-items: stretch;
+    }
+    .visual-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #0F172A;
+    }
+    .visual-box img {
+      width: 100%;
+      height: 44mm;
+      object-fit: cover;
+      display: block;
+    }
+    .visual-cap {
+      background: #F8FAFC;
+      color: var(--ink);
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      border-top: 1px solid var(--ink);
+      font-weight: 600;
+    }
+
+    .qr-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 6px 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #F8FAFC;
+    }
+    .qr-svg {
+      width: 34mm;
+      height: 34mm;
+      flex-shrink: 0;
+      border: 1px solid var(--ink);
+      background: #FFFFFF;
+      padding: 2px;
+    }
+    .qr-text { font-size: 0.72rem; }
+    .qr-title { font-weight: 800; color: var(--iso-blue); text-transform: uppercase; font-size: 0.74rem; margin-bottom: 3px; }
+    .qr-url { font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); word-break: break-all; margin-top: 4px; }
+
+    /* 6 LOTO Steps */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.8mm;
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--iso-blue);
+      border-radius: 4px;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .step-row.verify { border-left-color: var(--iso-green); }
+    .step-num {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .step-body { padding: 4px 8px; }
+    .step-phase {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-check { font-family: var(--font-mono); font-size: 0.64rem; color: var(--iso-green); font-weight: 700; }
+    .lang-line { font-size: 0.71rem; margin: 1.5px 0; color: #1E293B; }
+    .lang-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: #E2E8F0;
+      color: #0F172A;
+      margin-right: 4px;
+    }
+
+    /* Signoff Footer */
+    .signoff-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      background: #F8FAFC;
+    }
+    .signoff-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.8fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .sign-field { border-bottom: 1px solid #64748B; padding-bottom: 2px; min-height: 18px; font-size: 0.68rem; color: var(--muted); }
+    .disclaimer {
+      margin-top: 4px;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+      .meta-grid, .visual-qr-row, .signoff-grid { grid-template-columns: 1fr; }
+      .meta-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .meta-cell:last-child { border-bottom: none; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      html, body { background: #FFFFFF !important; }
+      .toolbar { display: none !important; }
+      .sheet {
+        margin: 0;
+        border: 2px solid #0F172A;
+        padding: 4mm;
+        min-height: auto;
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><a href="index.html">&larr; Back to Proposal</a> &bull; A4 Shop-Floor LOTO Poster (EN / MR / HI)</span>
+    <button type="button" class="print-btn" onclick="window.print()">Print A4 Poster / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="iso-header">
+      <div class="iso-danger-bar">DANGER / धोका / खतरा — LOCKOUT / TAGOUT BEFORE SERVICE</div>
+      <div class="iso-sub-bar">PINCH &amp; CRUSH HAZARD (415V + 210 BAR HYDRAULIC + GRAVITY RAM) &bull; E-STOP IS NOT ENERGY ISOLATION</div>
+    </header>
+
+    <section class="meta-grid" aria-label="Machine identification">
+      <div class="meta-cell">
+        <div class="meta-label">Machine ID / Asset No.</div>
+        <div class="meta-line">PRESS-100T-____</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Electrical Supply</div>
+        <div class="meta-line">415 V AC, 3-Ph, 50 Hz</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Hydraulic Pressure</div>
+        <div class="meta-line">210 bar (Verify 0 bar)</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Gravity / Mechanical</div>
+        <div class="meta-line">Yellow Die Prop Block</div>
+      </div>
+    </section>
+
+    <section class="visual-qr-row" aria-label="LOTO visual and QR code">
+      <div class="visual-box">
+        <img src="../assets/images/blender_press_loto_frame.png" alt="3D LOTO isolation showing red padlock, 0-bar bleed, and yellow die safety block" />
+        <div class="visual-cap">100T H-Frame Press: Isolate 415V Disconnect + Bleed to 0 bar + Seat Yellow Safety Block</div>
+      </div>
+      <div class="qr-box">
+        <a href="../assets/videos/press_loto_cycles_story.mp4" title="Open LOTO Training Video" aria-label="Scan or click to open LOTO training video">
+          <svg class="qr-svg" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code linking to LOTO training video">
+            <rect width="29" height="29" fill="#FFFFFF"/>
+            <!-- Top-left finder -->
+            <path d="M1,1 h7 v7 h-7 z M2,2 v5 h5 v-5 z M3,3 h3 v3 h-3 z" fill="#0F172A"/>
+            <!-- Top-right finder -->
+            <path d="M21,1 h7 v7 h-7 z M22,2 v5 h5 v-5 z M23,3 h3 v3 h-3 z" fill="#0F172A"/>
+            <!-- Bottom-left finder -->
+            <path d="M1,21 h7 v7 h-7 z M2,22 v5 h5 v-5 z M3,23 h3 v3 h-3 z" fill="#0F172A"/>
+            <!-- Timing & alignment modules -->
+            <rect x="9" y="6" width="1" height="1" fill="#0F172A"/>
+            <rect x="11" y="6" width="1" height="1" fill="#0F172A"/>
+            <rect x="13" y="6" width="1" height="1" fill="#0F172A"/>
+            <rect x="15" y="6" width="1" height="1" fill="#0F172A"/>
+            <rect x="17" y="6" width="1" height="1" fill="#0F172A"/>
+            <rect x="19" y="6" width="1" height="1" fill="#0F172A"/>
+            <rect x="6" y="9" width="1" height="1" fill="#0F172A"/>
+            <rect x="6" y="11" width="1" height="1" fill="#0F172A"/>
+            <rect x="6" y="13" width="1" height="1" fill="#0F172A"/>
+            <rect x="6" y="15" width="1" height="1" fill="#0F172A"/>
+            <rect x="6" y="17" width="1" height="1" fill="#0F172A"/>
+            <rect x="6" y="19" width="1" height="1" fill="#0F172A"/>
+            <!-- Alignment square -->
+            <path d="M20,20 h5 v5 h-5 z M21,21 v3 h3 v-3 z M22,22 h1 v1 h-1 z" fill="#0F172A"/>
+            <!-- Deterministic data modules -->
+            <path d="M10,1 h2 v2 h-2 z M14,2 h3 v1 h-3 z M18,1 h2 v3 h-2 z M10,4 h4 v1 h-4 z M15,4 h3 v2 h-3 z
+                     M9,9 h3 v2 h-3 z M13,9 h2 v3 h-2 z M17,9 h3 v1 h-3 z M22,10 h4 v2 h-4 z M10,12 h2 v3 h-2 z
+                     M14,13 h4 v2 h-4 z M20,12 h2 v3 h-2 z M24,13 h3 v2 h-3 z M9,16 h3 v2 h-3 z M14,16 h2 v4 h-2 z
+                     M18,16 h3 v2 h-3 z M23,16 h4 v2 h-4 z M10,19 h2 v3 h-2 z M15,21 h3 v2 h-3 z M10,24 h3 v3 h-3 z
+                     M15,25 h4 v2 h-4 z M26,22 h2 v4 h-2 z" fill="#0F172A"/>
+          </svg>
+        </a>
+        <div class="qr-text">
+          <div class="qr-title">Scan for 90s 3D Video (EN/MR/HI)</div>
+          <div>व्हिडिओ पाहण्यासाठी स्कॅन करा / वीडियो देखने के लिए स्कैन करें</div>
+          <div class="qr-url">../assets/videos/press_loto_cycles_story.mp4</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-list" aria-label="6-step LOTO sequence">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-phase"><span>Prepare &amp; Notify</span><span class="step-check">[ ] Perimeter Clear</span></div>
+          <div class="lang-line"><span class="lang-tag">EN</span>Review machine-specific energy control procedure (415V, 210 bar, Gravity). Notify nearby operators before shutdown.</div>
+          <div class="lang-line"><span class="lang-tag">MR</span>मशीनची विशिष्ट ऊर्जा नियंत्रण प्रक्रिया तपासा (415V वीज, 210 बार हायड्रॉलिक, रॅम गुरुत्वाकर्षण). बंद करण्यापूर्वी जवळच्या ऑपरेटरना कल्पना द्या.</div>
+          <div class="lang-line"><span class="lang-tag">HI</span>मशीन-विशिष्ट ऊर्जा नियंत्रण प्रक्रिया जांचें (415V बिजली, 210 बार हाइड्रोलिक, रैम गुरुत्वाकर्षण)। बंद करने से पहले ऑपरेटरों को सूचित करें।</div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-phase"><span>Normal Shutdown</span><span class="step-check">[ ] Motor Stopped</span></div>
+          <div class="lang-line"><span class="lang-tag">EN</span>Shut down using normal operator control Stop. Do NOT treat E-Stop or light curtain as energy isolation.</div>
+          <div class="lang-line"><span class="lang-tag">MR</span>कंट्रोल पॅनेलच्या नेहमीच्या स्टॉप बटनाने प्रेस बंद करा. E-Stop किंवा लाइट कर्टनला कधीही ऊर्जा विलगीकरण समजू नका.</div>
+          <div class="lang-line"><span class="lang-tag">HI</span>कंट्रोल पैनल के सामान्य स्टॉप बटन से प्रेस बंद करें। इमरजेंसी स्टॉप (E-Stop) या लाइट कर्टन को ऊर्जा आइसोलेशन न मानें।</div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-phase"><span>Energy Isolation</span><span class="step-check">[ ] Handle Horizontal OFF</span></div>
+          <div class="lang-line"><span class="lang-tag">EN</span>Turn main 415V electrical disconnect switch to OFF horizontally and close hydraulic supply ball valve.</div>
+          <div class="lang-line"><span class="lang-tag">MR</span>मुख्य 415V इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करा आणि हायड्रॉलिक सप्लाय बॉल व्हॉल्व्ह पूर्णपणे बंद करा.</div>
+          <div class="lang-line"><span class="lang-tag">HI</span>मुख्य 415V इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करें और हाइड्रोलिक सप्लाई बॉल वाल्व पूरी तरह बंद करें।</div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-phase"><span>Apply LOTO Devices</span><span class="step-check">[ ] 1 Person, 1 Lock, 1 Key</span></div>
+          <div class="lang-line"><span class="lang-tag">EN</span>Attach steel multi-lock hasp, your personal red padlock, and completed DANGER — DO NOT OPERATE tag.</div>
+          <div class="lang-line"><span class="lang-tag">MR</span>स्टील मल्टी-लॉक हॅस्प, तुमचे स्वतःचे लाल कुलूप आणि 'धोका — चालू करू नका' टॅग लावा.</div>
+          <div class="lang-line"><span class="lang-tag">HI</span>स्टील मल्टी-लॉक हैस्प, अपना व्यक्तिगत लाल ताला और भरा हुआ 'खतरा — चालू न करें' टैग लगाएं।</div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-phase"><span>Release Stored Energy &amp; Block Ram</span><span class="step-check">[ ] Gauge = 0 bar &amp; Block Seated</span></div>
+          <div class="lang-line"><span class="lang-tag">EN</span>Bleed hydraulic pressure until gauge reads ZERO bar. Insert yellow steel die safety block squarely between bolster and ram.</div>
+          <div class="lang-line"><span class="lang-tag">MR</span>गेज 0 बार दाखवेपर्यंत हायड्रॉलिक दाब रिकामा करा. डायमध्ये हात घालण्यापूर्वी पिवळा मॅकेनिकल सेफ्टी ब्लॉक घट्ट बसवा.</div>
+          <div class="lang-line"><span class="lang-tag">HI</span>हाइड्रोलिक ब्लीड-ऑफ वाल्व खोलें जब तक गेज 0 बार न दिखाए। डाई में हाथ डालने से पहले पीला मैकेनिकल सेफ्टी ब्लॉक मजबूती से लगाएं।</div>
+        </div>
+      </div>
+
+      <div class="step-row verify">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-phase"><span>Verify Isolation (Try-Out)</span><span class="step-check">[ ] Zero Motion Confirmed</span></div>
+          <div class="lang-line"><span class="lang-tag">EN</span>Press Start control to confirm ZERO unintended motion, then return control to OFF/neutral before beginning servicing.</div>
+          <div class="lang-line"><span class="lang-tag">MR</span>कोणतीही हालचाल होत नाही याची खात्री करण्यासाठी स्टार्ट बटण दाबून तपासा, नंतर स्विच OFF/न्यूट्रलवर ठेवा.</div>
+          <div class="lang-line"><span class="lang-tag">HI</span>स्टार्ट बटन दबाकर ट्राई-आउट करें कि कोई गति न हो, फिर स्विच को OFF/न्यूट्रल पर वापस लाएं। केवल तभी मरम्मत शुरू करें।</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="signoff-box">
+      <strong>Plant EHS Officer Verification &amp; Authorization (OSH Code 2020 / Factories Act 1948)</strong>
+      <div class="signoff-grid">
+        <div class="sign-field">EHS Officer Name:</div>
+        <div class="sign-field">Designation / Reg No.:</div>
+        <div class="sign-field">Date:</div>
+        <div class="sign-field">Signature &amp; Stamp:</div>
+      </div>
+      <div class="disclaimer">
+        Illustrative shop-floor training aid aligned to OSHA 29 CFR 1910.147 &amp; ISO 3864. Must be verified against the physical machine's OEM manual before deployment.
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

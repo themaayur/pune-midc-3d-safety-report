@@ -228,16 +228,16 @@
 ![Hydraulic press pinch-point and LOTO concept illustration — AI Conceptual Illustration](assets/images/loto_pinch_concept.jpg)
 *Figure 3 — **AI Conceptual Illustration**: Early storyboard mood reference for the hydraulic press pinch-point & LOTO narrative (not an actual Blender output).*
 
-![Actual Blender 4.5.1 LTS Cycles OptiX hero render — 1280x720, 64 spp](assets/images/blender_press_render.png)
-*Figure 4 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1280×720`, `64 samples`, **`5.15 s`**, peak VRAM `485.72 MB`): World-scale `2.85 m` H-frame 100-ton hydraulic press next to articulated `1.72 m` hi-vis PPE worker, rear-right hydraulic power pack, hoses, light curtains, pedestal & E-stop.*
+![Actual Blender 4.5.1 LTS Cycles OptiX hero render — 1920x1080, 96 spp](assets/images/blender_press_render.png)
+*Figure 4 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1920×1080`, `96 samples`, **`12.32 s`**, `2,620,801` B): World-scale `2.85 m` H-frame 100-ton hydraulic press built from `industrial_kitbash.blend` next to both rigged `1.72 m` variants (`Worker_MaintenanceTech` & `Worker_EHSSupervisor`) from `worker_library.blend`, featuring AO enamel wear, hex-bolt flanges & Fresnel pinch-point bounce light.*
 
-![Actual Blender 4.5.1 LTS Cycles OptiX worker story frame — 1280x720, 64 spp](assets/images/blender_worker_story_frame.png)
-*Figure 5 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1280×720`, `64 samples`, **`5.70 s`**): Mid-action story frame showing the articulated `1.72 m` worker stepping to the control pedestal & light curtain while the red pinch-point warning pulses (`Stop ≠ Energy Isolation`).*
+![Actual Blender 4.5.1 LTS Cycles OptiX worker story frame — 1920x1080, 96 spp](assets/images/blender_worker_story_frame.png)
+*Figure 5 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1920×1080`, `96 samples`, **`15.04 s`**, `2,749,191` B): Mid-action story frame showing `Worker_MaintenanceTech` stepping to the control pedestal & light curtain while the red pinch-point warning pulses (`Stop ≠ Energy Isolation`).*
 
-![Actual Blender 4.5.1 LTS Cycles OptiX LOTO frame — 1280x720, 64 spp](assets/images/blender_press_loto_frame.png)
-*Figure 6 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1280×720`, `64 samples`, **`5.32 s`**): Unobstructed LOTO verification close-up showing electrical disconnect OFF, red personal padlock, DANGER tag, closed ball valve, green 0-bar pressure gauge, and yellow mechanical die safety prop block.*
+![Actual Blender 4.5.1 LTS Cycles OptiX LOTO frame — 1920x1080, 96 spp](assets/images/blender_press_loto_frame.png)
+*Figure 6 — **Actual Blender 4.5.1 LTS Cycles OptiX Render (`RTX 3060` + OIDN)** (`1920×1080`, `96 samples`, **`14.10 s`**, `2,569,817` B): Unobstructed LOTO verification close-up showing hex-bolt flanges, scissor-jaw steel hasp, brass-shackle red padlock, DANGER tag, closed ball valve, green 0-bar pressure gauge, and yellow mechanical die safety prop block.*
 
-- **Playable Animated Cycles Story MP4:** [`assets/videos/press_loto_cycles_story.mp4`](assets/videos/press_loto_cycles_story.mp4) (`h264`, `960×540` @ `24 fps`, **`336` frames**, **`14.000 s`**, **`2,665,501` bytes / 2.54 MB**, rendered in `844.88 s` = **`2.515 s/frame`** on RTX 3060 Cycles OptiX + OIDN).
+- **Playable 32s 4-Camera Spoken Cycles Showcase MP4:** [`assets/videos/press_loto_cycles_story.mp4`](assets/videos/press_loto_cycles_story.mp4) (`workflow/output/videos/press_loto_cycles_showcase.mp4` — `h264`, `1280×720` `+faststart`, **`32.000 s`**, **`1,934,414` bytes / 1.84 MB**): 2s Title Card + 28s 4-camera Cycles OptiX story (`192` frames, `frame_step=4`, `16 spp`, `787.14 s` = `4.100 s/fr`) + 2s EHS Disclaimer Card, with spoken English **Windows SAPI5 (`Microsoft David Desktop`)** demo narration & UTF-8 `mov_text` captions. *(Commercial client EN/HI/MR deliverables use Sarvam AI / GCP WaveNet TTS.)*
 
 ### 4.2 End-to-End Architecture & API / TTS Hygiene
 
@@ -265,12 +265,15 @@
 | **N4** | `43.0–58.0s` | Step three: turn the main electrical disconnect switch to OFF and close the hydraulic supply valve. Step four: snap on a hasp, your personal red padlock, and your completed Danger tag. | कदम तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करें और हाइड्रोलिक सप्लाई वाल्व बंद करें। कदम चार: हैस्प, अपना लाल ताला और 'खतरा — चालू न करें' टैग लगाएं। | पायरी तीन: मुख्य इलेक्ट्रिकल डिस्कनेक्ट स्विच OFF करा आणि हायड्रॉलिक सप्लाय व्हॉल्व्ह बंद करा. पायरी चार: हॅस्प, तुमचे स्वतःचे लाल कुलूप आणि 'धोका — चालू करू नका' टॅग लावा. |
 | **N6** | `75.0–89.0s` | Step six: try the start button to verify zero movement, then return it to neutral. One person, one lock, one key — zero energy saves lives. | कदम छह: स्टार्ट बटन दबाकर ट्राई-आउट करें कि कोई गति न हो, फिर स्विच को न्यूट्रल पर लाएं। एक व्यक्ति, एक ताला, एक चाबी — शून्य ऊर्जा ही जीवन बचाती है। | पायरी सहा: कोणतीही हालचाल होत नाही याची खात्री करण्यासाठी स्टार्ट बटण दाबून तपासा, नंतर स्विच न्यूट्रलवर ठेवा. एक व्यक्ती, एक कुलूप, एक किल्ली — शून्य ऊर्जाच जीव वाचवते. |
 
-### 4.4 Verified Workstation Execution Evidence (`2026-12-27`, RTX 3060 OptiX)
-- `py_compile`: Passed on all 4 scripts in `workflow/scripts/`.
+### 4.4 Verified Workstation Execution Evidence (`2026-12-27`, v4 RTX 3060 OptiX)
+- **Reusable `.blend` Libraries:**
+  - `workflow/assets/industrial_kitbash.blend` (**`1,974,715` B / 1.97 MB** — **87 BMesh machined objects**, **24 procedural PBR materials**).
+  - `workflow/assets/worker_library.blend` (**`1,821,337` B / 1.82 MB** — **3 armature-rigged `1.72 m` variants**: `Worker_Operator`, `Worker_MaintenanceTech`, `Worker_EHSSupervisor`).
+- `py_compile`: Passed cleanly across all **7** Python scripts under `workflow/`.
 - Schema validation (`v2.0.0`): `hydraulic_press_loto.json` validated (`engine=CYCLES, worker_ref=1.72m, components=9, loto_steps=6, langs=['en', 'hi', 'mr']`).
-- Blender 4.5.1 LTS (`CYCLES` `OPTIX` + `OPENIMAGEDENOISE`): Rendered 3× `1280×720` `64`-spp PNGs (`5.15 s` / `5.70 s` / `5.32 s`, peak VRAM `485.72 MB`).
-- Animated Cycles Story MP4: **`assets/videos/press_loto_cycles_story.mp4`** (`h264`, `960×540` @ `24 fps`, `336` frames, **`14.000 s`**, **`2,665,501` bytes** / 2.54 MB, `844.88 s` total render = `2.515 s/frame`).
-- Marathi Still Preview MP4: **`workflow/output/videos/hydraulic_press_loto_mr.mp4`** (`h264` 1280×720 + `aac` + UTF-8 `mov_text` `mar` subtitles, **`90.000000 s`**, **`1,520,929` bytes**). *(Both test MP4s use offline silent WAV stubs — replace with commercial TTS before client release.)*
+- Blender 4.5.1 LTS (`CYCLES` `OPTIX` + `OPENIMAGEDENOISE`): Rendered 3× **`1920×1080` `96`-spp** PNGs (`12.32 s` / `15.04 s` / `14.10 s`).
+- 32s 4-Camera Spoken Showcase MP4 (`workflow/scripts/build_v4_showcase_mp4.py`): **`assets/videos/press_loto_cycles_story.mp4`** & `workflow/output/videos/press_loto_cycles_showcase.mp4` (`h264`, `1280×720` `+faststart`, `aac` SAPI5 `Microsoft David Desktop` demo audio, `mov_text` `eng`, **`32.000 s`**, **`1,934,414` bytes / 1.84 MB**).
+- Marathi Still Preview MP4: **`workflow/output/videos/hydraulic_press_loto_mr.mp4`** (`h264` 1280×720 + `aac` + UTF-8 `mov_text` `mar` subtitles, **`90.000000 s`**, **`1,520,929` bytes**). *(Replace demo SAPI5 / silent stub audio with commercial Sarvam AI / GCP WaveNet TTS before client release.)*
 
 ---
 
@@ -300,11 +303,17 @@
 2. **Confidential IP & Paid Gemini API:** Mutual 1-page NDA before photographing dies/fixtures; Paid Gemini API strictly enforced for all client photos.
 3. **Key Risks:** (a) AI hallucinating hidden valves → mandatory rear photo + `inferred_requires_check` tag; (b) `edge-tts` commercial violation → strict TTS provenance log; (c) Solo founder credibility vs incumbents (`Santanu`, `Dreamfoot`, `CORE-EHS`) → solve via 2 founding Pune pilot case studies + certified EHS consultant partnerships.
 
-### 5.4 12-Month Roadmap (v2 Combos)
-- **Months 1–2 (Foundation):** Register free Udyam, `.in` + Cloudflare Pages site, build 3 public-ref archetype rigs (`--mode free-public-test`), polish Cycles LOTO reel, draft 1-page NDA & EHS sign-off *(outlay ~₹1.1k–₹3k)*.
+### 5.4 12-Month Roadmap (v2/v4 Combos & Client Pitch Kit)
+- **Months 1–2 (Foundation):** Register free Udyam, `.in` + Cloudflare Pages site, build 3 public-ref archetype rigs (`--mode free-public-test`), polish 32s Cycles LOTO reel, use `pitch/` Kit (NDA, A4 QR poster, outreach scripts). *(Outlay ~₹1.1k–₹3k.)*
 - **Months 3–4 (Pune MIDC Combos):** Outreach to 100 Bhosari/Chakan plants + 10 EHS consultants; close **2× Pack S (₹24k) + 2× Pack M (₹96k)** = **₹1.20L revenue** (cash break-even cleared).
 - **Months 5–8 (Reuse & Enterprise/OEM):** Close **6× Pack M (₹2.88L) + 2× Pack L (₹2.90L)**; launch YouTube MR/HI/EN shorts & QR-poster upsell *(+₹5.78L; ₹6.98L cumulative)*.
 - **Months 9–12 (Portal & Export):** Launch photo/PDF intake portal on Cloudflare Pages; close **2–4 Export 3-Clip Packs ($2,400 ea)**; register GST proactively before crossing ₹20L run-rate *(target ₹12L–₹20L/yr run-rate)*.
+
+**Ready-to-Send Client Pitch Kit (`pitch/`):**
+- [Interactive Client Pitch Deck / Proposal](pitch/index.html)
+- [Printable A4 LOTO QR Poster (EN / MR / HI)](pitch/loto_qr_poster.html)
+- [EN / HI / MR Outreach Scripts (WhatsApp, Visit, LinkedIn, Email + 15% Partner)](pitch/outreach_scripts.md)
+- [1-Page NDA, 8-Photo Capture & EHS Sign-Off Checklist](pitch/intake_and_signoff_checklist.md)
 
 ---
 

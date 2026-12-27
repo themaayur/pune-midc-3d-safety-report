@@ -40,24 +40,30 @@ $env:GEMINI_API_KEY = "YOUR_PAID_TIER_KEY"
 & $py workflow\scripts\generate_spec_gemini.py --mode paid-client --confirm-paid-billing --calibration-tier tier_a_tape_and_marker --images front.jpg side.jpg rear.jpg --out workflow\output\client_spec.json
 ```
 
-### 3. Build & render Blender 4.5 Cycles OptiX (RTX 3060) scene + optional silhouette ref planes
+### 3. Build Reusable `.blend` Libraries & Render v4 Cycles OptiX (RTX 3060)
 
 ```powershell
-# Render 3 crisp Cycles OptiX denoised PNGs (Hero 1.72m worker + 2.85m press, Worker Story Beat, LOTO Close-up):
-& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py
+# (a) Build reusable BMesh/PBR kitbash & 3-worker armature libraries (run once, reuse across projects!):
+$bl = "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
+& $bl --background --python workflow\assets\build_kitbash_library.py
+& $bl --background --python workflow\assets\build_worker_library.py
+
+# (b) Render 3x 1920x1080 @ 96 spp Cycles OptiX hero stills (~12–15 s/frame once kernels cached):
+& $bl --background --python workflow\scripts\build_press_scene_bpy.py -- --stills-only --still-samples 96
+
+# (c) Render 4-camera 32s story sequence (frame_step=4 for fast draft, 1 for full 24fps):
+& $bl --background --python workflow\scripts\build_press_scene_bpy.py -- --render-story --story-samples 16 --frame-step 4
 
 # Optional: load real straight-on silhouette reference planes onto X/Y axes inside .blend:
-& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py -- --ref-front path\to\front.png --ref-side path\to\side.png
-
-# Benchmark 1 Cycles frame OR render full animated story sequence:
-& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py -- --benchmark-only
-& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python workflow\scripts\build_press_scene_bpy.py -- --render-story
+& $bl --background --python workflow\scripts\build_press_scene_bpy.py -- --ref-front path\to\front.png --ref-side path\to\side.png
 ```
 
-### 4. Generate EN / HI / MR SRT subtitles + offline stub WAV narration
+### 4. Generate EN / HI / MR SRT subtitles + offline demo WAV narration
 
 ```powershell
 & $py workflow\scripts\generate_tts_and_subs.py --spec workflow\examples\hydraulic_press_loto.json --provider stub --out-dir workflow\output\audio
+# Free offline spoken English DEMO voice (Windows SAPI5 — NOT for HI/MR or commercial final masters!):
+& $py workflow\scripts\generate_tts_and_subs.py --spec workflow\examples\hydraulic_press_loto.json --provider sapi5 --langs en --voice "Microsoft David Desktop" --out-dir workflow\output\audio_v4
 ```
 
 > **Licensing note:** Commercial deliverables must use **Google Cloud TTS**, **Azure AI Speech**, **Sarvam AI (Bulbul)**, **ElevenLabs Paid**, or self-hosted **Indic Parler-TTS (Apache 2.0)** — do NOT ship `edge-tts` audio to paying clients.
