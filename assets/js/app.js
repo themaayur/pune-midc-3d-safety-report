@@ -518,9 +518,9 @@
 
     // Competitor dots with clean non-overlapping label offsets
     const labelOffsets = {
-      1: [9, 4, "start"], 4: [9, 4, "start"], 6: [9, 10, "start"], 7: [9, 4, "start"],
-      9: [9, -3, "start"], 10: [-9, 4, "end"], 11: [9, -5, "start"],
-      16: [9, 4, "start"], 17: [9, 4, "start"], 19: [9, 10, "start"], 20: [9, -4, "start"],
+      1: [9, 4, "start"], 4: [9, 4, "start"], 6: [-9, 5, "end"], 7: [9, 4, "start"],
+      9: [9, -3, "start"], 10: [-9, 10, "end"], 11: [9, -5, "start"],
+      16: [9, 4, "start"], 17: [9, 4, "start"], 19: [-9, -5, "end"], 20: [9, -4, "start"],
       22: [-9, 8, "end"], 23: [-9, -3, "end"], 24: [-9, 9, "end"], 25: [-9, -4, "end"]
     };
     COMPETITORS.forEach((comp) => {
@@ -748,7 +748,7 @@
     const drawBE = cm > 0 ? (annualDraw + overhead) / cm : Infinity;
 
     $("#outCM").textContent = fmtINR2(cm);
-    $("#outCMPct").textContent = `${cmPct.toFixed(1)}% margin • Var cost ${fmtINR2(varCost)} (${clips}×₹${apiCostPerClip.toFixed(2)} = ₹${orderDigitalCost.toFixed(2)})`;
+    $("#outCMPct").textContent = `${cmPct.toFixed(1)}% margin • Var cost ${fmtINR2(varCost)} (${clips}×${fmtINR2(apiCostPerClip)} = ${fmtINR2(orderDigitalCost)})`;
     $("#outHourly").textContent = `${fmtINR2(hourly)}/hr`;
     $("#outHoursYear").textContent = `${(orders * hours).toLocaleString("en-IN")} prod hrs/yr (${((orders * hours) / 12).toFixed(0)} hrs/mo)`;
     $("#outCashBE").textContent = isFinite(cashBE) ? `${Math.max(1, Math.ceil(cashBE))} order${Math.ceil(cashBE) === 1 ? "" : "s"}` : "N/A";
