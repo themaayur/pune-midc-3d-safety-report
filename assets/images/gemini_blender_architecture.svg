@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
   <defs>
     <linearGradient id="bgArch" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090F1D"/>
-      <stop offset="55%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#0B1324"/>
+      <stop offset="0%" stop-color="#0B0F14"/>
+      <stop offset="55%" stop-color="#11161E"/>
+      <stop offset="100%" stop-color="#0B0F14"/>
     </linearGradient>
     <pattern id="archGrid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.45"/>
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#222B38" stroke-width="0.7" opacity="0.45"/>
     </pattern>
     <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#14B8A6"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2DD4BF"/>
     </marker>
     <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F59E0B"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E59819"/>
     </marker>
     <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#EF4444"/>
@@ -30,33 +30,33 @@
   <rect width="1280" height="720" fill="url(#archGrid)"/>
 
   <!-- Header -->
-  <rect x="0" y="0" width="1280" height="80" fill="#0B1120" fill-opacity="0.94"/>
-  <line x1="0" y1="80" x2="1280" y2="80" stroke="#1E293B" stroke-width="1.5"/>
-  <rect x="32" y="21" width="5" height="38" rx="2.5" fill="#F59E0B"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#11161E" fill-opacity="0.94"/>
+  <line x1="0" y1="80" x2="1280" y2="80" stroke="#222B38" stroke-width="1.5"/>
+  <rect x="32" y="21" width="5" height="38" rx="2.5" fill="#E59819"/>
   <text x="50" y="41" fill="#F8FAFC" font-size="22" font-weight="700">Gemini + Local Blender 4.5 Safety Video Pipeline</text>
   <text x="50" y="62" fill="#94A3B8" font-size="12.5">End-to-end architecture — low-cost API structuring + zero-cloud-GPU rendering + mandatory human EHS sign-off gate</text>
 
   <!-- Top-right Cost Pill -->
-  <rect x="1018" y="24" width="230" height="32" rx="16" fill="#131C2E" stroke="#334155" stroke-width="1"/>
+  <rect x="1018" y="24" width="230" height="32" rx="16" fill="#151C26" stroke="#334155" stroke-width="1"/>
   <circle cx="1038" cy="40" r="4.5" fill="#10B981"/>
   <text x="1050" y="44" fill="#CBD5E1" font-size="11.2" font-weight="600" letter-spacing="0.4">ZERO-CLOUD-GPU STACK</text>
 
   <!-- Zone Backdrop Labels (Top row = Build, Bottom = QA & Release) -->
-  <rect x="28" y="102" width="1224" height="248" rx="14" fill="#0B1221" fill-opacity="0.55" stroke="#1E293B" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="28" y="102" width="1224" height="248" rx="14" fill="#11161E" fill-opacity="0.55" stroke="#222B38" stroke-width="1" stroke-dasharray="5 5"/>
   <text x="46" y="123" fill="#64748B" font-size="10.2" font-weight="700" letter-spacing="1.2">PHASE A · INTAKE, AI STRUCTURING &amp; 3D SCENE GENERATION</text>
 
-  <rect x="28" y="370" width="1224" height="244" rx="14" fill="#0B1221" fill-opacity="0.55" stroke="#1E293B" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="28" y="370" width="1224" height="244" rx="14" fill="#11161E" fill-opacity="0.55" stroke="#222B38" stroke-width="1" stroke-dasharray="5 5"/>
   <text x="46" y="391" fill="#64748B" font-size="10.2" font-weight="700" letter-spacing="1.2">PHASE B · LOCALIZATION, ASSEMBLY, MANDATORY EHS GATE &amp; DELIVERY</text>
 
   <!-- ================= ROW 1: STAGES 1, 2, 3 ================= -->
 
   <!-- STAGE 1: Client Intake -->
   <g transform="translate(50, 140)" filter="url(#cardShadow)">
-    <rect width="340" height="190" rx="12" fill="#111A2E" stroke="#F59E0B" stroke-width="1.6"/>
+    <rect width="340" height="190" rx="12" fill="#151C26" stroke="#E59819" stroke-width="1.6"/>
     <rect width="340" height="36" rx="12" fill="#1C1917" fill-opacity="0.7"/>
     <rect y="24" width="340" height="12" fill="#1C1917" fill-opacity="0.7"/>
-    <rect x="14" y="10" width="26" height="18" rx="4" fill="#F59E0B"/>
-    <text x="27" y="23" fill="#0F172A" font-size="11" font-weight="800" text-anchor="middle">01</text>
+    <rect x="14" y="10" width="26" height="18" rx="4" fill="#E59819"/>
+    <text x="27" y="23" fill="#11161E" font-size="11" font-weight="800" text-anchor="middle">01</text>
     <text x="49" y="23" fill="#F8FAFC" font-size="14" font-weight="700">Client Intake &amp; Photo Capture</text>
 
     <!-- Camera icon -->
@@ -68,7 +68,7 @@
     <text x="64" y="64" fill="#FDE68A" font-size="11.5" font-weight="600">Site Visit or Remote WhatsApp Intake</text>
     <text x="64" y="80" fill="#94A3B8" font-size="10.2">NDA signed · no proprietary CAD required</text>
 
-    <line x1="16" y1="95" x2="324" y2="95" stroke="#1E293B" stroke-width="1"/>
+    <line x1="16" y1="95" x2="324" y2="95" stroke="#222B38" stroke-width="1"/>
     <text x="20" y="116" fill="#CBD5E1" font-size="11">• 4–8 angled smartphone photos of machine</text>
     <text x="20" y="135" fill="#CBD5E1" font-size="11">• Guards, E-stop, disconnect switch close-ups</text>
     <text x="20" y="154" fill="#CBD5E1" font-size="11">• Incident / pinch-point / LOTO failure notes</text>
@@ -76,17 +76,17 @@
   </g>
 
   <!-- Arrow 1 -> 2 -->
-  <line x1="392" y1="235" x2="452" y2="235" stroke="#14B8A6" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
+  <line x1="392" y1="235" x2="452" y2="235" stroke="#2DD4BF" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
   <text x="422" y="226" fill="#5EEAD4" font-size="9.5" font-weight="600" text-anchor="middle">photos +</text>
   <text x="422" y="250" fill="#5EEAD4" font-size="9.5" font-weight="600" text-anchor="middle">notes</text>
 
   <!-- STAGE 2: Gemini API -->
   <g transform="translate(460, 140)" filter="url(#cardShadow)">
-    <rect width="360" height="190" rx="12" fill="#111A2E" stroke="#14B8A6" stroke-width="1.6"/>
+    <rect width="360" height="190" rx="12" fill="#151C26" stroke="#2DD4BF" stroke-width="1.6"/>
     <rect width="360" height="36" rx="12" fill="#0D2927" fill-opacity="0.8"/>
     <rect y="24" width="360" height="12" fill="#0D2927" fill-opacity="0.8"/>
-    <rect x="14" y="10" width="26" height="18" rx="4" fill="#14B8A6"/>
-    <text x="27" y="23" fill="#0F172A" font-size="11" font-weight="800" text-anchor="middle">02</text>
+    <rect x="14" y="10" width="26" height="18" rx="4" fill="#2DD4BF"/>
+    <text x="27" y="23" fill="#11161E" font-size="11" font-weight="800" text-anchor="middle">02</text>
     <text x="49" y="23" fill="#F8FAFC" font-size="14" font-weight="700">Gemini API (Vision + Scripting)</text>
 
     <!-- Spark/node icon -->
@@ -97,7 +97,7 @@
     <text x="64" y="64" fill="#5EEAD4" font-size="11.5" font-weight="600">Structured JSON Spec + Multi-Lang Script</text>
     <text x="64" y="80" fill="#94A3B8" font-size="10.2">Free/paid tier — check client NDA data rules</text>
 
-    <line x1="16" y1="95" x2="344" y2="95" stroke="#1E293B" stroke-width="1"/>
+    <line x1="16" y1="95" x2="344" y2="95" stroke="#222B38" stroke-width="1"/>
     <text x="20" y="116" fill="#CBD5E1" font-size="10.8">• <tspan fill="#5EEAD4" font-family="Consolas, monospace" font-size="10">generate_spec_gemini.py</tspan> (google-genai SDK)</text>
     <text x="20" y="135" fill="#CBD5E1" font-size="10.8">• Validates vs <tspan fill="#5EEAD4" font-family="Consolas, monospace" font-size="9.8">machine_safety_spec.schema.json</tspan></text>
     <text x="20" y="154" fill="#CBD5E1" font-size="10.8">• Outputs parts, hazard zones, camera cues</text>
@@ -105,17 +105,17 @@
   </g>
 
   <!-- Arrow 2 -> 3 -->
-  <line x1="822" y1="235" x2="882" y2="235" stroke="#14B8A6" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
+  <line x1="822" y1="235" x2="882" y2="235" stroke="#2DD4BF" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
   <text x="852" y="226" fill="#5EEAD4" font-size="9.5" font-weight="600" text-anchor="middle">validated</text>
   <text x="852" y="250" fill="#5EEAD4" font-size="9.5" font-weight="600" text-anchor="middle">JSON spec</text>
 
   <!-- STAGE 3: Local Blender 4.5 -->
   <g transform="translate(890, 140)" filter="url(#cardShadow)">
-    <rect width="340" height="190" rx="12" fill="#111A2E" stroke="#38BDF8" stroke-width="1.6"/>
+    <rect width="340" height="190" rx="12" fill="#151C26" stroke="#38BDF8" stroke-width="1.6"/>
     <rect width="340" height="36" rx="12" fill="#0C2538" fill-opacity="0.85"/>
     <rect y="24" width="340" height="12" fill="#0C2538" fill-opacity="0.85"/>
     <rect x="14" y="10" width="26" height="18" rx="4" fill="#38BDF8"/>
-    <text x="27" y="23" fill="#0F172A" font-size="11" font-weight="800" text-anchor="middle">03</text>
+    <text x="27" y="23" fill="#11161E" font-size="11" font-weight="800" text-anchor="middle">03</text>
     <text x="49" y="23" fill="#F8FAFC" font-size="14" font-weight="700">Local Blender 4.5 (EEVEE Next)</text>
 
     <!-- 3D cube icon -->
@@ -127,7 +127,7 @@
     <text x="64" y="64" fill="#7DD3FC" font-size="11.5" font-weight="600">Semi-Realistic CAD-Like 3D Assembly</text>
     <text x="64" y="80" fill="#94A3B8" font-size="10.2">Local workstation GPU · ₹0 cloud render fee</text>
 
-    <line x1="16" y1="95" x2="324" y2="95" stroke="#1E293B" stroke-width="1"/>
+    <line x1="16" y1="95" x2="324" y2="95" stroke="#222B38" stroke-width="1"/>
     <text x="20" y="116" fill="#CBD5E1" font-size="10.8">• <tspan fill="#7DD3FC" font-family="Consolas, monospace" font-size="10">build_press_scene_bpy.py</tspan> (chamfered)</text>
     <text x="20" y="135" fill="#CBD5E1" font-size="10.8">• ISO 3864/7010 yellow guard, red E-stop</text>
     <text x="20" y="154" fill="#CBD5E1" font-size="10.8">• LOTO disconnect box, padlock &amp; pinch-zone</text>
@@ -135,18 +135,18 @@
   </g>
 
   <!-- Connector Path from Stage 3 (right) down to Row 2 Stage 4 (left) & Stage 5 -->
-  <path d="M 1060 330 L 1060 356 L 196 356 L 196 408" fill="none" stroke="#14B8A6" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowTeal)"/>
+  <path d="M 1060 330 L 1060 356 L 196 356 L 196 408" fill="none" stroke="#2DD4BF" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowTeal)"/>
   <text x="640" y="352" fill="#5EEAD4" font-size="9.5" font-weight="600" text-anchor="middle" letter-spacing="0.4">PNG FRAMES + JSON TIMECODES + LOCALIZED SCRIPTS</text>
 
   <!-- ================= ROW 2: STAGES 4, 5, 6 (GATE), 7 ================= -->
 
   <!-- STAGE 4: Audio & Subtitles -->
   <g transform="translate(50, 412)" filter="url(#cardShadow)">
-    <rect width="276" height="172" rx="12" fill="#111A2E" stroke="#818CF8" stroke-width="1.6"/>
+    <rect width="276" height="172" rx="12" fill="#151C26" stroke="#818CF8" stroke-width="1.6"/>
     <rect width="276" height="34" rx="12" fill="#1E1B4B" fill-opacity="0.78"/>
     <rect y="22" width="276" height="12" fill="#1E1B4B" fill-opacity="0.78"/>
     <rect x="12" y="9" width="26" height="18" rx="4" fill="#818CF8"/>
-    <text x="25" y="22" fill="#0F172A" font-size="11" font-weight="800" text-anchor="middle">04</text>
+    <text x="25" y="22" fill="#11161E" font-size="11" font-weight="800" text-anchor="middle">04</text>
     <text x="46" y="22" fill="#F8FAFC" font-size="13.2" font-weight="700">Audio &amp; SRT Subtitles</text>
 
     <text x="16" y="57" fill="#C7D2FE" font-size="10.4" font-family="Consolas, monospace">generate_tts_and_subs.py</text>
@@ -155,24 +155,24 @@
     <text x="16" y="117" fill="#CBD5E1" font-size="10.6">• Synced narration + <tspan fill="#C7D2FE">.srt</tspan> files</text>
 
     <!-- Language Badges -->
-    <rect x="16" y="132" width="74" height="24" rx="5" fill="#1E293B" stroke="#818CF8" stroke-width="1"/>
+    <rect x="16" y="132" width="74" height="24" rx="5" fill="#222B38" stroke="#818CF8" stroke-width="1"/>
     <text x="53" y="148" fill="#E0E7FF" font-size="10.5" font-weight="700" text-anchor="middle">EN · English</text>
-    <rect x="98" y="132" width="74" height="24" rx="5" fill="#1E293B" stroke="#F59E0B" stroke-width="1"/>
+    <rect x="98" y="132" width="74" height="24" rx="5" fill="#222B38" stroke="#E59819" stroke-width="1"/>
     <text x="135" y="148" fill="#FDE68A" font-size="10.5" font-weight="700" text-anchor="middle">HI · हिन्दी</text>
-    <rect x="180" y="132" width="80" height="24" rx="5" fill="#1E293B" stroke="#14B8A6" stroke-width="1"/>
+    <rect x="180" y="132" width="80" height="24" rx="5" fill="#222B38" stroke="#2DD4BF" stroke-width="1"/>
     <text x="220" y="148" fill="#5EEAD4" font-size="10.5" font-weight="700" text-anchor="middle">MR · मराठी</text>
   </g>
 
   <!-- Arrow 4 -> 5 -->
-  <line x1="328" y1="498" x2="366" y2="498" stroke="#14B8A6" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <line x1="328" y1="498" x2="366" y2="498" stroke="#2DD4BF" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
 
   <!-- STAGE 5: FFmpeg Assembly -->
   <g transform="translate(374, 412)" filter="url(#cardShadow)">
-    <rect width="268" height="172" rx="12" fill="#111A2E" stroke="#14B8A6" stroke-width="1.6"/>
+    <rect width="268" height="172" rx="12" fill="#151C26" stroke="#2DD4BF" stroke-width="1.6"/>
     <rect width="268" height="34" rx="12" fill="#0D2927" fill-opacity="0.8"/>
     <rect y="22" width="268" height="12" fill="#0D2927" fill-opacity="0.8"/>
-    <rect x="12" y="9" width="26" height="18" rx="4" fill="#14B8A6"/>
-    <text x="25" y="22" fill="#0F172A" font-size="11" font-weight="800" text-anchor="middle">05</text>
+    <rect x="12" y="9" width="26" height="18" rx="4" fill="#2DD4BF"/>
+    <text x="25" y="22" fill="#11161E" font-size="11" font-weight="800" text-anchor="middle">05</text>
     <text x="46" y="22" fill="#F8FAFC" font-size="13.2" font-weight="700">FFmpeg Video Assembly</text>
 
     <text x="16" y="57" fill="#5EEAD4" font-size="10.4" font-family="Consolas, monospace">assemble_video_ffmpeg.py</text>
@@ -193,7 +193,7 @@
     <rect y="24" width="276" height="12" fill="#450A0A" fill-opacity="0.9"/>
     <!-- Warning Shield Icon -->
     <polygon points="24,9 35,28 13,28" fill="#EF4444"/>
-    <text x="24" y="25" fill="#0F172A" font-size="12" font-weight="900" text-anchor="middle">!</text>
+    <text x="24" y="25" fill="#11161E" font-size="12" font-weight="900" text-anchor="middle">!</text>
     <text x="44" y="24" fill="#FEE2E2" font-size="12.6" font-weight="800" letter-spacing="0.2">MANDATORY EHS SIGN-OFF</text>
 
     <text x="16" y="55" fill="#FCA5A5" font-size="10" font-weight="700" letter-spacing="0.5">HUMAN GATE · NO AUTO-PUBLISH</text>
@@ -217,14 +217,14 @@
     <rect width="214" height="34" rx="12" fill="#064E3B" fill-opacity="0.78"/>
     <rect y="22" width="214" height="12" fill="#064E3B" fill-opacity="0.78"/>
     <rect x="12" y="9" width="26" height="18" rx="4" fill="#10B981"/>
-    <text x="25" y="22" fill="#0F172A" font-size="11" font-weight="800" text-anchor="middle">07</text>
+    <text x="25" y="22" fill="#11161E" font-size="11" font-weight="800" text-anchor="middle">07</text>
     <text x="46" y="22" fill="#ECFDF5" font-size="13" font-weight="700">Delivered Package</text>
 
-    <rect x="14" y="47" width="186" height="24" rx="5" fill="#0B1120" stroke="#10B981" stroke-opacity="0.5"/>
+    <rect x="14" y="47" width="186" height="24" rx="5" fill="#11161E" stroke="#10B981" stroke-opacity="0.5"/>
     <text x="24" y="63" fill="#A7F3D0" font-size="10.2" font-family="Consolas, monospace">press_loto_EN.mp4</text>
-    <rect x="14" y="77" width="186" height="24" rx="5" fill="#0B1120" stroke="#10B981" stroke-opacity="0.5"/>
+    <rect x="14" y="77" width="186" height="24" rx="5" fill="#11161E" stroke="#10B981" stroke-opacity="0.5"/>
     <text x="24" y="93" fill="#A7F3D0" font-size="10.2" font-family="Consolas, monospace">press_loto_HI.mp4</text>
-    <rect x="14" y="107" width="186" height="24" rx="5" fill="#0B1120" stroke="#10B981" stroke-opacity="0.5"/>
+    <rect x="14" y="107" width="186" height="24" rx="5" fill="#11161E" stroke="#10B981" stroke-opacity="0.5"/>
     <text x="24" y="123" fill="#A7F3D0" font-size="10.2" font-family="Consolas, monospace">press_loto_MR.mp4</text>
 
     <text x="16" y="150" fill="#6EE7B7" font-size="9.6" font-weight="600">+ .srt captions &amp; QA sign-off</text>
@@ -236,25 +236,25 @@
   <text x="1080" y="601" fill="#FCA5A5" font-size="9.2" font-weight="600" text-anchor="middle">QA failure loop: correct spec / guard / LOTO step &amp; re-render</text>
 
   <!-- Bottom Highlights Bar -->
-  <rect x="28" y="630" width="1224" height="62" rx="10" fill="#0B1120" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="28" y="630" width="1224" height="62" rx="10" fill="#11161E" stroke="#222B38" stroke-width="1.2"/>
   <g transform="translate(48, 646)">
-    <circle cx="8" cy="14" r="5" fill="#F59E0B"/>
+    <circle cx="8" cy="14" r="5" fill="#E59819"/>
     <text x="21" y="11" fill="#F8FAFC" font-size="10.5" font-weight="700">LOW-FRICTION INPUT</text>
     <text x="21" y="25" fill="#94A3B8" font-size="9.6">Smartphone photos — no CAD files needed</text>
   </g>
-  <line x1="336" y1="642" x2="336" y2="680" stroke="#1E293B" stroke-width="1"/>
+  <line x1="336" y1="642" x2="336" y2="680" stroke="#222B38" stroke-width="1"/>
   <g transform="translate(358, 646)">
-    <circle cx="8" cy="14" r="5" fill="#14B8A6"/>
+    <circle cx="8" cy="14" r="5" fill="#2DD4BF"/>
     <text x="21" y="11" fill="#F8FAFC" font-size="10.5" font-weight="700">OPEN-SOURCE CORE</text>
     <text x="21" y="25" fill="#94A3B8" font-size="9.6">Blender 4.5 + Python 3.12 + FFmpeg</text>
   </g>
-  <line x1="636" y1="642" x2="636" y2="680" stroke="#1E293B" stroke-width="1"/>
+  <line x1="636" y1="642" x2="636" y2="680" stroke="#222B38" stroke-width="1"/>
   <g transform="translate(658, 646)">
     <circle cx="8" cy="14" r="5" fill="#38BDF8"/>
     <text x="21" y="11" fill="#F8FAFC" font-size="10.5" font-weight="700">SEMI-REALISTIC STYLE</text>
     <text x="21" y="25" fill="#94A3B8" font-size="9.6">Chamfered CAD-lite · ISO safety colors</text>
   </g>
-  <line x1="938" y1="642" x2="938" y2="680" stroke="#1E293B" stroke-width="1"/>
+  <line x1="938" y1="642" x2="938" y2="680" stroke="#222B38" stroke-width="1"/>
   <g transform="translate(960, 646)">
     <circle cx="8" cy="14" r="5" fill="#EF4444"/>
     <text x="21" y="11" fill="#F8FAFC" font-size="10.5" font-weight="700">SAFETY-FIRST RULE</text>

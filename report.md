@@ -29,7 +29,7 @@
 | **Pure digital/API cost (90s, EN+HI+MR)** | **₹29.35** *(Lean Cycles)* / **₹130.78** *(Buf. 2× 720p Cycles)* | `Measured` | RTX 3060 OptiX + Gemini + TTS + MSEDCL `₹19.3024/kWh` |
 | **Size-tiered combo packages (v2)** | **Pack S ₹12K** · **Pack M ₹48K** · **Pack L ₹1.45L** · **Single B ₹35K** | `Illustrative` | Pre-founder-labor; excl. 18% GST where applicable |
 | **Fixed annual cash overhead (zero-funding)** | **₹7,061 – ₹13,061 / yr** | `Verified + Buffer` | Hostinger `.in` + Cloudflare Pages ₹0 + Udyam ₹0 |
-| **Break-even order count (Pack M / Single B)** | **1 order** (cash overhead) · **~14 Pack M/yr** or **~19 B/yr** (₹50k/mo draw) | `Calculated` | Pack M CM `₹44,134` (`91.9%`) · B CM `₹32,578` (`93.1%`) |
+| **Break-even order count (Pack M / Single B)** | **1 order** (cash overhead) · **~14 Pack M/yr** or **~19 B/yr** (₹50k/mo draw) | `Calculated` | Pack M CM `₹44,107.66` (`91.9%`) · B CM `₹32,569.22` (`93.1%`) |
 
 ### Strategic Verdict
 1. **Acute local demand with enforceable urgency:** Pune district alone hosts **6,404 registered factories** and **8.72 lakh formal workers** (over a quarter of Maharashtra's registered factory workforce). With the **OSH&WC Code, 2020** in force nationally since **November 21, 2025** — raising the fatal-accident statutory minimum fine **20×** (from ₹25,000 to **₹5,00,000**) and lowering the Safety Officer threshold from 1,000 to **500 workers** (**250** for hazardous processes) — compliance-driven visual training budgets have a clear statutory catalyst.
@@ -280,18 +280,18 @@
 
 ### 5.1 Size-Tiered Combo Packages & Unit Economics Matrix (v2, Excl. 18% GST Where Applicable)
 
-*(API/TTS/RTX 3060 power buffered at `₹122 / 90s clip` inside multi-clip packs; `₹120` for Pack S 2×45s. Fixed overhead `₹7,061–₹13,061/yr`; break-even uses `₹13,061/yr` cash & `₹6,13,061/yr` with `₹50k/mo` draw.)*
+*(API/TTS/RTX 3060 power buffered at exact **`₹130.78 / 90s clip`** measured `2× 720p` Cycles OptiX: Pack S 2 clips `₹261.56`, Tier B 1 clip `₹130.78`, Pack M 3 clips `₹392.34`, Pack L 6 clips `₹784.68`, Export 3 clips `₹392.34`. Fixed overhead `₹7,061–₹13,061/yr`; break-even uses `₹13,061/yr` cash & `₹6,13,061/yr` with `₹50k/mo` draw.)*
 
 | Package Tier | Target Buyer & Scope | Price | Var Cost | CM (Pre-Labor) | Hrs & ₹/hr | BE (Cash / ₹50k Draw) |
 | :--- | :--- | ---: | ---: | ---: | :---: | :---: |
-| **Pack S (Starter)** | 10–40 worker Micro; 2×45s + 1 lang + 2 QR posters | **₹12,000** | ₹500 | **₹11,500** (`95.8%`) | 6h · ₹1,917/h | **2** (`1.14`) / **54** (`53.3`) |
-| **Single Tier B** | One-off 90–120s custom + EN/HI/MR + site visit | **₹35,000** | ₹2,422 | **₹32,578** (`93.1%`) | 18h · ₹1,810/h | **1** (`0.40`) / **19** (`18.8`) |
-| **Pack M (Flagship)** | 50–250 worker Med; 3×90s (1 rig) + EN/HI/MR + QR + checklist | **₹48,000** | ₹3,866 | **₹44,134** (`91.9%`) | 22h · ₹2,006/h | **1** (`0.30`) / **14** (`13.9`) |
-| **Pack L (Enterprise/OEM)** | 250–500+/OEM; 6×90s + EN/HI/MR + SCORM + annual edits | **₹1,45,000** | ₹10,032 | **₹1,34,968** (`93.1%`) | 48h · ₹2,812/h | **1** (`0.10`) / **5** (`4.54`) |
-| **Export 3-Clip ($2,400)** | US/UK/EU/GCC remote; 3×90s EN (`₹93/USD` ref) | **₹2,23,200** | ₹1,866 | **₹2,21,334** (`99.2%`) | 22h · ₹10,061/h | **1** (`0.06`) / **3** (`2.77`) |
+| **Pack S (Starter)** | 10–40 worker Micro; 2×45s + 1 lang + 2 QR posters | **₹12,000.00** | ₹641.56 | **₹11,358.44** (`94.7%`) | 6h · ₹1,893.07/h | **2** (`1.15`) / **54** (`53.97`) |
+| **Single Tier B** | One-off 90–120s custom + EN/HI/MR + site visit | **₹35,000.00** | ₹2,430.78 | **₹32,569.22** (`93.1%`) | 18h · ₹1,809.40/h | **1** (`0.40`) / **19** (`18.82`) |
+| **Pack M (Flagship)** | 50–250 worker Med; 3×90s (1 rig) + EN/HI/MR + QR + checklist | **₹48,000.00** | ₹3,892.34 | **₹44,107.66** (`91.9%`) | 22h · ₹2,004.89/h | **1** (`0.30`) / **14** (`13.90`) |
+| **Pack L (Enterprise/OEM)** | 250–500+/OEM; 6×90s + EN/HI/MR + SCORM + annual edits | **₹1,45,000.00** | ₹10,084.68 | **₹1,34,915.32** (`93.0%`) | 48h · ₹2,810.74/h | **1** (`0.10`) / **5** (`4.54`) |
+| **Export 3-Clip ($2,400)** | US/UK/EU/GCC remote; 3×90s EN (`₹93/USD` ref) | **₹2,23,200.00** | ₹1,892.34 | **₹2,21,307.66** (`99.2%`) | 22h · ₹10,059.44/h | **1** (`0.06`) / **3** (`2.77`) |
 
 - **Benchmark Gaps:** **Pack M** (`~₹10,667/min`) sits **`~91.5% below`** the ₹1.25L/min mid-tier floor (`~95.7%` vs ₹2.5L/min); **Pack L** (`~₹16,111/min`) sits **`~87.1% below`** floor (`~93.6%` vs ₹2.5L/min); **Single Tier B** sits **`~81–86% below`** floor (`~81–93%` vs ₹1.25L–₹2.50L/min range).
-- **Sweet-Spot Run-Rate:** **12 × Pack M + 2 × Pack L** per year (14 orders total) = **`₹8.66L` gross revenue** and **`₹7,99,544` pre-tax net contribution** — comfortably above a `₹50k/mo` draw!
+- **Sweet-Spot Run-Rate:** **12 × Pack M + 2 × Pack L** per year (14 orders total) = **`₹8.66L` gross revenue** and **`₹7,99,122.56` pre-tax net contribution** — comfortably above a `₹50k/mo` draw!
 - **Bare-Bones Annual Fixed Overhead:** Hostinger `.in` renewal **`₹1,061/yr`** + Cloudflare Pages **`₹0`** + Udyam **`₹0`** (`udyamregistration.gov.in`) + GST govt fee **`₹0`** (`gst.gov.in`) + Optional NDA/CA/Email buffer **`₹6,000–₹12,000`** = **`₹7,061 – ₹13,061 / yr`**.
 - **Regulatory Thresholds:** Free **Udyam** Day 1 (Apr 1, 2025 limits `S.O. 1364(E)`). **GST** mandatory in Maharashtra for services above **₹20L** annual aggregate turnover (voluntary earlier if Tier-1 OEMs require GSTIN/ITC).
 

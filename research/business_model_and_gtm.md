@@ -46,23 +46,23 @@ flowchart LR
 
 ## 3. Unit Economics Matrix (All Packages Compared)
 
-*API/TTS/power buffered cost uses **`₹122 / 90 s video`** (from `gemini_blender_workflow.md`: Gemini 2027 std rates w/ 3× retries + Sarvam Bulbul V4 Flash + Cycles RTX 3060 electricity).*
+*API/TTS/power buffered cost uses **`₹130.78 / 90 s video`** (exact measured `2× 720p` Cycles OptiX RTX 3060 + Gemini 2027 std w/ 3× retries + Sarvam Bulbul V4 Flash from `gemini_blender_workflow.md`).*
 
-| Metric | **Pack S (`₹12,000`)** | **Pack M (`₹48,000`)** | **Pack L (`₹1,45,000`)** | **Single Tier B (`₹35,000`)** | **Export 3-Clip (`$2,400`)** |
+| Metric | **Pack S (`₹12,000`, 2 clips)** | **Pack M (`₹48,000`, 3 clips)** | **Pack L (`₹1,45,000`, 6 clips)** | **Single Tier B (`₹35,000`, 1 clip)** | **Export 3-Clip (`$2,400`, 3 clips)** |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Gross Revenue (INR)** | `₹12,000` | `₹48,000` | `₹1,45,000` | `₹35,000` | `₹2,23,200` |
-| API + TTS + RTX 3060 Power (Buf.) | `-₹120` | `-₹366` | `-₹732` | `-₹122` | `-₹366` |
-| Local Pune Travel (Illustrative) | `₹0` (remote) | `-₹900` (1 visit) | `-₹1,800` (2 visits) | `-₹800` (1 visit) | `₹0` (remote) |
-| MR/HI Proof / QR / SCORM Buffer | `-₹380` (QR template) | `-₹2,600` (QA+QR) | `-₹7,500` (QA+QR+SCORM) | `-₹1,500` (QA buf.) | `-₹1,500` (EN proof) |
-| **Total Direct Variable Cost** | **`₹500`** | **`₹3,866`** | **`₹10,032`** | **`₹2,422`** | **`₹1,866`** |
-| **Gross Contribution (Pre-Labor)** | **`₹11,500`** | **`₹44,134`** | **`₹1,34,968`** | **`₹32,578`** | **`₹2,21,334`** |
-| **Gross Margin % (Pre-Labor)** | **`95.8%`** | **`91.9%`** | **`93.1%`** | **`93.1%`** | **`99.2%`** |
+| **Gross Revenue (INR)** | `₹12,000.00` | `₹48,000.00` | `₹1,45,000.00` | `₹35,000.00` | `₹2,23,200.00` |
+| API + TTS + RTX 3060 Power (Buf.) | `-₹261.56` | `-₹392.34` | `-₹784.68` | `-₹130.78` | `-₹392.34` |
+| Local Pune Travel (Illustrative) | `₹0.00` (remote) | `-₹900.00` (1 visit) | `-₹1,800.00` (2 visits) | `-₹800.00` (1 visit) | `₹0.00` (remote) |
+| MR/HI Proof / QR / SCORM Buffer | `-₹380.00` (QR template) | `-₹2,600.00` (QA+QR) | `-₹7,500.00` (QA+QR+SCORM) | `-₹1,500.00` (QA buf.) | `-₹1,500.00` (EN proof) |
+| **Total Direct Variable Cost** | **`₹641.56`** | **`₹3,892.34`** | **`₹10,084.68`** | **`₹2,430.78`** | **`₹1,892.34`** |
+| **Gross Contribution (Pre-Labor)** | **`₹11,358.44`** | **`₹44,107.66`** | **`₹1,34,915.32`** | **`₹32,569.22`** | **`₹2,21,307.66`** |
+| **Gross Margin % (Pre-Labor)** | **`94.7%`** | **`91.9%`** | **`93.0%`** | **`93.1%`** | **`99.2%`** |
 | **Illustrative Founder Hours** | **6 hrs** (reuse) | **22 hrs** (1 shared rig) | **48 hrs** | **18 hrs** | **22 hrs** (remote) |
-| **Effective Return / Hour** | **`₹1,917 / hr`** | **`₹2,006 / hr`** | **`₹2,812 / hr`** | **`₹1,810 / hr`** | **`₹10,061 / hr`** |
-| **Cash-Overhead BE (`₹13,061/yr`)** | **2 packs** (`1.14`) | **1 pack** (`0.30`) | **1 suite** (`0.10`) | **1 video** (`0.40`) | **1 pack** (`0.06`) |
-| **₹50K/mo Draw BE (`₹6,13,061/yr`)** | **~54 / yr** (`53.3`) | **~14 / yr** (`13.9`) | **~5 / yr** (`4.54`) | **~19 / yr** (`18.8`) | **~3 / yr** (`2.77`) |
+| **Effective Return / Hour** | **`₹1,893.07 / hr`** | **`₹2,004.89 / hr`** | **`₹2,810.74 / hr`** | **`₹1,809.40 / hr`** | **`₹10,059.44 / hr`** |
+| **Cash-Overhead BE (`₹13,061/yr`)** | **2 packs** (`1.15`) | **1 pack** (`0.30`) | **1 suite** (`0.10`) | **1 video** (`0.40`) | **1 pack** (`0.06`) |
+| **₹50K/mo Draw BE (`₹6,13,061/yr`)** | **~54 / yr** (`53.97`) | **~14 / yr** (`13.90`) | **~5 / yr** (`4.54`) | **~19 / yr** (`18.82`) | **~3 / yr** (`2.77`) |
 
-*Key strategic takeaway:* Selling **just 1 Pack M per month + 2 Pack L suites per year** (≈ **14 orders total**) yields **`₹8.66L` gross revenue** and **`₹7,99,544` (~₹8.00L) pre-tax net contribution** — comfortably above a `₹50K/mo` founder draw while consuming only ~30 hrs/month of production time!
+*Key strategic takeaway:* Selling **just 1 Pack M per month + 2 Pack L suites per year** (≈ **14 orders total**) yields **`₹8,66,000` (`₹8.66L`) gross revenue** and **`₹7,99,122.56` (`~₹7.99L`) pre-tax net contribution** — comfortably above a `₹50K/mo` founder draw while consuming only ~30 hrs/month of production time!
 
 ---
 

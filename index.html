@@ -649,7 +649,16 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-head"><label for="slVideos">Orders / Packages Sold / Year</label><span class="slider-val" id="valVideos">24 orders</span></div>
+              <div class="slider-head"><label for="numClips">Videos / Clips in Package (uncapped)</label><span class="slider-val" id="valClips">1 clip (&#8377;35,000 / clip)</span></div>
+              <div class="num-input-wrap">
+                <span class="num-prefix">#</span>
+                <input class="num-input" type="number" id="numClips" min="1" step="1" value="1" aria-label="Number of videos or clips in package" />
+              </div>
+              <input type="range" id="slClips" min="1" max="20" step="1" value="1" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head"><label for="slVideos">Orders / Packages Sold / Year</label><span class="slider-val" id="valVideos">24 orders (24 videos/yr)</span></div>
               <input type="range" id="slVideos" min="1" max="120" step="1" value="24" />
             </div>
 
@@ -679,12 +688,12 @@
             <div class="calc-kpi-grid">
               <div class="calc-kpi teal">
                 <div class="k-lbl">Contribution Margin / Order</div>
-                <div class="k-num" id="outCM">&#8377;32,569</div>
-                <div class="k-note" id="outCMPct">93.1% margin &bull; Var cost &#8377;2,431</div>
+                <div class="k-num" id="outCM">&#8377;32,569.22</div>
+                <div class="k-note" id="outCMPct">93.1% margin &bull; Var cost &#8377;2,430.78</div>
               </div>
               <div class="calc-kpi amber">
                 <div class="k-lbl">Effective Hourly Return</div>
-                <div class="k-num" id="outHourly">&#8377;1,809/hr</div>
+                <div class="k-num" id="outHourly">&#8377;1,809.40/hr</div>
                 <div class="k-note" id="outHoursYear">432 prod hrs/yr</div>
               </div>
               <div class="calc-kpi">
@@ -710,8 +719,8 @@
         <div class="card" style="margin-top:1.1rem">
           <div class="card-header">
             <div>
-              <h3>Size-Tiered Package Matrix (Verified Doc Math &mdash; <code>business_model_and_gtm.md</code> v2)</h3>
-              <div class="card-sub">Multi-clip doc table budgets <code>&#8377;122 / 90s clip</code> buffered API+TTS+Power (Pack S <code>&#8377;120</code>, M <code>&#8377;366</code>, L <code>&#8377;732</code>, Export <code>&#8377;366</code>) &bull; excl. GST where applicable.</div>
+              <h3>Size-Tiered Package Matrix (Exact Cycles Math &mdash; <code>business_model_and_gtm.md</code> v2)</h3>
+              <div class="card-sub">Buffered Cycles API+TTS+Power = exact <code>&#8377;130.78 &times; clips</code> (Pack S 2 clips <code>&#8377;261.56</code>, Tier B 1 clip <code>&#8377;130.78</code>, Pack M 3 clips <code>&#8377;392.34</code>, Pack L 6 clips <code>&#8377;784.68</code>, Export 3 clips <code>&#8377;392.34</code>) &bull; excl. GST.</div>
             </div>
             <span class="badge badge-proxy">Illustrative Operating Tiers</span>
           </div>
@@ -729,16 +738,16 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>Pack S (Starter)</strong></td><td>10&ndash;40 worker Micro; 2&times;45s + 1 lang + 2 QR posters</td><td class="num">&#8377;12,000</td><td class="num">&#8377;500</td><td class="num"><strong>&#8377;11,500</strong> (95.8%)</td><td class="num">6h &bull; &#8377;1,917/h</td><td class="num">2 (1.14) / 54 (53.3)</td></tr>
-                <tr><td><strong>Single Tier B</strong></td><td>One-off 90&ndash;120s custom + EN/HI/MR + site visit</td><td class="num">&#8377;35,000</td><td class="num">&#8377;2,422</td><td class="num"><strong>&#8377;32,578</strong> (93.1%)</td><td class="num">18h &bull; &#8377;1,810/h</td><td class="num">1 (0.40) / 19 (18.8)</td></tr>
-                <tr><td><strong>Pack M (Flagship)</strong></td><td>50&ndash;250 worker Med; 3&times;90s (1 rig) + EN/HI/MR + QR + checklist</td><td class="num"><strong>&#8377;48,000</strong></td><td class="num">&#8377;3,866</td><td class="num"><strong>&#8377;44,134</strong> (91.9%)</td><td class="num">22h &bull; &#8377;2,006/h</td><td class="num">1 (0.30) / 14 (13.9)</td></tr>
-                <tr><td><strong>Pack L (Enterprise/OEM)</strong></td><td>250&ndash;500+/OEM; 6&times;90s + EN/HI/MR + SCORM + annual edits</td><td class="num"><strong>&#8377;1,45,000</strong></td><td class="num">&#8377;10,032</td><td class="num"><strong>&#8377;1,34,968</strong> (93.1%)</td><td class="num">48h &bull; &#8377;2,812/h</td><td class="num">1 (0.10) / 5 (4.54)</td></tr>
-                <tr><td><strong>Export 3-Clip ($2,400)</strong></td><td>US/UK/EU/GCC remote; 3&times;90s EN (&#8377;93/USD ref)</td><td class="num"><strong>&#8377;2,23,200</strong></td><td class="num">&#8377;1,866</td><td class="num"><strong>&#8377;2,21,334</strong> (99.2%)</td><td class="num">22h &bull; &#8377;10,061/h</td><td class="num">1 (0.06) / 3 (2.77)</td></tr>
+                <tr><td><strong>Pack S (Starter)</strong></td><td>10&ndash;40 worker Micro; 2&times;45s + 1 lang + 2 QR posters</td><td class="num">&#8377;12,000.00</td><td class="num">&#8377;641.56</td><td class="num"><strong>&#8377;11,358.44</strong> (94.7%)</td><td class="num">6h &bull; &#8377;1,893.07/h</td><td class="num">2 (1.15) / 54 (53.97)</td></tr>
+                <tr><td><strong>Single Tier B</strong></td><td>One-off 90&ndash;120s custom + EN/HI/MR + site visit</td><td class="num">&#8377;35,000.00</td><td class="num">&#8377;2,430.78</td><td class="num"><strong>&#8377;32,569.22</strong> (93.1%)</td><td class="num">18h &bull; &#8377;1,809.40/h</td><td class="num">1 (0.40) / 19 (18.82)</td></tr>
+                <tr><td><strong>Pack M (Flagship)</strong></td><td>50&ndash;250 worker Med; 3&times;90s (1 rig) + EN/HI/MR + QR + checklist</td><td class="num"><strong>&#8377;48,000.00</strong></td><td class="num">&#8377;3,892.34</td><td class="num"><strong>&#8377;44,107.66</strong> (91.9%)</td><td class="num">22h &bull; &#8377;2,004.89/h</td><td class="num">1 (0.30) / 14 (13.90)</td></tr>
+                <tr><td><strong>Pack L (Enterprise/OEM)</strong></td><td>250&ndash;500+/OEM; 6&times;90s + EN/HI/MR + SCORM + annual edits</td><td class="num"><strong>&#8377;1,45,000.00</strong></td><td class="num">&#8377;10,084.68</td><td class="num"><strong>&#8377;1,34,915.32</strong> (93.0%)</td><td class="num">48h &bull; &#8377;2,810.74/h</td><td class="num">1 (0.10) / 5 (4.54)</td></tr>
+                <tr><td><strong>Export 3-Clip ($2,400)</strong></td><td>US/UK/EU/GCC remote; 3&times;90s EN (&#8377;93/USD ref)</td><td class="num"><strong>&#8377;2,23,200.00</strong></td><td class="num">&#8377;1,892.34</td><td class="num"><strong>&#8377;2,21,307.66</strong> (99.2%)</td><td class="num">22h &bull; &#8377;10,059.44/h</td><td class="num">1 (0.06) / 3 (2.77)</td></tr>
               </tbody>
             </table>
           </div>
           <p style="font-size:0.78rem;color:var(--text-muted);margin:0.65rem 0 0">
-            <strong>Sweet-Spot Example:</strong> Just <strong>12 &times; Pack M + 2 &times; Pack L</strong> per year (14 orders total) = <strong>&#8377;8.66L gross revenue</strong> &amp; <strong>&#8377;7,99,544 CM</strong> &mdash; comfortably exceeding a &#8377;50k/mo draw!
+            <strong>Sweet-Spot Example:</strong> Just <strong>12 &times; Pack M + 2 &times; Pack L</strong> per year (14 orders total) = <strong>&#8377;8.66L gross revenue</strong> &amp; <strong>&#8377;7,99,122.56 CM</strong> &mdash; comfortably exceeding a &#8377;50k/mo draw!
           </p>
         </div>
       </section>
@@ -835,7 +844,7 @@
 
         <div class="tab-bar" role="tablist" aria-label="Glossary category filter">
           <button class="tab-btn active" type="button" data-glossary-tab="all">All Terms</button>
-          <button class="tab-btn" type="button" data-glossary-tab="key">&#9733; Quick Essentials</button>
+          <button class="tab-btn" type="button" data-glossary-tab="key">Quick Essentials</button>
           <button class="tab-btn" type="button" data-glossary-tab="safety">Safety, Machines &amp; Law</button>
           <button class="tab-btn" type="button" data-glossary-tab="market">Market &amp; Data</button>
           <button class="tab-btn" type="button" data-glossary-tab="tech">AI, 3D &amp; Video</button>

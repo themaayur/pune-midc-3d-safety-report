@@ -294,10 +294,10 @@
   function chartColors() {
     const light = document.documentElement.getAttribute("data-theme") === "light";
     return {
-      text: light ? "#1E293B" : "#E2E8F0",
-      muted: light ? "#475569" : "#94A3B8",
-      grid: light ? "rgba(15,23,42,0.12)" : "rgba(148,163,184,0.16)",
-      bg: light ? "#F8FAFC" : "#0B1222"
+      text: light ? "#0F172A" : "#E2E8F0",
+      muted: light ? "#64748B" : "#8B98AB",
+      grid: light ? "rgba(15,23,42,0.10)" : "rgba(148,163,184,0.14)",
+      bg: light ? "#F8FAFC" : "#090D12"
     };
   }
 
@@ -516,24 +516,29 @@
     svg += `<text x="${pad}" y="${pad - 6}" font-size="10.5" fill="${c.muted}">◄ Slow / Quote-Only / High Cost</text>`;
     svg += `<text x="${pad + pw}" y="${pad - 6}" text-anchor="end" font-size="10.5" fill="#14B8A6" font-weight="700">Fast / Transparent / MSME-Accessible ►</text>`;
 
-    // Competitor dots
+    // Competitor dots with clean non-overlapping label offsets
+    const labelOffsets = {
+      1: [9, 4, "start"], 4: [9, 4, "start"], 6: [9, 10, "start"], 7: [9, 4, "start"],
+      9: [9, -3, "start"], 10: [-9, 4, "end"], 11: [9, -5, "start"],
+      16: [9, 4, "start"], 17: [9, 4, "start"], 19: [9, 10, "start"], 20: [9, -4, "start"],
+      22: [-9, 8, "end"], 23: [-9, -3, "end"], 24: [-9, 9, "end"], 25: [-9, -4, "end"]
+    };
     COMPETITORS.forEach((comp) => {
       const cx = mapX(comp.qx), cy = mapY(comp.qy);
-      const col = comp.tier === "T1" ? "#F59E0B" : comp.tier === "T2" ? "#38BDF8" : (comp.tech === "AI" ? "#A855F7" : "#94A3B8");
-      svg += `<circle class="tip-el" data-tip="<strong>#${comp.id} ${esc(comp.name)}</strong> (${comp.tier})<br/>${esc(comp.hq)}<br/>Style: ${esc(comp.style)}<br/>Pricing: ${esc(comp.pricing)}" cx="${cx}" cy="${cy}" r="6.5" fill="${col}" stroke="#0F172A" stroke-width="1.5" style="cursor:pointer"/>`;
-      if ([1, 4, 6, 7, 9, 10, 11, 16, 17, 19, 20, 22, 23, 24, 25].includes(comp.id)) {
-        const dx = comp.qx > 75 ? -9 : 9;
-        const anchor = comp.qx > 75 ? "end" : "start";
-        svg += `<text x="${cx + dx}" y="${cy + 3.5}" text-anchor="${anchor}" font-size="9.5" fill="${c.text}">${esc(comp.name.replace(/ [†‡]/g, ""))}</text>`;
+      const col = comp.tier === "T1" ? "#E59819" : comp.tier === "T2" ? "#38BDF8" : (comp.tech === "AI" ? "#A78BFA" : "#94A3B8");
+      svg += `<circle class="tip-el" data-tip="<strong>#${comp.id} ${esc(comp.name)}</strong> (${comp.tier})<br/>${esc(comp.hq)}<br/>Style: ${esc(comp.style)}<br/>Pricing: ${esc(comp.pricing)}" cx="${cx}" cy="${cy}" r="6" fill="${col}" stroke="#0B0F14" stroke-width="1.5" style="cursor:pointer"/>`;
+      if (labelOffsets[comp.id]) {
+        const [dx, dy, anchor] = labelOffsets[comp.id];
+        svg += `<text x="${cx + dx}" y="${cy + dy}" text-anchor="${anchor}" font-size="9.5" fill="${c.text}">${esc(comp.name.replace(/ [†‡]/g, ""))}</text>`;
       }
     });
 
-    // Our target star wedge
+    // Our target wedge
     const wx = mapX(74), wy = mapY(76);
-    svg += `<circle class="tip-el" data-tip="<strong>★ OUR TARGET WEDGE</strong><br/>Semi-realistic Blender 4.5 + Gemini JSON<br/>Pune MIDC photo capture<br/>EN/HI/MR by default • Fixed MSME ₹" cx="${wx}" cy="${wy}" r="14" fill="rgba(245,158,11,0.22)" stroke="#F59E0B" stroke-width="2" stroke-dasharray="3 2"/>`;
-    svg += `<text x="${wx}" y="${wy + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#F59E0B">★</text>`;
-    svg += `<text x="${wx}" y="${wy - 20}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14B8A6">OUR TARGET WEDGE</text>`;
-    svg += `<text x="${wx}" y="${wy + 28}" text-anchor="middle" font-size="9" fill="${c.muted}">Blender 4.5 + Pune + EN/HI/MR</text>`;
+    svg += `<circle class="tip-el" data-tip="<strong>OUR TARGET WEDGE</strong><br/>Semi-realistic Blender 4.5 + Gemini JSON<br/>Pune MIDC photo capture<br/>EN/HI/MR by default • Fixed MSME ₹" cx="${wx}" cy="${wy}" r="12" fill="rgba(229,152,25,0.18)" stroke="#E59819" stroke-width="2" stroke-dasharray="3 2"/>`;
+    svg += `<circle cx="${wx}" cy="${wy}" r="4.5" fill="#E59819"/>`;
+    svg += `<text x="${wx}" y="${wy - 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2DD4BF">OUR TARGET WEDGE</text>`;
+    svg += `<text x="${wx}" y="${wy + 25}" text-anchor="middle" font-size="9" fill="${c.muted}">Blender 4.5 + Pune + EN/HI/MR</text>`;
 
     svg += `</svg>`;
     $("#chartQuadrant").innerHTML = svg;
@@ -687,12 +692,13 @@
   // --------------------------------------------------------------------------
   let apiMode = "buffered";
   const API_COSTS = { lean: 29.35, buffered: 130.78 };
+  const fmtINR2 = (n) => "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const PACKAGE_PRESETS = {
-    packS: { price: 12000, travelQa: 400, hours: 6, videos: 24 },
-    tierB: { price: 35000, travelQa: 2300, hours: 18, videos: 24 },
-    packM: { price: 48000, travelQa: 3700, hours: 22, videos: 16 },
-    packL: { price: 145000, travelQa: 9800, hours: 48, videos: 6 },
-    export3: { price: 223200, travelQa: 1700, hours: 22, videos: 6 }
+    packS: { price: 12000, clips: 2, travelQa: 380, hours: 6, videos: 24 },
+    tierB: { price: 35000, clips: 1, travelQa: 2300, hours: 18, videos: 24 },
+    packM: { price: 48000, clips: 3, travelQa: 3500, hours: 22, videos: 16 },
+    packL: { price: 145000, clips: 6, travelQa: 9300, hours: 48, videos: 6 },
+    export3: { price: 223200, clips: 3, travelQa: 1500, hours: 22, videos: 6 }
   };
 
   function getTypedPrice() {
@@ -700,40 +706,51 @@
     return Number.isFinite(raw) && raw >= 0 ? raw : 0;
   }
 
+  function getTypedClips() {
+    const raw = Math.floor(Number($("#numClips").value));
+    return Number.isFinite(raw) && raw >= 1 ? raw : 1;
+  }
+
   function updateCalculator() {
     const price = getTypedPrice();
-    const videos = Number($("#slVideos").value);
+    const clips = getTypedClips();
+    const orders = Number($("#slVideos").value);
     const travelQa = Number($("#slTravelQa").value);
     const hours = Number($("#slHours").value);
     const drawMo = Number($("#slDraw").value);
     const overhead = Number($("#slOverhead").value);
-    const apiCost = API_COSTS[apiMode];
+    const apiCostPerClip = API_COSTS[apiMode];
+    const orderDigitalCost = apiCostPerClip * clips;
 
     const slMax = Number($("#slPrice").max);
     $("#slPrice").value = Math.min(slMax, Math.max(0, price));
+    const slClipsMax = Number($("#slClips").max);
+    $("#slClips").value = Math.min(slClipsMax, Math.max(1, clips));
 
+    const perClipPrice = price / clips;
     $("#valPrice").textContent = fmtINR(price) + (price > slMax ? " (custom)" : "");
-    $("#valVideos").textContent = `${videos} order${videos === 1 ? "" : "s"}`;
+    $("#valClips").textContent = `${clips} clip${clips === 1 ? "" : "s"} (${fmtINR(perClipPrice)} / clip)`;
+    $("#valVideos").textContent = `${orders} order${orders === 1 ? "" : "s"} (${(orders * clips).toLocaleString("en-IN")} videos/yr)`;
     $("#valTravelQa").textContent = fmtINR(travelQa);
     $("#valHours").textContent = `${hours} hrs`;
     $("#valDraw").textContent = `${fmtINR(drawMo)} / mo`;
     $("#valOverhead").textContent = `${fmtINR(overhead)} / yr`;
 
-    const varCost = apiCost + travelQa;
+    const varCost = orderDigitalCost + travelQa;
     const cm = price - varCost;
     const cmPct = price > 0 ? (cm / price) * 100 : 0;
     const hourly = cm / Math.max(1, hours);
-    const annualRev = price * videos;
-    const annualCM = cm * videos;
+    const annualRev = price * orders;
+    const annualCM = cm * orders;
     const annualDraw = drawMo * 12;
     const netAfterDraw = annualCM - overhead - annualDraw;
     const cashBE = cm > 0 ? overhead / cm : Infinity;
     const drawBE = cm > 0 ? (annualDraw + overhead) / cm : Infinity;
 
-    $("#outCM").textContent = fmtINR(cm);
-    $("#outCMPct").textContent = `${cmPct.toFixed(1)}% margin • Var cost ${fmtINR(Math.round(varCost))} (Cycles ₹${apiCost.toFixed(2)})`;
-    $("#outHourly").textContent = `${fmtINR(hourly)}/hr`;
-    $("#outHoursYear").textContent = `${(videos * hours).toLocaleString("en-IN")} prod hrs/yr (${((videos * hours) / 12).toFixed(0)} hrs/mo)`;
+    $("#outCM").textContent = fmtINR2(cm);
+    $("#outCMPct").textContent = `${cmPct.toFixed(1)}% margin • Var cost ${fmtINR2(varCost)} (${clips}×₹${apiCostPerClip.toFixed(2)} = ₹${orderDigitalCost.toFixed(2)})`;
+    $("#outHourly").textContent = `${fmtINR2(hourly)}/hr`;
+    $("#outHoursYear").textContent = `${(orders * hours).toLocaleString("en-IN")} prod hrs/yr (${((orders * hours) / 12).toFixed(0)} hrs/mo)`;
     $("#outCashBE").textContent = isFinite(cashBE) ? `${Math.max(1, Math.ceil(cashBE))} order${Math.ceil(cashBE) === 1 ? "" : "s"}` : "N/A";
     $("#outCashBEExact").textContent = isFinite(cashBE) ? `Exact: ${cashBE.toFixed(2)} orders/yr` : "Negative margin";
     $("#outDrawBE").textContent = isFinite(drawBE) ? `${Math.ceil(drawBE)} orders` : "N/A";
@@ -741,9 +758,9 @@
 
     const netEl = $("#outNetSummary");
     netEl.className = "callout " + (netAfterDraw >= 0 ? "teal" : "red");
-    netEl.innerHTML = `<div><strong>Annual Projection (${videos} orders):</strong> Gross Rev <strong>${fmtINR(annualRev)}</strong> &minus; Var Costs <strong>${fmtINR(varCost * videos)}</strong> &minus; Overhead <strong>${fmtINR(overhead)}</strong> &minus; Draw <strong>${fmtINR(annualDraw)}</strong> = <strong>${netAfterDraw >= 0 ? "+" : ""}${fmtINR(netAfterDraw)}</strong> surplus/deficit.</div>`;
+    netEl.innerHTML = `<div><strong>Annual Projection (${orders} orders &bull; ${orders * clips} videos):</strong> Gross Rev <strong>${fmtINR2(annualRev)}</strong> &minus; Var Costs <strong>${fmtINR2(varCost * orders)}</strong> &minus; Overhead <strong>${fmtINR2(overhead)}</strong> &minus; Draw <strong>${fmtINR2(annualDraw)}</strong> = <strong>${netAfterDraw >= 0 ? "+" : ""}${fmtINR2(netAfterDraw)}</strong> surplus/deficit.</div>`;
 
-    renderCostStackChart(apiCost, price);
+    renderCostStackChart(orderDigitalCost, price);
   }
 
   function renderCostStackChart(apiCost, yourPrice) {
@@ -773,13 +790,22 @@
     bindTooltips();
   }
 
-  // Bi-directional sync between unconstrained #numPrice and #slPrice
+  // Bi-directional sync between unconstrained #numPrice / #slPrice and #numClips / #slClips
   $("#numPrice").addEventListener("input", () => {
     $$("[data-preset]").forEach((b) => b.classList.remove("active"));
     updateCalculator();
   });
   $("#slPrice").addEventListener("input", () => {
     $("#numPrice").value = $("#slPrice").value;
+    $$("[data-preset]").forEach((b) => b.classList.remove("active"));
+    updateCalculator();
+  });
+  $("#numClips").addEventListener("input", () => {
+    $$("[data-preset]").forEach((b) => b.classList.remove("active"));
+    updateCalculator();
+  });
+  $("#slClips").addEventListener("input", () => {
+    $("#numClips").value = $("#slClips").value;
     $$("[data-preset]").forEach((b) => b.classList.remove("active"));
     updateCalculator();
   });
@@ -791,6 +817,7 @@
       if (!p) return;
       $$("[data-preset]").forEach((b) => b.classList.toggle("active", b === btn));
       $("#numPrice").value = p.price;
+      $("#numClips").value = p.clips;
       $("#slTravelQa").value = p.travelQa;
       $("#slHours").value = p.hours;
       $("#slVideos").value = p.videos;
@@ -817,6 +844,8 @@
     $$("[data-preset]").forEach((b) => b.classList.toggle("active", b.dataset.preset === "tierB"));
     $("#numPrice").value = 35000;
     $("#slPrice").value = 35000;
+    $("#numClips").value = 1;
+    $("#slClips").value = 1;
     $("#slVideos").value = 24;
     $("#slTravelQa").value = 2300;
     $("#slHours").value = 18;
@@ -970,7 +999,7 @@
     $("#glossaryContainer").innerHTML = list.length ? list.map((it) => `
       <article class="glossary-card ${it.key ? "is-key" : ""}">
         <div class="glossary-head">
-          <span class="glossary-term">${it.key ? "&#9733; " : ""}${esc(it.term)}</span>
+          <span class="glossary-term">${esc(it.term)}</span>
           <span class="badge ${it.key ? "badge-proxy" : "badge-npr"}">${esc(GLOSSARY_CAT_LABELS[it.cat])}</span>
         </div>
         <p class="glossary-def">${esc(it.def)}</p>
