@@ -42,8 +42,34 @@
           <p class="fine">Illustrative machine model. The 3D viewer loads about 23 MB of assets.</p>
         </div>
       </div>
+      <section class="render-review" id="render-test" aria-labelledby="render-title">
+        <div class="review-copy">
+          <h2 id="render-title">4K render test</h2>
+          <p>The approved still uses a larger softbox and more fill inside the chamber. In the 12-frame test, the glass and spindle show less shimmer and the console lettering is sharper.</p>
+          <dl class="render-specs">
+            <div><dt>Renderer</dt><dd>Blender Cycles · RTX 3060 via OptiX</dd></div>
+            <div><dt>Resolution</dt><dd>3840 × 2160</dd></div>
+            <div><dt>Sampling</dt><dd>Up to 128 samples per frame with OptiX denoising</dd></div>
+            <div><dt>Lighting</dt><dd>Workshop HDRI, larger softbox and stronger chamber fill</dd></div>
+            <div><dt>Production frame rate</dt><dd>30 fps. Use 60 fps for fast motion or slow motion when needed.</dd></div>
+          </dl>
+        </div>
+        <figure class="review-image">
+          <a href="vmc/4k-test.png"><img src="vmc/4k-preview.webp" width="1280" height="720" loading="lazy" alt="VMC 850 with the doors open, showing the spindle, table and control console under the revised lighting"></a>
+          <figcaption><a href="vmc/4k-test.png">Open the full 4K still</a> · PNG, 8.7 MB</figcaption>
+        </figure>
+      </section>
       <details class="motion">
-        <summary>Watch the 10-second motion study <span>Silent</span></summary>
+        <summary>Watch the side-by-side flicker test <span>3 sec · Silent</span></summary>
+        <p>Original 720p render on the left, new 4K crop on the right. The comparison shows 12 matched frames at quarter speed.</p>
+        <video controls playsinline preload="none" poster="vmc/flicker-poster.jpg" aria-label="Original and revised VMC door-opening renders compared at quarter speed">
+          <source src="vmc/flicker-test.mp4" type="video/mp4">
+          <a href="vmc/flicker-test.mp4">Open the flicker test video</a>
+        </video>
+      </details>
+      <details class="motion">
+        <summary>Watch the original motion study <span>10 sec · 720p · 24 fps</span></summary>
+        <p>This is the first full pass. The 30 fps render is pending.</p>
         <video controls playsinline preload="none" poster="vmc/preview.webp" aria-label="VMC 850 motion study">
           <source src="vmc/motion.mp4" type="video/mp4">
           <a href="vmc/motion.mp4">Open the motion study video</a>
@@ -64,7 +90,7 @@
         </li>
         <li>
           <h3>Animate and render in Blender</h3>
-          <p>Set pivots, check moving parts for intersections and tune materials under workshop lighting. Use PBR maps for surface detail and Cycles for the final render.</p>
+          <p>Set pivots, check moving parts for intersections and tune PBR maps under workshop lighting. Render in Cycles on the GPU at 30 fps. A 10-second clip takes 300 frames, so preserve the timing in seconds when moving an older shot to 30 fps.</p>
         </li>
         <li>
           <h3>Finish the lesson</h3>
