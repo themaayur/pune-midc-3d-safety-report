@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cell 04 / VMC 850 • Machine study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d191e;color:#f6f6f2;font:15px "Segoe UI",Arial,sans-serif}
+main{display:flex;flex-direction:column;max-width:1640px;min-height:100dvh;margin:auto}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer,section{padding:18px 4%}
+h1{font-size:29px;margin:0;letter-spacing:-1px}small{font:600 12px Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px;color:#ffb557}
+p{margin:6px 0;color:#b9c8cc}b{color:#ffb557}
+button{appearance:none;cursor:pointer;color:#f6f6f2;background:#1b3039;padding:11px 15px;border:1px solid #3c5058;border-radius:5px;font:600 14px "Segoe UI",sans-serif}
+button:hover{border-color:#ffb557}button[aria-pressed=true]{background:#ffb557;border-color:#ffb557;color:#0d191e}
+#viewport{position:relative;flex:auto;overflow:hidden;min-height:430px;background:radial-gradient(ellipse at 42% 49%,#516875 0%,#263942 60%,#1c2b33 100%);border-block:1px solid #334852}
+canvas{display:block;position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}
+#info,#status{position:absolute;pointer-events:none;z-index:2;left:4%;top:20px;font:13px Consolas,monospace;color:#e5f0f3;letter-spacing:1px}#status{top:auto;bottom:18px;letter-spacing:0}
+section{background:#14262e;gap:22px}
+label{flex:1;min-width:160px;font-weight:600;font-size:14px}output{float:right;color:#ffc478;font:14px Consolas,monospace}
+input{width:100%;accent-color:#ffb557;cursor:pointer;display:block;margin:12px 0 0}
+footer{font-size:13px;color:#b1c5cc}
+@media(max-width:700px){h1{font-size:24px}nav{gap:5px}button{padding:9px;font-size:12px}header,section,footer{padding:14px}#viewport{min-height:46dvh}label{min-width:130px}small{font-size:10px}}
+#info{background:#0c1b24df;border-left:3px solid #ffb557;border-radius:2px;padding:7px 10px;font-size:11px}
+</style>
+<script type="importmap">{"imports":{"three-core":"../lib/three.core.js","three":"../lib/three.module.js","orbit":"../lib/OrbitControls.js","hdr":"../lib/HDRLoader.js","gltf":"../lib/GLTFLoader.js","utils":"../lib/BufferGeometryUtils.js"}}</script><style>.back{display:flex;align-items:center;gap:12px;padding:0 0 14px;font-size:14px;color:#758f98}.back a{font:600 14px "Segoe UI",sans-serif;color:#c6d9de;background:none;border:none;padding:6px 0;text-decoration:none}.back a:hover{text-decoration:underline}.back .compare{margin-left:auto;color:#ffc477}@media(max-width:560px){.back,.back a{font-size:12px;gap:7px}}</style><style>.back{padding:10px 4% 0}#viewport:not([data-ready]){background:linear-gradient(#0d191e66,#0d191e77),url(../preview.webp) center/cover}#status:not(:empty){background:#0d191eef;padding:10px 14px;border-radius:5px;line-height:1.6;max-width:92%;pointer-events:auto}#status a{color:#ffbc64;background:none;border:none;padding:0}.back{flex-wrap:wrap}</style><meta name="description" content="Explore the illustrative VMC 850 in 3D. Slide the doors, move the table, and separate the machine assemblies."></head>
+<body><main><div class="back"><a href="../../">← Studio report</a><span> / </span><a href="../../pilot/">Marathi pilot</a><a class="compare" href="../">Compare finishes ↗</a></div>
+<header><div><small>Cell 04 &nbsp; / &nbsp; Finish study 02</small><h1>VMC 850</h1></div>
+<nav><button data-view="0">Overview</button><button data-view="1">Chamber</button><button data-view="2">Console</button><button data-view="3">Exploded</button></nav></header>
+<div id="viewport"><div id="info">01 / ENCLOSURE</div><div id="status" role="status">Loading 3D viewer… <a href="../">View the renders</a></div></div>
+<section>
+<label>Door opening <output></output><input type="range" min="0" max="100" value="0" id="doors"></label>
+<label>Assembly separation <output></output><input type="range" min="0" max="100" value="0" id="split"></label>
+<label>Table position <output></output><input type="range" min="-100" max="100" value="0" id="table"></label>
+<button id="reset">Reset view</button>
+</section>
+<footer><span>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan</span><span>Illustrative model &nbsp; / &nbsp; Workshop lighting</span><button id="maps" aria-pressed="true">Surface maps on</button></footer>
+</main>
+<script type="module">
+import * as T from 'three'
+import {GLTFLoader} from 'gltf'
+import {OrbitControls} from 'orbit'
+import {HDRLoader} from 'hdr'
+const $=id=>document.getElementById(id),v=$('viewport'),status=$('status'),sliders=[...document.querySelectorAll('input')],views=[...document.querySelectorAll('[data-view]')]
+try{
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));v.append(renderer.domElement)
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.015,75),ctrl=new OrbitControls(cam,renderer.domElement)
+ctrl.minDistance=.27;ctrl.maxDistance=16
+let received=0
+const total=23088970
+const get=async file=>{
+ const res=await fetch(file)
+ if(!res.ok)throw Error(file+' '+res.status)
+ if(!res.body)return res.arrayBuffer()
+ const reader=res.body.getReader(),chunks=[]
+ while(true){
+  const {done,value}=await reader.read()
+  if(done)break
+  chunks.push(value);received+=value.byteLength
+  status.textContent='Loading 3D assets · '+Math.min(100,Math.round(100*received/total))+'%'
+ }
+ return new Blob(chunks).arrayBuffer()
+}
+const [hdrData,modelData]=await Promise.all([get('workshop.hdr'),get('Machine.glb')])
+status.textContent='Preparing the model…'
+const hd=new HDRLoader().parse(hdrData)
+const env=new T.DataTexture(hd.data,hd.width,hd.height,T.RGBAFormat,hd.type)
+env.colorSpace=T.LinearSRGBColorSpace;env.flipY=true;env.minFilter=env.magFilter=T.LinearFilter;env.mapping=T.EquirectangularReflectionMapping;env.needsUpdate=true
+scene.environment=env;scene.environmentIntensity=1.13;scene.environmentRotation.y=1.28
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+const l=new T.DirectionalLight(0xfff1df,1.27);l.position.set(-3,6,4);scene.add(l);l.castShadow=true
+l.shadow.mapSize.set(2048,2048)
+Object.assign(l.shadow.camera,{left:-3.5,right:3.5,top:4,bottom:-2.2,near:.5,far:16})
+l.shadow.camera.updateProjectionMatrix();l.shadow.normalBias=.002;l.shadow.bias=-.00012
+const light=new T.DirectionalLight(0xc9ebff,.77);light.position.set(4,2,-4);scene.add(light)
+const inner=new T.PointLight(0xe1edff,.92,1.64);inner.position.set(.37,1.81,-.21);scene.add(inner)
+const floor=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.14}))
+floor.rotation.x=-Math.PI/2;floor.position.y=.007;floor.receiveShadow=true;scene.add(floor)
+const fill=new T.DirectionalLight(0xe3edff,.68);fill.position.set(.1,1,4);scene.add(fill)
+scene.add(new T.HemisphereLight(0xf2f8ff,0x999790,.44))
+const core=new T.PointLight(0xfff5e7,.38,1.31);core.position.set(-.31,1.44,-.27);scene.add(core)
+const grid=new T.GridHelper(16,32,0x597480,0x597480);grid.material.transparent=true;grid.material.opacity=.28;scene.add(grid)
+const shade=new T.Mesh(new T.PlaneGeometry(4.62,3.79),new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;void main(){vec2 a=max(abs(p-.5)-vec2(.245,.221),0.);gl_FragColor=vec4(.01,.022,.027,.74*(1.-smoothstep(0.,.24,length(a))));}'}))
+shade.rotation.x=-Math.PI/2;shade.position.set(0,.01,-.89);scene.add(shade)
+const joints={},rest={}
+const gltf=await new GLTFLoader().parseAsync(modelData,'')
+scene.add(gltf.scene)
+const patched=new Set(),finishes=new Map()
+
+let diffuse
+gltf.scene.traverse(o=>{if(o.material?.userData.surface && o.material.map)diffuse=o.material.map})
+gltf.scene.traverse(o=>{
+ if(o.userData.joint){joints[o.userData.joint]=o;rest[o.userData.joint]=o.position.clone()}
+ if(!o.isMesh)return
+ const m=o.material
+ o.castShadow=m.name!=='Inspection glass';o.receiveShadow=true
+ if(m.userData.surface&&!finishes.has(m)){
+  const d=m.userData
+  m.roughness=d.base_rough;m.metalness=d.base_metal;m.color.fromArray(d.tint)
+  m.map=diffuse;m.metalnessMap=null
+  for(let tex of [m.map,m.normalMap,m.roughnessMap])if(tex)tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+  m.customProgramCacheKey=()=>'workshop-'+d.surface
+  m.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+    #ifdef USE_MAP
+    vec3 texel=texture2D(map,vMapUv).rgb;
+    diffuseColor.rgb*=clamp(mix(vec3(1.),vec3(dot(texel,vec3(.9,1.4,.76))),.38),.62,1.25);
+    #endif
+   `).replace('#include <roughnessmap_fragment>',`
+    float roughnessFactor=roughness;
+    #ifdef USE_ROUGHNESSMAP
+    float r=texture2D(roughnessMap,vRoughnessMapUv).g;
+    roughnessFactor=clamp(roughness+.41*(r-.65),.085,.95);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.23,.22),.14*smoothstep(.85,.98,r));
+    #endif
+   `)
+  }
+  finishes.set(m,{map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap})
+ }
+ if(m.name==='Inspection glass')m.depthWrite=false
+ if(m.name.startsWith('Print  /  ')&&!patched.has(m)){
+  patched.add(m)
+  if(m.name.endsWith('Screen')){m.emissiveMap=m.map;m.emissive.setRGB(.84,.84,.84)}
+  const base=m.name.endsWith('Collar')?'vec3(.94,.52,.018)':m.name.endsWith('Panel')?'vec3(.53,.59,.60)':'vec3(.01,.02,.025)'
+  m.customProgramCacheKey=()=>m.name
+  m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','vec4 ink=texture2D(map,vMapUv); diffuseColor=vec4(mix('+base+',ink.rgb,ink.a),1.0);')}
+ }
+})
+let req=0
+$('maps').onclick=()=>{
+ const on=$('maps').getAttribute('aria-pressed')!=='true'
+ for(const [mat,textures] of finishes){
+  for(const k in textures)mat[k]=on?textures[k]:null
+  mat.needsUpdate=true
+ }
+ $('maps').textContent='Surface maps '+(on?'on':'off')
+ $('maps').setAttribute('aria-pressed',on);draw()
+}
+function draw(){if(!req)req=requestAnimationFrame(()=>{req=0;renderer.render(scene,cam)})}
+function resize(){cam.aspect=v.clientWidth/v.clientHeight;cam.updateProjectionMatrix();renderer.setSize(v.clientWidth,v.clientHeight);draw()}
+new ResizeObserver(resize).observe(v);ctrl.addEventListener('change',draw)
+function offset(n,x,y,z){joints[n].position.copy(rest[n]).add(new T.Vector3(x,y,z))}
+function pose(){
+ const [d,e,t]=sliders.map(i=>Number(i.value)/100)
+ for(const i of sliders)i.previousElementSibling.textContent=i.value+'%'
+ const ease=(v,a,b)=>T.MathUtils.smoothstep(v,a,b)
+ for(const [n,k] of [['Door L',-1],['Door R',1]])offset(n,k*(d*.61+.924*ease(e,.26,.76)),0,.66*ease(e,0,.28))
+ offset('Pendant swing',.92*ease(e,0,.46),0,.42*e)
+ const travel=.90*ease(e,.60,1);offset('Z head',0,e*.55,0);offset('Y carriage',0,0,travel);offset('X table',t*.18,0,0)
+ offset('Front covers',0,0,travel)
+ for(let i=1;i<=3;i++)offset('Chip drawer '+i,0,0,.61*e)
+ draw()
+}
+const presets=[
+ [[3.24,2.83,4.90],[0,1.32,-.61],0,0,'01 / ENCLOSURE'],
+ [[.26,1.64,1.38],[0,1.33,-.62],100,0,'02 / SPINDLE + TABLE'],
+ [[1.34,1.74,2.69],[1.02,1.52,.32],0,0,'03 / OPERATOR CONSOLE'],
+ [[2.87,3.26,5.92],[.3,1.45,-.49],0,100,'04 / ASSEMBLY']
+]
+function select(i){
+ const [p,t,d,e,label]=presets[i];cam.position.set(...p);ctrl.target.set(...t)
+ const factor=Math.max(1,1.16/cam.aspect)
+ cam.position.sub(ctrl.target).multiplyScalar(factor).add(ctrl.target)
+ ctrl.update();$('info').textContent=label;sliders[0].value=d;sliders[1].value=e;sliders[2].value=0;pose()
+ views.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+}
+views.forEach((b,i)=>b.onclick=()=>select(i))
+$('reset').onclick=()=>select(0)
+for(const i of sliders)i.oninput=()=>{if(i.id==='doors')$('split').value=0;if(i.id==='split')$('doors').value=0;pose()}
+resize();select(0);status.textContent='';v.dataset.ready='yes'
+}catch(e){status.innerHTML='3D view unavailable. Check your connection and WebGL 2 support. <a href="../">Compare renders ↗</a>';console.error(e)}
+</script></body></html>

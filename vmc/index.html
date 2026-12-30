@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VMC 850 • Finish comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d191e;color:#f1f4f4;font:16px/1.45 'Segoe UI',sans-serif}
+main{max-width:1370px;margin:auto;padding:22px 3%}
+header,nav,footer,.controls,.tags{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap}nav{justify-content:flex-start;gap:6px}h1{margin:1px 0 9px;letter-spacing:-1px;font-size:clamp(25px,3.5vw,34px);line-height:1.2}small{color:#ffbf72;font:600 13px Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px}
+button,a{appearance:none;border-radius:5px;background:#20353f;color:#f4f8f9;border:1px solid #425e69;font:600 14px 'Segoe UI',sans-serif;text-decoration:none;padding:10px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#ffbd68;border-color:#ffbd68;color:#0d191e}button:hover,a:hover{border-color:#ffbd68}
+a:focus-visible,button:focus-visible,#stage:focus-within{outline:2px solid #ffbd68;outline-offset:3px}
+.controls{margin:14px 0}
+#stage{overflow:hidden;position:relative;aspect-ratio:1.6;max-height:72vh;margin:auto;--split:50%;border-radius:6px}
+img,.frame,#line,input{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+img{transform-origin:50% 50%}
+#first{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+input{opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+#line{width:2px;left:var(--split);background:white;pointer-events:none}
+#line:after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#10232c;border:2px solid #ffffff;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;font-size:22px}
+.tags{position:absolute;inset:10px 12px auto;pointer-events:none}
+b{font:600 13px Consolas,monospace;background:#0c1b24ef;padding:8px 12px;border-radius:4px;text-transform:uppercase;letter-spacing:1px}
+b+b{color:#ffc374}footer{margin-top:16px;color:#b8c8ce;font-size:14px}
+p{margin:8px 0}
+@media(max-width:730px){button,a{font-size:12px;padding:8px}b{font-size:10px;padding:5px 7px}#line:after{width:26px;height:26px}main{padding:12px}p{font-size:14px}}
+</style><meta name="description" content="Drag the divider across five matching VMC 850 renders to compare the enclosure, spindle, console, and exploded assembly."><style>.back{display:flex;align-items:center;gap:12px;padding:0 0 14px;font-size:14px;color:#758f98}.back a{font:600 14px "Segoe UI",sans-serif;color:#c6d9de;background:none;border:none;padding:6px 0;text-decoration:none}.back a:hover{text-decoration:underline}.back .compare{margin-left:auto;color:#ffc477}@media(max-width:560px){.back,.back a{font-size:12px;gap:7px}}</style></head><body><main><div class="back"><a href="../">← Studio report</a><span> / </span><a href="../pilot/">Marathi pilot</a></div>
+<header><div><small>Cell 04 &nbsp; / &nbsp; VMC 850</small><h1>Surface and geometry comparison</h1></div><a href="viewer/">Open 3D viewer ↗</a></header>
+<div class="controls"><nav aria-label="Views"></nav><button id="zoom" aria-pressed="false">2× detail</button></div>
+<div id="stage"><div class="frame"><img alt="Revised render" id="after"></div><div class="frame" id="first"><img alt="Original render" id="before"></div>
+<div class="tags"><b>01 &nbsp; Original</b><b>02 &nbsp; Revised</b></div><div id="line"></div><input type="range" id="slide" value="50" step="0.1" aria-label="Show more of the original render"></div>
+<footer><div>Drag the divider or use the arrow keys. The same camera shows changes in geometry, materials and lighting.</div><a id="full" target="_blank">Full resolution ↗</a></footer>
+<p id="copy" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),list=[
+['Hero','Exterior','Look at the drawer edges, cabinet seams, door reflections and the contact between the base and floor.'],
+['Open','Chamber','The slimmer front edges and revised way covers leave a clearer view of the worktable.'],
+['Detail','Spindle','The fluted end mill and four recesses in the stock are modeled. Compare the machined steel against the vise casting.'],
+['Control','Console','Look at the keycaps, folded panel edges, glare on the display and surface texture on the console.'],
+['Exploded','Exploded','This view separates major assemblies for inspection. The paths are illustrative.']]
+const buttons=list.map(([file,label,note],i)=>{
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);document.querySelector('nav').append(b);return b})
+let requestNo=0
+function select(i){
+ const [file,label,note]=list[i]
+ const base='renders/'+file+'.webp',prior='renders/original/'+file+'.webp'
+ const id=++requestNo
+ $('stage').setAttribute('aria-busy','true')
+ $('copy').textContent='Loading both views…'
+ Promise.all([base,prior].map(async src=>{const img=new Image();img.src=src;await img.decode()})).then(()=>{
+  if(id!==requestNo)return
+  $('after').src=$('full').href=base;$('before').src=prior
+  $('stage').style.aspectRatio=i===4?'16/9':'1.6'
+  $('copy').textContent=note;$('stage').setAttribute('aria-busy','false')
+ }).catch(()=>{if(id===requestNo){$('copy').textContent='Could not load the renders. Select a view to retry.';$('stage').setAttribute('aria-busy','false')}})
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('slide').value=50;split()
+}
+function split(){$('stage').style.setProperty('--split',$('slide').value+'%')}
+$('slide').oninput=split
+$('zoom').onclick=()=>{
+ const zoom=$('zoom').getAttribute('aria-pressed')!=='true';$('zoom').setAttribute('aria-pressed',zoom)
+ for(const img of document.images)img.style.transform=zoom?'scale(2)':'none'
+}
+select(0)
+</script></body></html>
