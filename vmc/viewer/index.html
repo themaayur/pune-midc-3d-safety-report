@@ -19,9 +19,10 @@ footer{font-size:13px;color:#b1c5cc}
 @media(max-width:700px){h1{font-size:24px}nav{gap:5px}button{padding:9px;font-size:12px}header,section,footer{padding:14px}#viewport{min-height:46dvh}label{min-width:130px}small{font-size:10px}}
 #info{background:#0c1b24df;border-left:3px solid #ffb557;border-radius:2px;padding:7px 10px;font-size:11px}
 </style>
-<script type="importmap">{"imports":{"three-core":"../lib/three.core.js","three":"../lib/three.module.js","orbit":"../lib/OrbitControls.js","hdr":"../lib/HDRLoader.js","gltf":"../lib/GLTFLoader.js","utils":"../lib/BufferGeometryUtils.js"}}</script><style>.back{display:flex;align-items:center;gap:12px;padding:0 0 14px;font-size:14px;color:#758f98}.back a{font:600 14px "Segoe UI",sans-serif;color:#c6d9de;background:none;border:none;padding:6px 0;text-decoration:none}.back a:hover{text-decoration:underline}.back .compare{margin-left:auto;color:#ffc477}@media(max-width:560px){.back,.back a{font-size:12px;gap:7px}}</style><style>.back{padding:10px 4% 0}#viewport:not([data-ready]){background:linear-gradient(#0d191e66,#0d191e77),url(../preview.webp) center/cover}#status:not(:empty){background:#0d191eef;padding:10px 14px;border-radius:5px;line-height:1.6;max-width:92%;pointer-events:auto}#status a{color:#ffbc64;background:none;border:none;padding:0}.back{flex-wrap:wrap}</style><meta name="description" content="Explore the illustrative VMC 850 in 3D. Slide the doors, move the table, and separate the machine assemblies."></head>
+<script type="importmap">{"imports":{"three-core":"../lib/three.core.js","three":"../lib/three.module.js","orbit":"../lib/OrbitControls.js","hdr":"../lib/HDRLoader.js","gltf":"../lib/GLTFLoader.js","utils":"../lib/BufferGeometryUtils.js"}}</script><style>.back{display:flex;align-items:center;gap:12px;padding:0 0 14px;font-size:14px;color:#758f98}.back a{font:600 14px "Segoe UI",sans-serif;color:#c6d9de;background:none;border:none;padding:6px 0;text-decoration:none}.back a:hover{text-decoration:underline}.back .compare{margin-left:auto;color:#ffc477}@media(max-width:560px){.back,.back a{font-size:12px;gap:7px}}</style><style>.back{padding:10px 4% 0}#viewport:not([data-ready]){background:linear-gradient(#0d191e66,#0d191e77),url(../preview.webp) center/cover}#status:not(:empty){background:#0d191eef;padding:10px 14px;border-radius:5px;line-height:1.6;max-width:92%;pointer-events:auto}#status a{color:#ffbc64;background:none;border:none;padding:0}.back{flex-wrap:wrap}.models{display:flex;gap:8px;align-items:center;flex-wrap:wrap}</style><meta name="description" content="Explore the illustrative VMC 850 in 3D. Slide the doors, move the table, and separate the machine assemblies."></head>
 <body><main><div class="back"><a href="../../">← Studio overview</a><span> / </span><a href="../../pilot/">Marathi pilot</a><a class="compare" href="../">Compare finishes ↗</a></div>
-<header><div><small>Cell 04 &nbsp; / &nbsp; Finish study 02</small><h1>VMC 850</h1></div>
+<header><div><small id="model-sub">Cell 04 &nbsp; / &nbsp; Finish study 02</small><h1>VMC 850</h1></div>
+<div class="models" aria-label="Model selector"><button data-model="orig" aria-pressed="true">Cell 04</button><button data-model="r09" aria-pressed="false">Jyoti VMC 850 (R09)</button></div>
 <nav><button data-view="0">Overview</button><button data-view="1">Chamber</button><button data-view="2">Console</button><button data-view="3">Exploded</button></nav></header>
 <div id="viewport"><div id="info">01 / ENCLOSURE</div><div id="status" role="status">Loading 3D viewer… <a href="../">View the renders</a></div></div>
 <section>
@@ -37,29 +38,36 @@ import * as T from 'three'
 import {GLTFLoader} from 'gltf'
 import {OrbitControls} from 'orbit'
 import {HDRLoader} from 'hdr'
-const $=id=>document.getElementById(id),v=$('viewport'),status=$('status'),sliders=[...document.querySelectorAll('input')],views=[...document.querySelectorAll('[data-view]')]
+const $=id=>document.getElementById(id),v=$('viewport'),status=$('status'),sliders=[...document.querySelectorAll('input')],views=[...document.querySelectorAll('[data-view]')],modelBtns=[...document.querySelectorAll('[data-model]')]
+const MODELS={
+ orig:{file:'Machine.glb',size:16430040,sub:'Cell 04 \u00a0 / \u00a0 Finish study 02'},
+ r09:{file:'R09_Machine.glb',size:28970000,sub:'Jyoti VMC 850 \u00a0 / \u00a0 Revision R09'}
+}
+let activeModel=new URLSearchParams(location.search).get('model')==='r09'?'r09':'orig'
 try{
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));v.append(renderer.domElement)
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.015,75),ctrl=new OrbitControls(cam,renderer.domElement)
 ctrl.minDistance=.27;ctrl.maxDistance=16
-let received=0
-const total=23088970
-const get=async file=>{
+const cache=new Map()
+const get=async(file,expectedBytes)=>{
+ if(cache.has(file))return cache.get(file)
  const res=await fetch(file)
  if(!res.ok)throw Error(file+' '+res.status)
- if(!res.body)return res.arrayBuffer()
- const reader=res.body.getReader(),chunks=[]
+ if(!res.body){const b=await res.arrayBuffer();cache.set(file,b);return b}
+ const total=Number(res.headers.get('content-length'))||expectedBytes
+ const reader=res.body.getReader(),chunks=[];let received=0
  while(true){
   const {done,value}=await reader.read()
   if(done)break
   chunks.push(value);received+=value.byteLength
-  status.textContent='Loading 3D assets · '+Math.min(100,Math.round(100*received/total))+'%'
+  status.textContent='Loading '+file+' · '+Math.min(100,Math.round(100*received/total))+'%'
  }
- return new Blob(chunks).arrayBuffer()
+ const b=await new Blob(chunks).arrayBuffer()
+ cache.set(file,b);return b
 }
-const [hdrData,modelData]=await Promise.all([get('workshop.hdr'),get('Machine.glb')])
-status.textContent='Preparing the model…'
+const hdrData=await get('workshop.hdr',6658930)
+status.textContent='Preparing environment…'
 const hd=new HDRLoader().parse(hdrData)
 const env=new T.DataTexture(hd.data,hd.width,hd.height,T.RGBAFormat,hd.type)
 env.colorSpace=T.LinearSRGBColorSpace;env.flipY=true;env.minFilter=env.magFilter=T.LinearFilter;env.mapping=T.EquirectangularReflectionMapping;env.needsUpdate=true
@@ -80,19 +88,31 @@ const core=new T.PointLight(0xfff5e7,.38,1.31);core.position.set(-.31,1.44,-.27)
 const grid=new T.GridHelper(16,32,0x597480,0x597480);grid.material.transparent=true;grid.material.opacity=.28;scene.add(grid)
 const shade=new T.Mesh(new T.PlaneGeometry(4.62,3.79),new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;void main(){vec2 a=max(abs(p-.5)-vec2(.245,.221),0.);gl_FragColor=vec4(.01,.022,.027,.74*(1.-smoothstep(0.,.24,length(a))));}'}))
 shade.rotation.x=-Math.PI/2;shade.position.set(0,.01,-.89);scene.add(shade)
-const joints={},rest={}
-const gltf=await new GLTFLoader().parseAsync(modelData,'')
-scene.add(gltf.scene)
+let joints={},rest={},currentRoot=null,currentView=0
 const patched=new Set(),finishes=new Map()
-
-let diffuse
-gltf.scene.traverse(o=>{if(o.material?.userData.surface && o.material.map)diffuse=o.material.map})
-gltf.scene.traverse(o=>{
- if(o.userData.joint){joints[o.userData.joint]=o;rest[o.userData.joint]=o.position.clone()}
- if(!o.isMesh)return
- const m=o.material
- o.castShadow=m.name!=='Inspection glass';o.receiveShadow=true
- if(m.userData.surface&&!finishes.has(m)){
+async function loadModel(key){
+ activeModel=key
+ modelBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===key))
+ const cfg=MODELS[key]
+ $('model-sub').textContent=cfg.sub
+ status.textContent='Loading '+cfg.file+'…'
+ const modelData=await get(cfg.file,cfg.size)
+ status.textContent='Preparing '+cfg.file+'…'
+ const gltf=await new GLTFLoader().parseAsync(modelData,'')
+ if(currentRoot)scene.remove(currentRoot)
+ currentRoot=gltf.scene
+ joints={};rest={};patched.clear();finishes.clear()
+ scene.add(currentRoot)
+ let diffuse
+ currentRoot.traverse(o=>{if(o.material?.userData.surface && o.material.map)diffuse=o.material.map})
+ const mapsOn=$('maps').getAttribute('aria-pressed')==='true'
+ currentRoot.traverse(o=>{
+  if(o.userData.joint){joints[o.userData.joint]=o;rest[o.userData.joint]=o.position.clone()}
+  if(!o.isMesh)return
+  const m=o.material
+  const isGlass=m.name==='Inspection glass'||m.name==='Mat_Safety_Glass'
+  o.castShadow=!isGlass;o.receiveShadow=true
+  if(m.userData.surface&&!finishes.has(m)){
   const d=m.userData
   m.roughness=d.base_rough;m.metalness=d.base_metal;m.color.fromArray(d.tint)
   m.map=diffuse;m.metalnessMap=null
@@ -115,15 +135,23 @@ gltf.scene.traverse(o=>{
   }
   finishes.set(m,{map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap})
  }
- if(m.name==='Inspection glass')m.depthWrite=false
- if(m.name.startsWith('Print  /  ')&&!patched.has(m)){
-  patched.add(m)
-  if(m.name.endsWith('Screen')){m.emissiveMap=m.map;m.emissive.setRGB(.84,.84,.84)}
-  const base=m.name.endsWith('Collar')?'vec3(.94,.52,.018)':m.name.endsWith('Panel')?'vec3(.53,.59,.60)':'vec3(.01,.02,.025)'
-  m.customProgramCacheKey=()=>m.name
-  m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','vec4 ink=texture2D(map,vMapUv); diffuseColor=vec4(mix('+base+',ink.rgb,ink.a),1.0);')}
- }
-})
+  if(isGlass)m.depthWrite=false
+  if(!m.userData.surface&&!finishes.has(m)&&(m.map||m.normalMap||m.roughnessMap||m.metalnessMap)){
+   const tex={map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap,metalnessMap:m.metalnessMap}
+   finishes.set(m,tex)
+   if(!mapsOn){for(const k in tex)m[k]=null;m.needsUpdate=true}
+  }
+  if(m.name.startsWith('Print  /  ')&&!patched.has(m)){
+   patched.add(m)
+   if(m.name.endsWith('Screen')){m.emissiveMap=m.map;m.emissive.setRGB(.84,.84,.84)}
+   const base=m.name.endsWith('Collar')?'vec3(.94,.52,.018)':m.name.endsWith('Panel')?'vec3(.53,.59,.60)':'vec3(.01,.02,.025)'
+   m.customProgramCacheKey=()=>m.name
+   m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','vec4 ink=texture2D(map,vMapUv); diffuseColor=vec4(mix('+base+',ink.rgb,ink.a),1.0);')}
+  }
+ })
+ status.textContent='';v.dataset.ready='yes'
+ select(currentView)
+}
 let req=0
 $('maps').onclick=()=>{
  const on=$('maps').getAttribute('aria-pressed')!=='true'
@@ -137,7 +165,7 @@ $('maps').onclick=()=>{
 function draw(){if(!req)req=requestAnimationFrame(()=>{req=0;renderer.render(scene,cam)})}
 function resize(){cam.aspect=v.clientWidth/v.clientHeight;cam.updateProjectionMatrix();renderer.setSize(v.clientWidth,v.clientHeight);draw()}
 new ResizeObserver(resize).observe(v);ctrl.addEventListener('change',draw)
-function offset(n,x,y,z){joints[n].position.copy(rest[n]).add(new T.Vector3(x,y,z))}
+function offset(n,x,y,z){if(joints[n]&&rest[n])joints[n].position.copy(rest[n]).add(new T.Vector3(x,y,z))}
 function pose(){
  const [d,e,t]=sliders.map(i=>Number(i.value)/100)
  for(const i of sliders)i.previousElementSibling.textContent=i.value+'%'
@@ -156,6 +184,7 @@ const presets=[
  [[2.87,3.26,5.92],[.3,1.45,-.49],0,100,'04 / ASSEMBLY']
 ]
 function select(i){
+ currentView=i
  const [p,t,d,e,label]=presets[i];cam.position.set(...p);ctrl.target.set(...t)
  const factor=Math.max(1,1.16/cam.aspect)
  cam.position.sub(ctrl.target).multiplyScalar(factor).add(ctrl.target)
@@ -163,8 +192,9 @@ function select(i){
  views.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
 }
 views.forEach((b,i)=>b.onclick=()=>select(i))
+modelBtns.forEach(b=>b.onclick=()=>{if(b.dataset.model!==activeModel)loadModel(b.dataset.model)})
 $('reset').onclick=()=>select(0)
 for(const i of sliders)i.oninput=()=>{if(i.id==='doors')$('split').value=0;if(i.id==='split')$('doors').value=0;pose()}
-resize();select(0);status.textContent='';v.dataset.ready='yes'
+resize();await loadModel(activeModel)
 }catch(e){status.innerHTML='3D view unavailable. Check your connection and WebGL 2 support. <a href="../">Compare renders ↗</a>';console.error(e)}
 </script></body></html>
