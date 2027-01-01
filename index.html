@@ -1,101 +1,16 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An independent 3D studio developing industrial safety training for Pune-area factories. See the VMC 850 study and Marathi pilot.">
-  <title>Studio overview | Pune MIDC industrial training</title>
-  <link rel="stylesheet" href="assets/css/studio.css">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">Studio overview</a>
-      <nav aria-label="Main navigation">
-        <a href="#sec-gallery">Work</a>
-        <a href="#sec-workflow">Workflow</a>
-        <a href="#pilot">Factory pilot</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap" id="main">
-    <section class="intro" aria-labelledby="intro-title">
-      <p class="eyebrow">Pune MIDC · First studio project</p>
-      <h1 id="intro-title">3D training for the shop floor</h1>
-      <p>We’re building an independent 3D studio. Our first project helps factories explain machine safety and operation during induction, refresher training and production line changes.</p>
-      <a class="button primary" href="pilot/#demo">Watch the Marathi demo</a>
-    </section>
-
-    <section class="work" id="sec-gallery" aria-labelledby="vmc-title">
-      <div class="work-card">
-        <img class="machine" src="vmc/renders/Hero-sm.webp" width="1280" height="720" alt="VMC 850 machining center with a side control panel and twin sliding doors">
-        <div class="work-copy">
-          <p class="eyebrow">Machine study · R12</p>
-          <h2 id="vmc-title">VMC 850</h2>
-          <p>Open the chamber, move the table or separate the assemblies in 3D. Switch on the workshop to see the machine alongside tool storage, floor markings and handling equipment.</p>
-          <div class="actions">
-            <a class="button primary" href="vmc/viewer/">Open 3D viewer</a>
-            <a class="button secondary" href="vmc/">Workshop gallery</a>
-          </div>
-          <p class="fine">Illustrative machine model. The viewer loads 61 MB initially. The optional workshop adds 44 MB.</p>
-        </div>
-      </div>
-      <section class="render-review" id="render-test" aria-labelledby="render-title">
-        <div class="review-copy">
-          <h2 id="render-title">Inside the workshop</h2>
-          <p>Look closely at the folded drawer pulls, rolled drum seams and ribbed rubber mat. The worn floor markings and wheel tracks follow the routes around the machine.</p>
-          <dl class="render-specs">
-            <div><dt>Machine</dt><dd>714 parts and flexible paths</dd></div>
-            <div><dt>Shop floor</dt><dd>10 reusable assemblies</dd></div>
-            <div><dt>Gallery</dt><dd>Six 3840 × 2160 stills · Blender Cycles</dd></div>
-          </dl>
-        </div>
-        <figure class="review-image">
-          <a href="vmc/renders/Bay.webp"><img src="vmc/renders/Bay-sm.webp" width="1280" height="720" loading="lazy" alt="The VMC 850 in the R12 workshop, with a tool cart and coolant drums"></a>
-          <figcaption><a href="vmc/renders/Bay.webp">Open the full 4K workshop view</a></figcaption>
-        </figure>
-      </section>
-    </section>
-
-    <section class="section" id="sec-workflow" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">Production workflow</h2>
-      <ol class="steps">
-        <li>
-          <h3>Gather machine references</h3>
-          <p>Collect photos, video, make and model. Use available manuals to confirm visible details and ask the factory team to verify the lesson.</p>
-        </li>
-        <li>
-          <h3>Build parts in Forma and Blender</h3>
-          <p>Use Forma for repeatable shapes. Import them via GLB and keep each control, display and faceplate as a separately editable mesh in Blender.</p>
-        </li>
-        <li>
-          <h3>Animate and render in Blender</h3>
-          <p>Set pivots, check moving parts for intersections and tune PBR maps under workshop lighting. Render in Cycles on the GPU at 30 fps. A 10-second clip takes 300 frames, so preserve the timing in seconds when moving an older shot to 30 fps.</p>
-        </li>
-        <li>
-          <h3>Finish the lesson</h3>
-          <p>Add Marathi narration, captions and on-screen markers. Use FFmpeg to assemble the export. The short demo is ready to show, and a reusable finishing workflow is next.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section pilot" id="pilot" aria-labelledby="pilot-title">
-      <div>
-        <h2 id="pilot-title">The first factory pilot</h2>
-        <p>Pick one CNC, VMC or press at a Pune-area factory. Make a short Marathi lesson around one question the supervisor wants workers to answer. Have the factory safety lead review it before use.</p>
-        <p>Use the trial to measure worker understanding and production time before quoting a larger rollout.</p>
-      </div>
-      <div class="actions">
-        <a class="button primary" href="pilot/">Explore the pilot</a>
-        <a class="button secondary" href="pilot/factory-pilot.pdf">Read the one-page proposal</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap site-footer">
-    <a href="report-archive.html">Original Antigravity research report</a>
-  </footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyoti VMC 850 &middot; Overview</title>
+<link rel="stylesheet" href="vmc/feature.css"></head>
+<body><div class="bar"><a class="brand" href="./">VMC 850</a><nav><a href="./" aria-current="page">Overview</a><a href="vmc/">Gallery</a><a href="vmc/viewer/">3D Viewer</a></nav></div><main><section class="hero">
+<div><small>Jyoti &nbsp; / &nbsp; R12</small><h1>VMC 850</h1>
+<p>Vertical machining centre</p>
+<div class="links"><a class="primary" href="vmc/viewer/">Open 3D viewer &nearr;</a><a href="#videos">4K videos</a><a href="vmc/">Gallery</a></div></div>
+<img src="vmc/renders/Hero.webp" alt="Jyoti VMC 850 in the workshop"></section>
+<div class="facts"><span><b>714</b> machine objects</span><span><b>6</b> workshop stills</span><span><b>2</b> 4K videos</span></div><section id="videos"><h2>4K videos</h2><div class="grid">
+<article><video controls playsinline preload="metadata" loop poster="vmc/video/orbit.webp" src="vmc/video/orbit.mp4" aria-label="360&deg; orbit"></video>
+<div class="caption"><h3>360&deg; orbit</h3><a href="vmc/video/orbit.mp4" download>Download MP4 &darr;</a></div>
+<p>3840 &times; 2160 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; 0:08</p></article>
+<article><video controls playsinline preload="metadata"  poster="vmc/video/motion.webp" src="vmc/video/motion.mp4" aria-label="Machine motion"></video>
+<div class="caption"><h3>Machine motion</h3><a href="vmc/video/motion.mp4" download>Download MP4 &darr;</a></div>
+<p>3840 &times; 2160 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; 0:06</p></article></div></section></main></body></html>

@@ -1,26 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R12 / VMC 850 • Machine study</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d191e;color:#f6f6f2;font:15px "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#0b0d10;color:#f6f6f2;font:15px "Segoe UI",Arial,sans-serif}
 main{display:flex;flex-direction:column;max-width:1640px;min-height:100dvh;margin:auto}
 header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 header,footer,section{padding:18px 4%}
 h1{font-size:29px;margin:0;letter-spacing:-1px}small{font:600 12px Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px;color:#ffb557}
-p{margin:6px 0;color:#b9c8cc}b{color:#ffb557}
-button{appearance:none;cursor:pointer;color:#f6f6f2;background:#1b3039;padding:11px 15px;border:1px solid #3c5058;border-radius:5px;font:600 14px "Segoe UI",sans-serif}
-button:hover{border-color:#ffb557}button[aria-pressed=true]{background:#ffb557;border-color:#ffb557;color:#0d191e}
-#viewport{position:relative;flex:auto;overflow:hidden;min-height:430px;background:radial-gradient(ellipse at 42% 49%,#516875 0%,#263942 60%,#1c2b33 100%);border-block:1px solid #334852}
+p{margin:6px 0;color:#adb3bd}b{color:#ffb557}
+button{appearance:none;cursor:pointer;color:#f6f6f2;background:#191d23;padding:11px 15px;border:1px solid #343940;border-radius:5px;font:600 14px "Segoe UI",sans-serif}
+button:hover{border-color:#ffb557}button[aria-pressed=true]{background:#ffb557;border-color:#ffb557;color:#0b0d10}
+#viewport{position:relative;flex:auto;overflow:hidden;min-height:430px;background:radial-gradient(ellipse at 42% 49%,#535961 0%,#272b31 60%,#191c21 100%);border-block:1px solid #30343b}
 canvas{display:block;position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}
 #info,#status{position:absolute;pointer-events:none;z-index:2;left:4%;top:20px;font:13px Consolas,monospace;color:#e5f0f3;letter-spacing:1px}#status{top:auto;bottom:18px;letter-spacing:0}
-section{background:#14262e;gap:22px}
+section{background:#12151a;gap:22px}
 label{flex:1;min-width:160px;font-weight:600;font-size:14px}output{float:right;color:#ffc478;font:14px Consolas,monospace}
 input{width:100%;accent-color:#ffb557;cursor:pointer;display:block;margin:12px 0 0}
-footer{font-size:13px;color:#b1c5cc}
+footer{font-size:13px;color:#adb3bd}
 @media(max-width:700px){h1{font-size:24px}nav{gap:5px}button{padding:9px;font-size:12px}header,section,footer{padding:14px}#viewport{min-height:46dvh}label{min-width:130px}small{font-size:10px}}
-#info{background:#0c1b24df;border-left:3px solid #ffb557;border-radius:2px;padding:7px 10px;font-size:11px}
+#info{background:#12151adf;border-left:3px solid #ffb557;border-radius:2px;padding:7px 10px;font-size:11px}
 </style>
-<script type="importmap">{"imports":{"three-core":"../lib/three.core.js","three":"../lib/three.module.js","orbit":"../lib/OrbitControls.js","hdr":"../lib/HDRLoader.js","gltf":"../lib/GLTFLoader.js","utils":"../lib/BufferGeometryUtils.js"}}</script><style>.back{display:flex;align-items:center;gap:12px;padding:0 0 14px;font-size:14px;color:#758f98}.back a{font:600 14px "Segoe UI",sans-serif;color:#c6d9de;background:none;border:none;padding:6px 0;text-decoration:none}.back a:hover{text-decoration:underline}.back .compare{margin-left:auto;color:#ffc477}@media(max-width:560px){.back,.back a{font-size:12px;gap:7px}}</style><style>.back{padding:10px 4% 0}#viewport:not([data-ready]){background:linear-gradient(#0d191e66,#0d191e77),url(../renders/Hero-sm.webp) center/cover}#status:not(:empty){background:#0d191eef;padding:10px 14px;border-radius:5px;line-height:1.6;max-width:92%;pointer-events:auto}#status a{color:#ffbc64;background:none;border:none;padding:0}.back{flex-wrap:wrap}.models{display:flex;gap:8px;align-items:center;flex-wrap:wrap}</style><meta name="description" content="Explore the illustrative VMC 850 in 3D. Slide the doors, move the table, and separate the machine assemblies."></head>
-<body><main><div class="back"><a href="../../">← Studio overview</a><span> / </span><a href="../../pilot/">Marathi pilot</a><a class="compare" href="../">Workshop gallery ↗</a></div>
+<script type="importmap">{"imports":{"three-core":"../lib/three.core.js","three":"../lib/three.module.js","orbit":"../lib/OrbitControls.js","hdr":"../lib/HDRLoader.js","gltf":"../lib/GLTFLoader.js","utils":"../lib/BufferGeometryUtils.js"}}</script><style>#viewport:not([data-ready]){background:linear-gradient(#0b0d1066,#0b0d1077),url(../renders/Hero-sm.webp) center/cover}#status:not(:empty){background:#0b0d10ef;padding:10px 14px;border-radius:5px;line-height:1.6;max-width:92%;pointer-events:auto}#status a{color:#ffbc64;background:none;border:none;padding:0}.back{flex-wrap:wrap}.models{display:flex;gap:8px;align-items:center;flex-wrap:wrap}</style><meta name="description" content="Explore the illustrative VMC 850 in 3D. Slide the doors, move the table, and separate the machine assemblies."><link rel="stylesheet" href="../feature.css"></head>
+<body class="viewer"><main><div class="bar"><a class="brand" href="../../">VMC 850</a><nav><a href="../../">Overview</a><a href="../../vmc/">Gallery</a><a href="../../vmc/viewer/" aria-current="page">3D Viewer</a></nav></div>
 <header><div><small id="model-sub">Jyoti &nbsp; / &nbsp; Workshop R12</small><h1>VMC 850</h1></div>
 <button id="shop" disabled aria-pressed="false">Show workshop · 44 MB</button>
 <nav><button data-view="0">Overview</button><button data-view="1">Chamber</button><button data-view="2">Console</button><button data-view="3">Exploded</button></nav></header>
@@ -190,5 +190,5 @@ shop.onclick=async()=>{
 $('reset').onclick=()=>select(0)
 for(const i of sliders)i.oninput=()=>{if(i.id==='doors')$('split').value=0;if(i.id==='split')$('doors').value=0;pose()}
 resize();await loadModel();shop.disabled=false
-}catch(e){status.innerHTML='3D view unavailable. Check your connection and WebGL 2 support. <a href="../">Compare renders ↗</a>';console.error(e)}
+}catch(e){status.innerHTML='3D view unavailable. Check your connection and WebGL 2 support. <a href="../">Open gallery &nearr;</a>';console.error(e)}
 </script></body></html>
