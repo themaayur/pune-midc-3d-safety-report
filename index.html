@@ -30,51 +30,33 @@
 
     <section class="work" id="sec-gallery" aria-labelledby="vmc-title">
       <div class="work-card">
-        <img class="machine" src="vmc/renders/Hero.webp" width="2240" height="1400" alt="VMC 850 machining center with a side control panel and twin sliding doors">
+        <img class="machine" src="vmc/renders/Hero-sm.webp" width="1280" height="720" alt="VMC 850 machining center with a side control panel and twin sliding doors">
         <div class="work-copy">
-          <p class="eyebrow">Machine study · Revision 02</p>
+          <p class="eyebrow">Machine study · R12</p>
           <h2 id="vmc-title">VMC 850</h2>
-          <p>Open the chamber, move the table or separate the assemblies in 3D. Compare five matched views to see the tighter bevels, revised part clearances and textured surfaces.</p>
+          <p>Open the chamber, move the table or separate the assemblies in 3D. Switch on the workshop to see the machine alongside tool storage, floor markings and handling equipment.</p>
           <div class="actions">
             <a class="button primary" href="vmc/viewer/">Open 3D viewer</a>
-            <a class="button secondary" href="vmc/">Compare finishes</a>
+            <a class="button secondary" href="vmc/">Workshop gallery</a>
           </div>
-          <p class="fine">Illustrative machine model. The 3D viewer loads about 23 MB of assets.</p>
+          <p class="fine">Illustrative machine model. The viewer loads 61 MB initially. The optional workshop adds 44 MB.</p>
         </div>
       </div>
       <section class="render-review" id="render-test" aria-labelledby="render-title">
         <div class="review-copy">
-          <h2 id="render-title">4K render test</h2>
-          <p>The approved still uses a larger softbox and more fill inside the chamber. In the 12-frame test, the glass and spindle show less shimmer and the console lettering is sharper.</p>
+          <h2 id="render-title">Inside the workshop</h2>
+          <p>Look closely at the folded drawer pulls, rolled drum seams and ribbed rubber mat. The worn floor markings and wheel tracks follow the routes around the machine.</p>
           <dl class="render-specs">
-            <div><dt>Renderer</dt><dd>Blender Cycles · RTX 3060 via OptiX</dd></div>
-            <div><dt>Resolution</dt><dd>3840 × 2160</dd></div>
-            <div><dt>Sampling</dt><dd>Up to 128 samples per frame with OptiX denoising</dd></div>
-            <div><dt>Lighting</dt><dd>Workshop HDRI, larger softbox and stronger chamber fill</dd></div>
-            <div><dt>Production frame rate</dt><dd>30 fps. Use 60 fps for fast motion or slow motion when needed.</dd></div>
+            <div><dt>Machine</dt><dd>714 parts and flexible paths</dd></div>
+            <div><dt>Shop floor</dt><dd>10 reusable assemblies</dd></div>
+            <div><dt>Gallery</dt><dd>Six 3840 × 2160 stills · Blender Cycles</dd></div>
           </dl>
         </div>
         <figure class="review-image">
-          <a href="vmc/4k-test.png"><img src="vmc/4k-preview.webp" width="1280" height="720" loading="lazy" alt="VMC 850 with the doors open, showing the spindle, table and control console under the revised lighting"></a>
-          <figcaption><a href="vmc/4k-test.png">Open the full 4K still</a> · PNG, 8.7 MB</figcaption>
+          <a href="vmc/renders/Bay.webp"><img src="vmc/renders/Bay-sm.webp" width="1280" height="720" loading="lazy" alt="The VMC 850 in the R12 workshop, with a tool cart and coolant drums"></a>
+          <figcaption><a href="vmc/renders/Bay.webp">Open the full 4K workshop view</a></figcaption>
         </figure>
       </section>
-      <details class="motion">
-        <summary>Watch the side-by-side flicker test <span>3 sec · Silent</span></summary>
-        <p>Original 720p render on the left, new 4K crop on the right. The comparison shows 12 matched frames at quarter speed.</p>
-        <video controls playsinline preload="none" poster="vmc/flicker-poster.jpg" aria-label="Original and revised VMC door-opening renders compared at quarter speed">
-          <source src="vmc/flicker-test.mp4" type="video/mp4">
-          <a href="vmc/flicker-test.mp4">Open the flicker test video</a>
-        </video>
-      </details>
-      <details class="motion">
-        <summary>Watch the original motion study <span>10 sec · 720p · 24 fps</span></summary>
-        <p>This is the first full pass. The 30 fps render is pending.</p>
-        <video controls playsinline preload="none" poster="vmc/preview.webp" aria-label="VMC 850 motion study">
-          <source src="vmc/motion.mp4" type="video/mp4">
-          <a href="vmc/motion.mp4">Open the motion study video</a>
-        </video>
-      </details>
     </section>
 
     <section class="section" id="sec-workflow" aria-labelledby="workflow-title">
