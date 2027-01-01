@@ -1,16 +1,158 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jyoti VMC 850 &middot; Overview</title>
-<link rel="stylesheet" href="vmc/feature.css"></head>
-<body><div class="bar"><a class="brand" href="./">VMC 850</a><nav><a href="./" aria-current="page">Overview</a><a href="vmc/">Gallery</a><a href="vmc/viewer/">3D Viewer</a></nav></div><main><section class="hero">
-<div><small>Jyoti &nbsp; / &nbsp; R12</small><h1>VMC 850</h1>
-<p>Vertical machining centre</p>
-<div class="links"><a class="primary" href="vmc/viewer/">Open 3D viewer &nearr;</a><a href="#videos">4K videos</a><a href="vmc/">Gallery</a></div></div>
-<img src="vmc/renders/Hero.webp" alt="Jyoti VMC 850 in the workshop"></section>
-<div class="facts"><span><b>714</b> machine objects</span><span><b>6</b> workshop stills</span><span><b>2</b> 4K videos</span></div><section id="videos"><h2>4K videos</h2><div class="grid">
-<article><video controls playsinline preload="metadata" loop poster="vmc/video/orbit.webp" src="vmc/video/orbit.mp4" aria-label="360&deg; orbit"></video>
-<div class="caption"><h3>360&deg; orbit</h3><a href="vmc/video/orbit.mp4" download>Download MP4 &darr;</a></div>
-<p>3840 &times; 2160 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; 0:08</p></article>
-<article><video controls playsinline preload="metadata"  poster="vmc/video/motion.webp" src="vmc/video/motion.mp4" aria-label="Machine motion"></video>
-<div class="caption"><h3>Machine motion</h3><a href="vmc/video/motion.mp4" download>Download MP4 &darr;</a></div>
-<p>3840 &times; 2160 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; 0:06</p></article></div></section></main></body></html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Safety Studio Prototype demonstrates an automated 3D production pipeline for industrial safety-process training videos. Jyoti VMC 850 (R12) is the test project.">
+<title>Safety Studio Prototype</title>
+<link rel="stylesheet" href="vmc/feature.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">Safety Studio Prototype</a>
+  <nav aria-label="Primary navigation">
+    <a href="./" aria-current="page">Overview</a>
+    <a href="#automation">Process</a>
+    <a href="vmc/">Gallery</a>
+    <a href="vmc/viewer/">3D Viewer</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <small>Client prototype &nbsp; / &nbsp; Test project: VMC 850</small>
+      <h1 id="hero-title">Safety Studio Prototype</h1>
+      <p class="hero-lead">Automated 3D production for clear, machine-specific industrial safety training. The final deliverable is a fully animated 3D safety-process video; this site previews the pipeline using our VMC 850 test project.</p>
+      <p class="hero-note"><b>Scope:</b> All renders, clips, and the interactive viewer below are supporting verification assets built to prove geometry, materials, lighting, and camera automation before producing your site-specific safety sequence.</p>
+      <div class="links">
+        <a class="btn primary" href="vmc/viewer/">Open 3D viewer</a>
+        <a class="btn" href="vmc/#videos">4K videos</a>
+        <a class="btn" href="vmc/">Gallery</a>
+      </div>
+    </div>
+    <img src="vmc/renders/Hero.webp" alt="VMC 850 test project inside the R12 workshop bay">
+  </section>
+
+  <div class="facts" aria-label="Test project highlights">
+    <span><b>Final output</b> Full animated 3D safety video</span>
+    <span><b>Test project</b> Jyoti VMC 850 (R12)</span>
+    <span><b>Primary engine</b> Blender Cycles GPU (OptiX)</span>
+    <span><b>Video spec</b> 3840 &times; 2160 / 30 fps</span>
+  </div>
+
+  <section id="deliverables" aria-labelledby="deliverables-title">
+    <div class="section-head">
+      <small>How to read this prototype</small>
+      <h2 id="deliverables-title">Final video first, interactive review second</h2>
+      <p>Clients do not receive a pile of raw 3D files and stills as the main product. Every engagement is structured around one clear animated safety-process video, backed by optional inspection views.</p>
+    </div>
+    <div class="split-cards">
+      <article class="card accent-card">
+        <span class="tag">Primary deliverable</span>
+        <h3>Full animated 3D safety-process video</h3>
+        <p>A step-by-step animated sequence walking operators through the exact task, hazard zones, lockouts, and safe checks on your actual machine model.</p>
+        <ul>
+          <li>Custom camera pacing built around operator sightlines and critical steps</li>
+          <li>Callouts, highlights, captions, and voiceover in your plant's language</li>
+          <li>Delivered in 4K and shop-floor playback formats after EHS sign-off</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag">Secondary supporting assets</span>
+        <h3>Reference stills, clips, and 3D viewer</h3>
+        <p>The VMC 850 gallery, 360&deg; orbit, multi-camera motion clip, and WebGL viewer exist to inspect build quality and review assemblies quickly during production.</p>
+        <ul>
+          <li>4K stills for posters, quick-reference cards, and slide decks</li>
+          <li>360&deg; turntable and motion clips to verify silhouettes and clearances</li>
+          <li>Browser 3D viewer to open doors, move the table, and inspect separated parts</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="automation" aria-labelledby="automation-title">
+    <div class="section-head">
+      <small>Automated pipeline</small>
+      <h2 id="automation-title">Repeatable automation from machine photos to 4K video</h2>
+      <p>Instead of hand-building every asset and running manual checks from scratch, our workflow pairs scripted Blender builds with automated quality gates and GPU batch rendering so revisions stay fast and traceable.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">Step 01</span>
+        <h3>Intake &amp; reference lock</h3>
+        <p>Capture client machine photos, dimensions, manuals, SOP steps, and EHS-verified hazard points. Every visual detail is logged as confirmed, inferred, or pending.</p>
+        <span class="step-gate">Input brief</span>
+      </li>
+      <li class="step">
+        <span class="step-num">Step 02</span>
+        <h3>Scripted 3D assembly</h3>
+        <p>Modular geometry is built as single-solid editable parts inside Blender with proper pivots, animation hierarchy, and reusable hardware and workshop libraries.</p>
+        <span class="step-gate">Approval 1 &middot; Clay &amp; fit</span>
+      </li>
+      <li class="step">
+        <span class="step-num">Step 03</span>
+        <h3>Materials, UVs &amp; gates</h3>
+        <p>Physically scaled UVs, shared PBR shaders, calibrated workshop lighting, and automated scripts check topology, islands, UVs, and part connections on every revision.</p>
+        <span class="step-gate">Approval 2 &middot; Look dev</span>
+      </li>
+      <li class="step">
+        <span class="step-num">Step 04</span>
+        <h3>Motion &amp; 4K GPU render</h3>
+        <p>Keyframed mechanisms and multi-camera shots run travel/return checks before headless Cycles OptiX GPU rendering, denoising, FFmpeg encoding, and full decode verification.</p>
+        <span class="step-gate">Approval 3 &middot; Motion</span>
+      </li>
+      <li class="step">
+        <span class="step-num">Step 05</span>
+        <h3>Safety video &amp; review kit</h3>
+        <p>Narrated, captioned 3D safety-process video is assembled as the primary release alongside supporting 4K stills, web clips, and an interactive inspection viewer.</p>
+        <span class="step-gate">EHS sign-off &amp; handoff</span>
+      </li>
+    </ol>
+  </section>
+
+  <section id="benchmark" aria-labelledby="benchmark-title">
+    <div class="section-head">
+      <small>Verified test project</small>
+      <h2 id="benchmark-title">Jyoti VMC 850 (R12) pipeline benchmark</h2>
+      <p>The VMC 850 is an internal test project used to stress-test part count, mechanical motion, PBR libraries, and automated web publishing before client production begins.</p>
+    </div>
+    <div class="bench-grid">
+      <div class="bench">
+        <b>714</b>
+        <span>Individually structured machine objects with hinged doors, pendant swing, chip drawers, and cable carrier drivers</span>
+      </div>
+      <div class="bench">
+        <b>2,119</b>
+        <span>Visible workshop meshes validated automatically for UV scale and studio gate rules in R12</span>
+      </div>
+      <div class="bench">
+        <b>36 + 5</b>
+        <span>Reusable PBR material finishes plus print decals, paired with 15 hardware and 10 workshop prop assemblies</span>
+      </div>
+      <div class="bench">
+        <b>4K / 30 fps</b>
+        <span>Headless Cycles GPU OptiX video pipeline with automated H.264 encoding and full decode checks</span>
+      </div>
+    </div>
+    <p class="disclaimer">Note: The VMC 850 model and workshop shown here are illustrative test assets, not site-specific operating or safety instructions. Production videos always follow client-supplied machine documentation and EHS review.</p>
+  </section>
+
+  <section class="cta-band" aria-label="Supporting assets">
+    <div>
+      <small>Inspect the test project</small>
+      <h2>Supporting visuals and 3D viewer</h2>
+      <p>Review the VMC 850 4K turntable and multi-camera motion clips, six 4K workshop stills, asset library sheets, or inspect the machine interactively in your browser.</p>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="vmc/viewer/">Open 3D viewer</a>
+      <a class="btn" href="vmc/#videos">4K videos</a>
+      <a class="btn" href="vmc/">Gallery</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Safety Studio Prototype</span>
+  <span>Test project: Jyoti VMC 850 (R12)</span>
+</footer>
+</body></html>
